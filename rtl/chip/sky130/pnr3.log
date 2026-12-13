@@ -1,0 +1,175 @@
+=== respread 01:32:18
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: 460 2720
+[INFO GPL-0004] CoreAreaLxLy: 20240 21760
+[INFO GPL-0005] CoreAreaUxUy: 2879600 3478880
+[INFO GPL-0006] NumInstances: 569209
+[INFO GPL-0007] NumPlaceInstances: 437454
+[INFO GPL-0008] NumFixedInstances: 131755
+[INFO GPL-0009] NumDummyInstances: 0
+[INFO GPL-0010] NumNets: 437565
+[INFO GPL-0011] NumPins: 1681511
+[INFO GPL-0012] DieAreaLxLy: 0 0
+[INFO GPL-0013] DieAreaUxUy: 2900000 3500000
+[INFO GPL-0014] CoreAreaLxLy: 20240 21760
+[INFO GPL-0015] CoreAreaUxUy: 2879600 3478880
+[INFO GPL-0016] CoreArea: 9885150643200
+[INFO GPL-0017] NonPlaceInstsArea: 164851856000
+[INFO GPL-0018] PlaceInstsArea: 6493696720000
+[INFO GPL-0019] Util(%): 66.81
+[INFO GPL-0020] StdInstsArea: 6493696720000
+[INFO GPL-0021] MacroInstsArea: 0
+[INFO GPL-0031] FillerInit: NumGCells: 478654
+[INFO GPL-0032] FillerInit: NumGNets: 437565
+[INFO GPL-0033] FillerInit: NumGPins: 1681511
+[INFO GPL-0023] TargetDensity: 0.73
+[INFO GPL-0024] AveragePlaceInstArea: 14844296
+[INFO GPL-0025] IdealBinArea: 20334652
+[INFO GPL-0026] IdealBinCnt: 486123
+[INFO GPL-0027] TotalBinArea: 9885150643200
+[INFO GPL-0028] BinCnt: 512 512
+[INFO GPL-0029] BinSize: 5585 6753
+[INFO GPL-0030] NumBins: 262144
+[NesterovSolve] Iter: 1 overflow: 0.221123 HPWL: 46127994534
+[NesterovSolve] Iter: 10 overflow: 0.441654 HPWL: 42418247152
+[NesterovSolve] Iter: 20 overflow: 0.642548 HPWL: 32629404156
+[NesterovSolve] Iter: 30 overflow: 0.715194 HPWL: 18276080148
+[NesterovSolve] Iter: 40 overflow: 0.763424 HPWL: 12247753572
+[NesterovSolve] Iter: 50 overflow: 0.787777 HPWL: 9833604130
+[NesterovSolve] Iter: 60 overflow: 0.81204 HPWL: 8565093684
+[NesterovSolve] Iter: 70 overflow: 0.834497 HPWL: 8385795578
+[NesterovSolve] Iter: 80 overflow: 0.853502 HPWL: 8402743168
+[NesterovSolve] Iter: 90 overflow: 0.865489 HPWL: 8605655609
+[NesterovSolve] Iter: 100 overflow: 0.871587 HPWL: 9075189499
+[NesterovSolve] Iter: 110 overflow: 0.869282 HPWL: 9670723465
+[NesterovSolve] Iter: 120 overflow: 0.857998 HPWL: 10340492858
+[NesterovSolve] Iter: 130 overflow: 0.84063 HPWL: 11130010494
+[NesterovSolve] Iter: 140 overflow: 0.820037 HPWL: 11963003176
+[NesterovSolve] Iter: 150 overflow: 0.798212 HPWL: 12810174678
+[NesterovSolve] Iter: 160 overflow: 0.77702 HPWL: 13741428401
+[NesterovSolve] Iter: 170 overflow: 0.757426 HPWL: 14804031596
+[NesterovSolve] Iter: 180 overflow: 0.739945 HPWL: 15906991895
+[NesterovSolve] Iter: 190 overflow: 0.724757 HPWL: 17039333886
+[NesterovSolve] Iter: 200 overflow: 0.710008 HPWL: 18265721967
+[NesterovSolve] Iter: 210 overflow: 0.695306 HPWL: 19622723661
+[NesterovSolve] Iter: 220 overflow: 0.679832 HPWL: 21156887905
+[NesterovSolve] Iter: 230 overflow: 0.664142 HPWL: 22926413888
+[NesterovSolve] Iter: 240 overflow: 0.647214 HPWL: 24887383132
+[NesterovSolve] Iter: 250 overflow: 0.629463 HPWL: 27039462854
+[NesterovSolve] Iter: 260 overflow: 0.610602 HPWL: 29377836512
+[NesterovSolve] Iter: 270 overflow: 0.59075 HPWL: 31819306253
+[NesterovSolve] Iter: 280 overflow: 0.570785 HPWL: 34296823100
+[NesterovSolve] Iter: 290 overflow: 0.550754 HPWL: 36681187189
+[NesterovSolve] Iter: 300 overflow: 0.528601 HPWL: 38870183623
+[NesterovSolve] Iter: 310 overflow: 0.504968 HPWL: 40887203112
+[NesterovSolve] Iter: 320 overflow: 0.481367 HPWL: 42777395058
+[NesterovSolve] Iter: 330 overflow: 0.456626 HPWL: 44540923096
+[NesterovSolve] Iter: 340 overflow: 0.430903 HPWL: 46163771600
+[NesterovSolve] Iter: 350 overflow: 0.404626 HPWL: 47607177896
+[NesterovSolve] Iter: 360 overflow: 0.377633 HPWL: 48813016971
+[NesterovSolve] Iter: 370 overflow: 0.348917 HPWL: 49847108701
+[NesterovSolve] Iter: 380 overflow: 0.319661 HPWL: 50714053901
+[NesterovSolve] Iter: 390 overflow: 0.291747 HPWL: 51402426267
+[NesterovSolve] Iter: 400 overflow: 0.263482 HPWL: 51914382389
+[NesterovSolve] Iter: 410 overflow: 0.236935 HPWL: 52310020342
+[NesterovSolve] Iter: 420 overflow: 0.211303 HPWL: 52601713043
+[NesterovSolve] Iter: 430 overflow: 0.187778 HPWL: 52812790759
+[NesterovSolve] Iter: 440 overflow: 0.166085 HPWL: 52966890636
+[NesterovSolve] Iter: 450 overflow: 0.146493 HPWL: 53078854519
+[NesterovSolve] Iter: 460 overflow: 0.129288 HPWL: 53160861501
+[NesterovSolve] Iter: 470 overflow: 0.113905 HPWL: 53222020772
+[NesterovSolve] Iter: 480 overflow: 0.100457 HPWL: 53270057821
+[NesterovSolve] Finished with Overflow: 0.099119
+=== 3_5_place_dp 01:38:04
+(trap 'mv ./logs/sky130hd/mos_nanoh/base/3_5_place_dp.tmp.log ./logs/sky130hd/mos_nanoh/base/3_5_place_dp.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/detail_place.tcl -metrics ./logs/sky130hd/mos_nanoh/base/3_5_place_dp.json) 2>&1 | tee ./logs/sky130hd/mos_nanoh/base/3_5_place_dp.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+Placement Analysis
+---------------------------------
+total displacement    1436017.1 u
+average displacement        2.5 u
+max displacement           30.9 u
+original HPWL        53279466.2 u
+legalized HPWL       54690705.8 u
+delta HPWL                    3 %
+
+Detailed placement improvement.
+Importing netlist into detailed improver.
+[INFO DPO-0100] Creating network with 569209 cells, 223 terminals, 437565 edges and 1681511 pins.
+[INFO DPO-0109] Network stats: inst 569432, edges 437565, pins 1681511
+[INFO DPO-0110] Number of regions is 1
+[INFO DPO-0401] Setting random seed to 1.
+[INFO DPO-0402] Setting maximum displacement 5 1 to 13600 2720 units.
+[INFO DPO-0320] Collected 131978 fixed cells (excluded terminal_NI).
+[INFO DPO-0318] Collected 437454 single height cells.
+[INFO DPO-0321] Collected 0 wide cells.
+[INFO DPO-0322] Image (20240, 21760) - (2879600, 3478880)
+[INFO DPO-0310] Assigned 437454 cells into segments.  Movement in X-direction is 0.000000, movement in Y-direction is 0.000000.
+[INFO DPO-0313] Found 0 cells in wrong regions.
+[INFO DPO-0315] Found 0 row alignment problems.
+[INFO DPO-0314] Found 0 site alignment problems.
+[INFO DPO-0311] Found 0 overlaps between adjacent cells.
+[INFO DPO-0312] Found 0 edge spacing violations and 0 padding violations.
+[INFO DPO-0303] Running algorithm for independent set matching.
+[INFO DPO-0300] Set matching objective is wirelength.
+[INFO DPO-0301] Pass   1 of matching; objective is 5.472470e+10.
+[INFO DPO-0302] End of matching; objective is 5.471552e+10, improvement is 0.02 percent.
+[INFO DPO-0303] Running algorithm for global swaps.
+[INFO DPO-0306] Pass   1 of global swaps; hpwl is 5.453904e+10.
+[INFO DPO-0307] End of global swaps; objective is 5.453904e+10, improvement is 0.32 percent.
+[INFO DPO-0303] Running algorithm for vertical swaps.
+[INFO DPO-0308] Pass   1 of vertical swaps; hpwl is 5.449440e+10.
+[INFO DPO-0309] End of vertical swaps; objective is 5.449440e+10, improvement is 0.08 percent.
+[INFO DPO-0303] Running algorithm for reordering.
+[INFO DPO-0304] Pass   1 of reordering; objective is 5.445774e+10.
+[INFO DPO-0305] End of reordering; objective is 5.445774e+10, improvement is 0.07 percent.
+[INFO DPO-0303] Running algorithm for random improvement.
+[INFO DPO-0324] Random improver is using displacement generator.
+[INFO DPO-0325] Random improver is using hpwl objective.
+[INFO DPO-0326] Random improver cost string is (a).
+[INFO DPO-0332] End of pass, Generator displacement called 8749080 times.
+[INFO DPO-0335] Generator displacement, Cumulative attempts 8749080, swaps 1576859, moves 1038110 since last reset.
+[INFO DPO-0333] End of pass, Objective hpwl, Initial cost 5.443957e+10, Scratch cost 5.427022e+10, Incremental cost 5.427022e+10, Mismatch? N
+[INFO DPO-0338] End of pass, Total cost is 5.427022e+10.
+[INFO DPO-0327] Pass   1 of random improver; improvement in cost is 0.31 percent.
+[INFO DPO-0328] End of random improver; improvement is 0.311074 percent.
+[INFO DPO-0380] Cell flipping.
+[INFO DPO-0382] Changed 218530 cell orientations for row compatibility.
+[INFO DPO-0383] Performed 116252 cell flips.
+[INFO DPO-0384] End of flipping; objective is 5.411959e+10, improvement is 0.31 percent.
+[INFO DPO-0313] Found 0 cells in wrong regions.
+[INFO DPO-0315] Found 0 row alignment problems.
+[INFO DPO-0314] Found 0 site alignment problems.
+[INFO DPO-0311] Found 0 overlaps between adjacent cells.
+[INFO DPO-0312] Found 0 edge spacing violations and 0 padding violations.
+Detailed Improvement Results
+------------------------------------------
+Original HPWL         54690705.8 u
+Final HPWL            54049180.0 u
+Delta HPWL                  -1.2 %
+
+[INFO DPL-0020] Mirrored 29767 instances
+[INFO DPL-0021] HPWL before          54049180.0 u
+[INFO DPL-0022] HPWL after           54039480.1 u
+[INFO DPL-0023] HPWL delta               -0.0 %
+[INFO FLW-0012] Placement violations .
+Warning: There are 76 unconstrained endpoints.
+
+==========================================================================
+detailed place report_design_area
+--------------------------------------------------------------------------
+Design area 6658548 u^2 67% utilization.
+=== 3_place 01:51:07
+cp ./results/sky130hd/mos_nanoh/base/3_5_place_dp.odb ./results/sky130hd/mos_nanoh/base/3_place.odb
+=== 4_1_cts 01:51:07
+(trap 'mv ./logs/sky130hd/mos_nanoh/base/4_1_cts.tmp.log ./logs/sky130hd/mos_nanoh/base/4_1_cts.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/cts.tcl -metrics ./logs/sky130hd/mos_nanoh/base/4_1_cts.json) 2>&1 | tee ./logs/sky130hd/mos_nanoh/base/4_1_cts.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[ERROR STA-0340] cannot open './results/sky130hd/mos_nanoh/base/3_place.sdc'.
+Error: cts.tcl, 3 STA-0340
+make: *** [Makefile:716: do-4_1_cts] Error 1

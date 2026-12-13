@@ -1,0 +1,78 @@
+L 0 M a8_global_resid=0.544 a8_layer_resid=0.420 a16mv_layer_resid=0.415 a16all_layer_resid=0.251 a16all_no_resid=0.250  (4s)
+L 1 E a8_global_resid=0.673 a8_layer_resid=0.520 a16mv_layer_resid=0.518 a16all_layer_resid=0.258 a16all_no_resid=0.258  (41s)
+L 2 M a8_global_resid=0.670 a8_layer_resid=0.528 a16mv_layer_resid=0.523 a16all_layer_resid=0.239 a16all_no_resid=0.240  (5s)
+L 3 E a8_global_resid=0.685 a8_layer_resid=0.537 a16mv_layer_resid=0.529 a16all_layer_resid=0.251 a16all_no_resid=0.251  (39s)
+L 4 M a8_global_resid=1.018 a8_layer_resid=0.492 a16mv_layer_resid=0.487 a16all_layer_resid=0.328 a16all_no_resid=0.331  (5s)
+L 5 * a8_global_resid=1.031 a8_layer_resid=0.492 a16mv_layer_resid=0.488 a16all_layer_resid=0.328 a16all_no_resid=0.331  (2s)
+L 6 E a8_global_resid=1.021 a8_layer_resid=0.857 a16mv_layer_resid=0.453 a16all_layer_resid=0.224 a16all_no_resid=0.226  (36s)
+L 7 M a8_global_resid=0.927 a8_layer_resid=0.727 a16mv_layer_resid=0.409 a16all_layer_resid=0.174 a16all_no_resid=0.174  (4s)
+L 8 E a8_global_resid=0.899 a8_layer_resid=0.685 a16mv_layer_resid=0.382 a16all_layer_resid=0.165 a16all_no_resid=0.167  (40s)
+L 9 M a8_global_resid=0.895 a8_layer_resid=0.664 a16mv_layer_resid=0.382 a16all_layer_resid=0.148 a16all_no_resid=0.150  (5s)
+L10 E a8_global_resid=0.959 a8_layer_resid=0.931 a16mv_layer_resid=0.238 a16all_layer_resid=0.113 a16all_no_resid=0.116  (32s)
+L11 M a8_global_resid=0.984 a8_layer_resid=0.982 a16mv_layer_resid=0.123 a16all_layer_resid=0.050 a16all_no_resid=0.051  (4s)
+L12 * a8_global_resid=0.994 a8_layer_resid=0.987 a16mv_layer_resid=0.123 a16all_layer_resid=0.050 a16all_no_resid=0.051  (3s)
+L13 E a8_global_resid=1.022 a8_layer_resid=0.988 a16mv_layer_resid=0.117 a16all_layer_resid=0.046 a16all_no_resid=0.047  (37s)
+L14 M a8_global_resid=1.020 a8_layer_resid=0.979 a16mv_layer_resid=0.118 a16all_layer_resid=0.045 a16all_no_resid=0.046  (5s)
+L15 E a8_global_resid=1.017 a8_layer_resid=0.976 a16mv_layer_resid=0.121 a16all_layer_resid=0.046 a16all_no_resid=0.047  (42s)
+L16 M a8_global_resid=1.019 a8_layer_resid=0.980 a16mv_layer_resid=0.122 a16all_layer_resid=0.046 a16all_no_resid=0.046  (5s)
+L17 E a8_global_resid=1.008 a8_layer_resid=0.970 a16mv_layer_resid=0.125 a16all_layer_resid=0.045 a16all_no_resid=0.046  (31s)
+L18 M a8_global_resid=1.012 a8_layer_resid=0.969 a16mv_layer_resid=0.136 a16all_layer_resid=0.045 a16all_no_resid=0.045  (5s)
+L19 * a8_global_resid=1.019 a8_layer_resid=0.991 a16mv_layer_resid=0.139 a16all_layer_resid=0.046 a16all_no_resid=0.046  (2s)
+L20 E a8_global_resid=1.026 a8_layer_resid=0.987 a16mv_layer_resid=0.150 a16all_layer_resid=0.049 a16all_no_resid=0.049  (31s)
+L21 M a8_global_resid=1.029 a8_layer_resid=0.982 a16mv_layer_resid=0.155 a16all_layer_resid=0.049 a16all_no_resid=0.049  (4s)
+L22 E a8_global_resid=1.013 a8_layer_resid=0.973 a16mv_layer_resid=0.168 a16all_layer_resid=0.050 a16all_no_resid=0.050  (40s)
+L23 M a8_global_resid=1.023 a8_layer_resid=0.973 a16mv_layer_resid=0.174 a16all_layer_resid=0.050 a16all_no_resid=0.050  (5s)
+L24 E a8_global_resid=0.998 a8_layer_resid=0.947 a16mv_layer_resid=0.182 a16all_layer_resid=0.051 a16all_no_resid=0.051  (31s)
+L25 M a8_global_resid=1.019 a8_layer_resid=0.955 a16mv_layer_resid=0.185 a16all_layer_resid=0.049 a16all_no_resid=0.050  (4s)
+L26 * a8_global_resid=1.009 a8_layer_resid=0.955 a16mv_layer_resid=0.194 a16all_layer_resid=0.052 a16all_no_resid=0.052  (2s)
+L27 E a8_global_resid=1.000 a8_layer_resid=0.940 a16mv_layer_resid=0.210 a16all_layer_resid=0.054 a16all_no_resid=0.057  (30s)
+L28 M a8_global_resid=1.000 a8_layer_resid=0.946 a16mv_layer_resid=0.219 a16all_layer_resid=0.053 a16all_no_resid=0.056  (4s)
+L29 E a8_global_resid=0.972 a8_layer_resid=0.905 a16mv_layer_resid=0.235 a16all_layer_resid=0.060 a16all_no_resid=0.062  (32s)
+L30 M a8_global_resid=0.966 a8_layer_resid=0.898 a16mv_layer_resid=0.243 a16all_layer_resid=0.057 a16all_no_resid=0.059  (4s)
+L31 E a8_global_resid=0.928 a8_layer_resid=0.845 a16mv_layer_resid=0.247 a16all_layer_resid=0.055 a16all_no_resid=0.058  (34s)
+L32 M a8_global_resid=1.039 a8_layer_resid=0.961 a16mv_layer_resid=0.289 a16all_layer_resid=0.053 a16all_no_resid=0.055  (4s)
+L33 * a8_global_resid=1.096 a8_layer_resid=0.977 a16mv_layer_resid=0.308 a16all_layer_resid=0.057 a16all_no_resid=0.059  (2s)
+L34 E a8_global_resid=1.191 a8_layer_resid=1.024 a16mv_layer_resid=0.408 a16all_layer_resid=0.076 a16all_no_resid=0.080  (30s)
+L35 M a8_global_resid=1.137 a8_layer_resid=0.987 a16mv_layer_resid=0.411 a16all_layer_resid=0.071 a16all_no_resid=0.075  (4s)
+L36 E a8_global_resid=1.109 a8_layer_resid=0.974 a16mv_layer_resid=0.411 a16all_layer_resid=0.072 a16all_no_resid=0.075  (38s)
+L37 M a8_global_resid=1.078 a8_layer_resid=0.938 a16mv_layer_resid=0.419 a16all_layer_resid=0.068 a16all_no_resid=0.071  (5s)
+L38 E a8_global_resid=1.077 a8_layer_resid=0.945 a16mv_layer_resid=0.428 a16all_layer_resid=0.069 a16all_no_resid=0.072  (33s)
+L39 M a8_global_resid=1.034 a8_layer_resid=0.913 a16mv_layer_resid=0.411 a16all_layer_resid=0.063 a16all_no_resid=0.066  (4s)
+L40 E a8_global_resid=0.913 a8_layer_resid=0.825 a16mv_layer_resid=0.301 a16all_layer_resid=0.049 a16all_no_resid=0.052  (35s)
+L41 M a8_global_resid=0.902 a8_layer_resid=0.810 a16mv_layer_resid=0.263 a16all_layer_resid=0.042 a16all_no_resid=0.045  (5s)
+L42 * a8_global_resid=1.028 a8_layer_resid=0.942 a16mv_layer_resid=0.274 a16all_layer_resid=0.045 a16all_no_resid=0.048  (2s)
+L43 E a8_global_resid=1.137 a8_layer_resid=0.978 a16mv_layer_resid=0.366 a16all_layer_resid=0.072 a16all_no_resid=0.075  (36s)
+L44 M a8_global_resid=1.158 a8_layer_resid=0.959 a16mv_layer_resid=0.403 a16all_layer_resid=0.077 a16all_no_resid=0.080  (5s)
+L45 E a8_global_resid=1.144 a8_layer_resid=0.956 a16mv_layer_resid=0.409 a16all_layer_resid=0.083 a16all_no_resid=0.085  (36s)
+L46 M a8_global_resid=1.105 a8_layer_resid=0.909 a16mv_layer_resid=0.390 a16all_layer_resid=0.080 a16all_no_resid=0.082  (4s)
+L47 E a8_global_resid=1.070 a8_layer_resid=0.891 a16mv_layer_resid=0.399 a16all_layer_resid=0.089 a16all_no_resid=0.091  (33s)
+L48 M a8_global_resid=1.001 a8_layer_resid=0.830 a16mv_layer_resid=0.404 a16all_layer_resid=0.083 a16all_no_resid=0.084  (5s)
+L49 E a8_global_resid=0.945 a8_layer_resid=0.789 a16mv_layer_resid=0.380 a16all_layer_resid=0.089 a16all_no_resid=0.091  (34s)
+L50 M a8_global_resid=0.921 a8_layer_resid=0.736 a16mv_layer_resid=0.361 a16all_layer_resid=0.086 a16all_no_resid=0.087  (4s)
+L51 E a8_global_resid=1.017 a8_layer_resid=0.817 a16mv_layer_resid=0.388 a16all_layer_resid=0.105 a16all_no_resid=0.109  (35s)
+{
+ "fp": {
+  "top1_agree": 1.0,
+  "decoded": " user of the hardware a rich of relent"
+ },
+ "a8_global_resid": {
+  "top1_agree": 0.0,
+  "decoded": "Plus,:.\n\nhistoryhistory:history"
+ },
+ "a8_layer_resid": {
+  "top1_agree": 0.375,
+  "decoded": "The of the is the literal of a"
+ },
+ "a16mv_layer_resid": {
+  "top1_agree": 0.75,
+  "decoded": " user of the hardware full rich of incremental"
+ },
+ "a16all_layer_resid": {
+  "top1_agree": 1.0,
+  "decoded": " user of the hardware a rich of relent"
+ },
+ "a16all_no_resid": {
+  "top1_agree": 1.0,
+  "decoded": " user of the hardware a rich of relent"
+ }
+}

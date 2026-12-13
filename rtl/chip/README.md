@@ -1,0 +1,68 @@
+# MoS full-chip RTL
+
+This is a complete, synthesizable model-on-silicon chip. It runs a NemotronH-architecture LLM (Mamba-2 + MoE +
+attention, as in Nemotron 3 Nano) one token at a time. All weights and constants are hardwired.
+
+The same RTL is used two ways:
+
+| Build | Model | ROMs | Use |
+|---|---|---|---|
+| `gen_chip.py` (case-statement ROMs) | MOS-NanoH, 363,520 weights | standard-cell logic | **SKY130 tapeout** (`sky130/`, `caravel/`) |
+| `gen_chip_dpi.py` (behavioral ROM macros) | Nemotron 3 Nano 30B-A3B, 31.6 B weights | DPI model reading the SD-card ROM image | simulation / foundry hand-off (any node) |
+
+The spec is `mos/chip/isa.py`: the golden executor that every RTL result is compared against, bit for bit.
+
+## Architecture
+```
+            +-------------------- mos_chip ---------------------------------------------+
+ tok_in --> | sequencer: PC -> mos_prog (microcode ROM) -> one unit at a time            |
+ start ---> |                                                                            |
+            |  mos_matvec  L int4 lanes, group-k (8-bit per GS columns), per-row M/SH    |---> mos_wrom / mos_krom /
+            |  mos_vec     NORM (rsqrt LUT) / LUT (plain or interpolated) / EWMUL / ARGMAX |     mos_rqrom / mos_tdesc
+            |  mos_conv    Mamba-2 depthwise conv1d (k=4), per-channel requant          |---> mos_lrom (tables)
+            |  mos_ssm     Mamba-2 state update + output + D skip                       |---> mos_crom (constants)
+            |  mos_attn    GQA attention, sliding-window KV, exp/reciprocal LUTs        |
+            |  mos_router  sigmoid top-k router with correction bias + renormalisation  |
+            |                                                                            |
+            |  VMEM: 16-bit words [0, R8) + 8-bit words [R8, VM_WORDS) (only RAM)       |
+            +----------------------------------------------------------------------------+
+ tok_out <-- argmax(logits)   done / busy / pos
+```
+- **One pass of the microcode is one token.** `END` increments the position. `seq_reset` clears VMEM: the SSM
+  states, the conv history and the KV cache.
+- **Weights** are INT4. Every GS columns of a row have a UINT8 multiplier `k`, and every row has a requant `M`/`SH`
+  (16-bit + 6-bit). Each matvec step reads one ROM word of L nibbles (L rows of one column), so L MACs share one
+  activation read per cycle.
+- **Activations** are static-scale fixed point. Mode A8 uses int8 into matvecs and LUT-indexed nonlinearities. Mode
+  A16 uses int16 everywhere, with 257-knot interpolated tables. The compiler (`mos/chip/compile_chip.py`) picks the
+  mode; the hardware supports both (`XW` = matvec input width).
+- **Residual**: int16. It has one scale per model, or **one scale per layer** with a rescale (`EWMUL`, `F_BONE`)
+  between layers. Nemotron needs per-layer scales: its residual range runs from ~0.01 (embeddings) to ~1000
+  (deep layers).
+
+## Instruction set (`isa.py`; 16 x 32-bit fields per instruction)
+| Op | Unit | Purpose |
+|---|---|---|
+| `MATVEC` | matvec | `y = requant(sum_g k_g sum_j q x)`. Flags: accumulate into the residual, int16 output, MoE indirection (`tid += eidx[slot]*stride`) |
+| `EMBED` | matvec | one embedding row into the int16 residual |
+| `NORM` | vec | (grouped) RMSNorm via a 256-entry rsqrt table and a per-channel gamma; int8/int16 output |
+| `LUT` | vec | SiLU / relu^2 / ...: int8-indexed or int16-interpolated |
+| `EWMUL` | vec | elementwise or scalar multiply + requant. Flags: relu (relu^2), b=1 (rescale) |
+| `CONV` | conv | depthwise causal conv1d with history in VMEM |
+| `SSM` | ssm | Mamba-2: per-head dt / exp(dt*A) tables, state update, `y = C.s + D x` |
+| `ATTN` | attn | write K/V, two-pass softmax (max, then exp table + reciprocal table), `P.V` |
+| `ROUTER` | router | sigmoid scores + correction bias, top-k, normalise x routed scaling, sets `eidx[]` |
+| `ARGMAX` | vec | greedy next token |
+| `END` | sequencer | position++ and done |
+
+## Verification (`sim_chip.py`, Verilator 5)
+`sim_chip.py IMAGE.pkl` regenerates `gen/`, builds the testbench and runs a token sequence. It checks three things
+against `isa.Chip`:
+1. the whole VMEM after **every instruction** of the first `--trace` tokens;
+2. a VMEM checksum after every token;
+3. every next-token output.
+
+Results:
+- MOS-NanoH A8 and A16 + per-layer residual: **bit-exact** over 64–96 tokens. That covers 2–3 wraps of the
+  32-slot KV window and every unit and flag.
+- `--dpi`: the same check with the large-model ROM macros (`dpi/mos_rom_dpi.cpp`).

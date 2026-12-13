@@ -1,0 +1,28 @@
+{
+  "sky130": {
+    "node": "sky130",
+    "cell_area_um2": 32781.44,
+    "cells": 5692,
+    "logic_delay_ps": 11821.12,
+    "flops": 319,
+    "seq_area_um2": 7982.656,
+    "unmapped_generic_cells": 0
+  },
+  "asap7": {
+    "node": "asap7",
+    "cell_area_um2": 579.39462,
+    "cells": 4816,
+    "logic_delay_ps": 2281.14,
+    "flops": 319,
+    "seq_area_um2": 120.92652,
+    "unmapped_generic_cells": 0
+  },
+  "n3_projected": {
+    "node": "3nm (projected from ASAP7)",
+    "cell_area_um2": 199.79124827586207,
+    "cells": 4816,
+    "logic_delay_ps": 1754.7230769230769,
+    "flops": 319,
+    "unmapped_generic_cells": 0
+  }
+}

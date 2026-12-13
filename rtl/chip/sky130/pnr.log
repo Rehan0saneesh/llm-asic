@@ -1,0 +1,343 @@
+=== 2_1_floorplan 18:37:55
+(trap 'mv ./logs/sky130hd/mos_nanoh/base/2_1_floorplan.tmp.log ./logs/sky130hd/mos_nanoh/base/2_1_floorplan.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/floorplan.tcl -metrics ./logs/sky130hd/mos_nanoh/base/2_1_floorplan.json) 2>&1 | tee ./logs/sky130hd/mos_nanoh/base/2_1_floorplan.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0222] Reading LEF file: /home/rehan/eda/orfs-2024/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef
+[INFO ODB-0223]     Created 13 technology layers
+[INFO ODB-0224]     Created 25 technology vias
+[INFO ODB-0226] Finished LEF file:  /home/rehan/eda/orfs-2024/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef
+[INFO ODB-0222] Reading LEF file: /home/rehan/eda/orfs-2024/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef
+[INFO ODB-0225]     Created 441 library cells
+[INFO ODB-0226] Finished LEF file:  /home/rehan/eda/orfs-2024/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef
+
+==========================================================================
+Floorplan check_setup
+--------------------------------------------------------------------------
+Warning: There are 76 unconstrained endpoints.
+number instances in verilog is 395016
+[WARNING IFP-0028] Core area lower left (20.000, 20.000) snapped to (20.240, 21.760).
+[INFO IFP-0001] Added 1271 rows of 6216 site unithd.
+[INFO RSZ-0026] Removed 534 buffers.
+Default units for flow
+ time 1ns
+ capacitance 1pF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+Warning: There are 76 unconstrained endpoints.
+
+==========================================================================
+floorplan final report_design_area
+--------------------------------------------------------------------------
+Design area 4509769 u^2 46% utilization.
+=== 2_2_floorplan_io 18:40:53
+(trap 'mv ./logs/sky130hd/mos_nanoh/base/2_2_floorplan_io.tmp.log ./logs/sky130hd/mos_nanoh/base/2_2_floorplan_io.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/io_placement_random.tcl -metrics ./logs/sky130hd/mos_nanoh/base/2_2_floorplan_io.json) 2>&1 | tee ./logs/sky130hd/mos_nanoh/base/2_2_floorplan_io.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0007] Random pin placement.
+=== 2_3_floorplan_tdms 18:40:57
+(trap 'mv ./logs/sky130hd/mos_nanoh/base/2_3_floorplan_tdms.tmp.log ./logs/sky130hd/mos_nanoh/base/2_3_floorplan_tdms.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/tdms_place.tcl -metrics ./logs/sky130hd/mos_nanoh/base/2_3_floorplan_tdms.json) 2>&1 | tee ./logs/sky130hd/mos_nanoh/base/2_3_floorplan_tdms.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+No macros found: Skipping global_placement
+=== 2_4_floorplan_macro 18:41:01
+(trap 'mv ./logs/sky130hd/mos_nanoh/base/2_4_floorplan_macro.tmp.log ./logs/sky130hd/mos_nanoh/base/2_4_floorplan_macro.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/macro_place.tcl -metrics ./logs/sky130hd/mos_nanoh/base/2_4_floorplan_macro.json) 2>&1 | tee ./logs/sky130hd/mos_nanoh/base/2_4_floorplan_macro.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 4 thread(s).
+No macros found: Skipping macro_placement
+=== 2_5_floorplan_tapcell 18:41:06
+(trap 'mv ./logs/sky130hd/mos_nanoh/base/2_5_floorplan_tapcell.tmp.log ./logs/sky130hd/mos_nanoh/base/2_5_floorplan_tapcell.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/tapcell.tcl -metrics ./logs/sky130hd/mos_nanoh/base/2_5_floorplan_tapcell.json) 2>&1 | tee ./logs/sky130hd/mos_nanoh/base/2_5_floorplan_tapcell.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO TAP-0005] Inserted 131755 tapcells.
+=== 2_6_floorplan_pdn 18:41:20
+(trap 'mv ./logs/sky130hd/mos_nanoh/base/2_6_floorplan_pdn.tmp.log ./logs/sky130hd/mos_nanoh/base/2_6_floorplan_pdn.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/pdn.tcl -metrics ./logs/sky130hd/mos_nanoh/base/2_6_floorplan_pdn.json) 2>&1 | tee ./logs/sky130hd/mos_nanoh/base/2_6_floorplan_pdn.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO PDN-0001] Inserting grid: grid
+=== 2_floorplan 18:41:39
+cp ./results/sky130hd/mos_nanoh/base/2_6_floorplan_pdn.odb ./results/sky130hd/mos_nanoh/base/2_floorplan.odb
+=== 3_1_place_gp_skip_io 18:41:39
+(trap 'mv ./logs/sky130hd/mos_nanoh/base/3_1_place_gp_skip_io.tmp.log ./logs/sky130hd/mos_nanoh/base/3_1_place_gp_skip_io.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/global_place_skip_io.tcl -metrics ./logs/sky130hd/mos_nanoh/base/3_1_place_gp_skip_io.json) 2>&1 | tee ./logs/sky130hd/mos_nanoh/base/3_1_place_gp_skip_io.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: 460 2720
+[INFO GPL-0004] CoreAreaLxLy: 20240 21760
+[INFO GPL-0005] CoreAreaUxUy: 2879600 3478880
+[INFO GPL-0006] NumInstances: 526237
+[INFO GPL-0007] NumPlaceInstances: 394482
+[INFO GPL-0008] NumFixedInstances: 131755
+[INFO GPL-0009] NumDummyInstances: 0
+[INFO GPL-0010] NumNets: 394593
+[INFO GPL-0011] NumPins: 1598727
+[INFO GPL-0012] DieAreaLxLy: 0 0
+[INFO GPL-0013] DieAreaUxUy: 2900000 3500000
+[INFO GPL-0014] CoreAreaLxLy: 20240 21760
+[INFO GPL-0015] CoreAreaUxUy: 2879600 3478880
+[INFO GPL-0016] CoreArea: 9885150643200
+[INFO GPL-0017] NonPlaceInstsArea: 164851856000
+[INFO GPL-0018] PlaceInstsArea: 5496920732800
+[INFO GPL-0019] Util(%): 56.55
+[INFO GPL-0020] StdInstsArea: 5496920732800
+[INFO GPL-0021] MacroInstsArea: 0
+[INFO GPL-0031] FillerInit: NumGCells: 463409
+[INFO GPL-0032] FillerInit: NumGNets: 394593
+[INFO GPL-0033] FillerInit: NumGPins: 1598727
+[INFO GPL-0023] TargetDensity: 0.66
+[INFO GPL-0024] AveragePlaceInstArea: 13934528
+[INFO GPL-0025] IdealBinArea: 21112920
+[INFO GPL-0026] IdealBinCnt: 468203
+[INFO GPL-0027] TotalBinArea: 9885150643200
+[INFO GPL-0028] BinCnt: 512 512
+[INFO GPL-0029] BinSize: 5585 6753
+[INFO GPL-0030] NumBins: 262144
+[NesterovSolve] Iter: 1 overflow: 0.999923 HPWL: 924005590
+[NesterovSolve] Iter: 10 overflow: 0.999905 HPWL: 354462218
+[NesterovSolve] Iter: 20 overflow: 0.999903 HPWL: 344020709
+[NesterovSolve] Iter: 30 overflow: 0.999901 HPWL: 342040897
+[NesterovSolve] Iter: 40 overflow: 0.999901 HPWL: 341201048
+[NesterovSolve] Iter: 50 overflow: 0.9999 HPWL: 340654783
+[NesterovSolve] Iter: 60 overflow: 0.9999 HPWL: 340282590
+[NesterovSolve] Iter: 70 overflow: 0.999899 HPWL: 339989131
+[NesterovSolve] Iter: 80 overflow: 0.999899 HPWL: 339993514
+[NesterovSolve] Iter: 90 overflow: 0.999892 HPWL: 341259538
+[NesterovSolve] Iter: 100 overflow: 0.999865 HPWL: 346723165
+[NesterovSolve] Iter: 110 overflow: 0.99981 HPWL: 361560341
+[NesterovSolve] Iter: 120 overflow: 0.99971 HPWL: 389803981
+[NesterovSolve] Iter: 130 overflow: 0.999533 HPWL: 452116203
+[NesterovSolve] Iter: 140 overflow: 0.999152 HPWL: 554257072
+[NesterovSolve] Iter: 150 overflow: 0.998531 HPWL: 680615722
+[NesterovSolve] Iter: 160 overflow: 0.997576 HPWL: 813706257
+[NesterovSolve] Iter: 170 overflow: 0.996154 HPWL: 950550205
+[NesterovSolve] Iter: 180 overflow: 0.994045 HPWL: 1106375400
+[NesterovSolve] Iter: 190 overflow: 0.990934 HPWL: 1327102126
+[NesterovSolve] Iter: 200 overflow: 0.986526 HPWL: 1673830977
+[NesterovSolve] Iter: 210 overflow: 0.980723 HPWL: 2137872432
+[NesterovSolve] Iter: 220 overflow: 0.973587 HPWL: 2655267582
+[NesterovSolve] Iter: 230 overflow: 0.964538 HPWL: 3231873134
+[NesterovSolve] Iter: 240 overflow: 0.953486 HPWL: 3957812480
+[NesterovSolve] Iter: 250 overflow: 0.941198 HPWL: 4700125689
+[NesterovSolve] Iter: 260 overflow: 0.928024 HPWL: 5523382110
+[NesterovSolve] Iter: 270 overflow: 0.912918 HPWL: 6494102749
+[NesterovSolve] Iter: 280 overflow: 0.897129 HPWL: 7521108858
+[NesterovSolve] Iter: 290 overflow: 0.880138 HPWL: 8531664217
+[NesterovSolve] Iter: 300 overflow: 0.863722 HPWL: 9523550162
+[NesterovSolve] Iter: 310 overflow: 0.846052 HPWL: 10624471392
+[NesterovSolve] Iter: 320 overflow: 0.827132 HPWL: 11821939019
+[NesterovSolve] Iter: 330 overflow: 0.804021 HPWL: 12755078220
+[NesterovSolve] Iter: 340 overflow: 0.776268 HPWL: 13524203456
+[NesterovSolve] Iter: 350 overflow: 0.753102 HPWL: 14802657421
+[NesterovSolve] Iter: 360 overflow: 0.733877 HPWL: 15410113458
+[NesterovSolve] Iter: 370 overflow: 0.692048 HPWL: 15686902383
+[NesterovSolve] Iter: 380 overflow: 0.667018 HPWL: 16969881469
+[NesterovSolve] Iter: 390 overflow: 0.638373 HPWL: 18269000988
+[NesterovSolve] Iter: 400 overflow: 0.61075 HPWL: 20100750974
+[NesterovSolve] Iter: 410 overflow: 0.581288 HPWL: 21873711442
+[NesterovSolve] Iter: 420 overflow: 0.549009 HPWL: 23465117018
+[NesterovSolve] Iter: 430 overflow: 0.52041 HPWL: 25211594306
+[NesterovSolve] Iter: 440 overflow: 0.484652 HPWL: 26599825473
+[NesterovSolve] Iter: 450 overflow: 0.445018 HPWL: 27841465968
+[NesterovSolve] Iter: 460 overflow: 0.405299 HPWL: 28952529967
+[NesterovSolve] Iter: 470 overflow: 0.362406 HPWL: 29833538129
+[NesterovSolve] Iter: 480 overflow: 0.324239 HPWL: 30410698973
+[NesterovSolve] Iter: 490 overflow: 0.290902 HPWL: 30705563398
+[NesterovSolve] Iter: 500 overflow: 0.259316 HPWL: 31018579895
+[NesterovSolve] Iter: 510 overflow: 0.231158 HPWL: 31173590752
+[NesterovSolve] Iter: 520 overflow: 0.205408 HPWL: 31282876654
+[NesterovSolve] Iter: 530 overflow: 0.183284 HPWL: 31343097923
+[NesterovSolve] Iter: 540 overflow: 0.163104 HPWL: 31387962874
+[NesterovSolve] Iter: 550 overflow: 0.144385 HPWL: 31417042118
+[NesterovSolve] Iter: 560 overflow: 0.127242 HPWL: 31442416869
+[NesterovSolve] Iter: 570 overflow: 0.111231 HPWL: 31466311709
+[NesterovSolve] Finished with Overflow: 0.099248
+=== 3_2_place_iop 18:47:30
+(trap 'mv ./logs/sky130hd/mos_nanoh/base/3_2_place_iop.tmp.log ./logs/sky130hd/mos_nanoh/base/3_2_place_iop.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/io_placement.tcl -metrics ./logs/sky130hd/mos_nanoh/base/3_2_place_iop.json) 2>&1 | tee ./logs/sky130hd/mos_nanoh/base/3_2_place_iop.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0010] Tentative 0 to set up sections.
+[INFO PPL-0001] Number of slots           11448
+[INFO PPL-0002] Number of I/O             223
+[INFO PPL-0003] Number of I/O w/sink      166
+[INFO PPL-0004] Number of I/O w/o sink    57
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0006] Slots increase factor     0.01
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 82623.48 um.
+=== 3_3_place_gp 18:47:35
+(trap 'mv ./logs/sky130hd/mos_nanoh/base/3_3_place_gp.tmp.log ./logs/sky130hd/mos_nanoh/base/3_3_place_gp.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/global_place.tcl -metrics ./logs/sky130hd/mos_nanoh/base/3_3_place_gp.json) 2>&1 | tee ./logs/sky130hd/mos_nanoh/base/3_3_place_gp.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+global_placement -density 0.66 -pad_left 1 -pad_right 1 -routability_driven -timing_driven
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: 460 2720
+[INFO GPL-0004] CoreAreaLxLy: 20240 21760
+[INFO GPL-0005] CoreAreaUxUy: 2879600 3478880
+[INFO GPL-0006] NumInstances: 526237
+[INFO GPL-0007] NumPlaceInstances: 394482
+[INFO GPL-0008] NumFixedInstances: 131755
+[INFO GPL-0009] NumDummyInstances: 0
+[INFO GPL-0010] NumNets: 394593
+[INFO GPL-0011] NumPins: 1598950
+[INFO GPL-0012] DieAreaLxLy: 0 0
+[INFO GPL-0013] DieAreaUxUy: 2900000 3500000
+[INFO GPL-0014] CoreAreaLxLy: 20240 21760
+[INFO GPL-0015] CoreAreaUxUy: 2879600 3478880
+[INFO GPL-0016] CoreArea: 9885150643200
+[INFO GPL-0017] NonPlaceInstsArea: 164851856000
+[INFO GPL-0018] PlaceInstsArea: 5496920732800
+[INFO GPL-0019] Util(%): 56.55
+[INFO GPL-0020] StdInstsArea: 5496920732800
+[INFO GPL-0021] MacroInstsArea: 0
+[InitialPlace]  Iter: 1 CG residual: 0.00138588 HPWL: 34645538054
+[InitialPlace]  Iter: 2 CG residual: 0.00017983 HPWL: 3657646634
+[InitialPlace]  Iter: 3 CG residual: 0.00002792 HPWL: 3649564396
+[InitialPlace]  Iter: 4 CG residual: 0.00003884 HPWL: 3650704975
+[InitialPlace]  Iter: 5 CG residual: 0.00001723 HPWL: 3632289744
+[InitialPlace]  Iter: 6 CG residual: 0.00001813 HPWL: 3635175640
+[InitialPlace]  Iter: 7 CG residual: 0.00001331 HPWL: 3620159052
+[InitialPlace]  Iter: 8 CG residual: 0.00001383 HPWL: 3623670807
+[InitialPlace]  Iter: 9 CG residual: 0.00001067 HPWL: 3610736868
+[InitialPlace]  Iter: 10 CG residual: 0.00000822 HPWL: 3616924994
+[INFO GPL-0031] FillerInit: NumGCells: 463409
+[INFO GPL-0032] FillerInit: NumGNets: 394593
+[INFO GPL-0033] FillerInit: NumGPins: 1598950
+[INFO GPL-0023] TargetDensity: 0.66
+[INFO GPL-0024] AveragePlaceInstArea: 13934528
+[INFO GPL-0025] IdealBinArea: 21112920
+[INFO GPL-0026] IdealBinCnt: 468203
+[INFO GPL-0027] TotalBinArea: 9885150643200
+[INFO GPL-0028] BinCnt: 512 512
+[INFO GPL-0029] BinSize: 5585 6753
+[INFO GPL-0030] NumBins: 262144
+[NesterovSolve] Iter: 1 overflow: 0.999239 HPWL: 704851433
+[NesterovSolve] Iter: 10 overflow: 0.998447 HPWL: 585888386
+[NesterovSolve] Iter: 20 overflow: 0.997902 HPWL: 518037874
+[NesterovSolve] Iter: 30 overflow: 0.997433 HPWL: 535697795
+[NesterovSolve] Iter: 40 overflow: 0.997095 HPWL: 556032758
+[NesterovSolve] Iter: 50 overflow: 0.996913 HPWL: 575271483
+[NesterovSolve] Iter: 60 overflow: 0.996747 HPWL: 592677407
+[NesterovSolve] Iter: 70 overflow: 0.9966 HPWL: 608187852
+[NesterovSolve] Iter: 80 overflow: 0.996496 HPWL: 622645760
+[NesterovSolve] Iter: 90 overflow: 0.99643 HPWL: 635965894
+[NesterovSolve] Iter: 100 overflow: 0.996463 HPWL: 647841221
+[NesterovSolve] Iter: 110 overflow: 0.996472 HPWL: 658018349
+[NesterovSolve] Iter: 120 overflow: 0.996439 HPWL: 666455394
+[NesterovSolve] Iter: 130 overflow: 0.996369 HPWL: 673867706
+[NesterovSolve] Iter: 140 overflow: 0.996293 HPWL: 684198673
+[NesterovSolve] Iter: 150 overflow: 0.996196 HPWL: 709730939
+[NesterovSolve] Iter: 160 overflow: 0.996023 HPWL: 758801872
+[NesterovSolve] Iter: 170 overflow: 0.995647 HPWL: 818254890
+[NesterovSolve] Iter: 180 overflow: 0.995032 HPWL: 881399895
+[NesterovSolve] Iter: 190 overflow: 0.993969 HPWL: 948605664
+[NesterovSolve] Iter: 200 overflow: 0.992283 HPWL: 1031492063
+[NesterovSolve] Iter: 210 overflow: 0.989859 HPWL: 1144112161
+[NesterovSolve] Iter: 220 overflow: 0.986998 HPWL: 1317657503
+[NesterovSolve] Iter: 230 overflow: 0.983154 HPWL: 1604932138
+[NesterovSolve] Iter: 240 overflow: 0.978382 HPWL: 1991864070
+[NesterovSolve] Iter: 250 overflow: 0.972046 HPWL: 2489905632
+[NesterovSolve] Iter: 260 overflow: 0.963672 HPWL: 3084779762
+[NesterovSolve] Iter: 270 overflow: 0.953131 HPWL: 3790154555
+[NesterovSolve] Iter: 280 overflow: 0.940745 HPWL: 4544190626
+[NesterovSolve] Iter: 290 overflow: 0.926941 HPWL: 5415315602
+[NesterovSolve] Iter: 300 overflow: 0.912087 HPWL: 6382340764
+[NesterovSolve] Iter: 310 overflow: 0.897832 HPWL: 7317835919
+[NesterovSolve] Iter: 320 overflow: 0.882133 HPWL: 8126959185
+[NesterovSolve] Iter: 330 overflow: 0.865941 HPWL: 8869785026
+[NesterovSolve] Iter: 340 overflow: 0.845563 HPWL: 9777145175
+[NesterovSolve] Iter: 350 overflow: 0.823928 HPWL: 10822685152
+[NesterovSolve] Iter: 360 overflow: 0.799017 HPWL: 11702878990
+[INFO GPL-0100] worst slack -3.39e-08
+[INFO GPL-0103] Weighted 39083 nets.
+[NesterovSolve] Iter: 370 overflow: 0.777168 HPWL: 11355235973
+[NesterovSolve] Iter: 380 overflow: 0.746837 HPWL: 12230432707
+[NesterovSolve] Iter: 390 overflow: 0.723805 HPWL: 13146444279
+[NesterovSolve] Iter: 400 overflow: 0.69385 HPWL: 14034645332
+[NesterovSolve] Iter: 410 overflow: 0.665663 HPWL: 15286741067
+[NesterovSolve] Iter: 420 overflow: 0.634573 HPWL: 16843499715
+[INFO GPL-0100] worst slack -4.46e-08
+[INFO GPL-0103] Weighted 39084 nets.
+[NesterovSolve] Iter: 430 overflow: 0.608791 HPWL: 18685710264
+[NesterovSolve] Snapshot saved at iter = 434
+[NesterovSolve] Iter: 440 overflow: 0.583264 HPWL: 20542831488
+[NesterovSolve] Iter: 450 overflow: 0.546306 HPWL: 22347781592
+[NesterovSolve] Iter: 460 overflow: 0.522096 HPWL: 24155917106
+[NesterovSolve] Iter: 470 overflow: 0.481734 HPWL: 25657882196
+[INFO GPL-0100] worst slack -4.01e-08
+[INFO GPL-0103] Weighted 39082 nets.
+[NesterovSolve] Iter: 480 overflow: 0.448789 HPWL: 27007633938
+[NesterovSolve] Iter: 490 overflow: 0.407383 HPWL: 28130426518
+[NesterovSolve] Iter: 500 overflow: 0.367505 HPWL: 29104826089
+[NesterovSolve] Iter: 510 overflow: 0.327519 HPWL: 29805542742
+[NesterovSolve] Iter: 520 overflow: 0.296234 HPWL: 30146819648
+[INFO GPL-0100] worst slack -3.7e-08
+[INFO GPL-0103] Weighted 39084 nets.
+[NesterovSolve] Iter: 530 overflow: 0.264167 HPWL: 30440377964
+[NesterovSolve] Iter: 540 overflow: 0.23564 HPWL: 30674224482
+[NesterovSolve] Iter: 550 overflow: 0.209641 HPWL: 30779461257
+[INFO GPL-0100] worst slack -3.57e-08
+[INFO GPL-0103] Weighted 39084 nets.
+[INFO GPL-0075] Routability numCall: 1 inflationIterCnt: 1 bloatIterCnt: 0
+[INFO GPL-0036] TileLxLy: 0 0
+[INFO GPL-0037] TileSize: 6900 6900
+[INFO GPL-0038] TileCnt: 420 507
+[INFO GPL-0039] numRoutingLayers: 6
+[INFO GPL-0040] NumTiles: 212940
+[INFO GPL-0063] TotalRouteOverflowH2: 106650.45027041435
+[INFO GPL-0064] TotalRouteOverflowV2: 25369.7666554451
+[INFO GPL-0065] OverflowTileCnt2: 134627
+[INFO GPL-0066] 0.5%RC: 7.077862968413709
+[INFO GPL-0067] 1.0%RC: 6.603638439004194
+[INFO GPL-0068] 2.0%RC: 6.054691196509187
+[INFO GPL-0069] 5.0%RC: 4.1534053465951475
+[INFO GPL-0070] 0.5rcK: 1
+[INFO GPL-0071] 1.0rcK: 1
+[INFO GPL-0072] 2.0rcK: 0
+[INFO GPL-0073] 5.0rcK: 0
+[INFO GPL-0074] FinalRC: 6.8407507
+[INFO GPL-0045] InflatedAreaDelta: 1413450504116
+[INFO GPL-0046] TargetDensity: 0.66
+[INFO GPL-0049] WhiteSpaceArea: 9720298787200
+[INFO GPL-0050] NesterovInstsArea: 5496920732800
+[INFO GPL-0051] TotalFillerArea: 918476426112
+[INFO GPL-0052] TotalGCellsArea: 6415397158912
+[INFO GPL-0053] ExpectedTotalGCellsArea: 7828847663028
+[INFO GPL-0054] NewTargetDensity: 0.8054123
+[INFO GPL-0055] NewWhiteSpaceArea: 9720298787200
+[INFO GPL-0056] MovableArea: 7828847722496
+[INFO GPL-0057] NewNesterovInstsArea: 6910371236916
+[INFO GPL-0058] NewTotalFillerArea: 918476485580
+[INFO GPL-0059] NewTotalGCellsArea: 7828847722496
+[NesterovSolve] Revert back to snapshot coordi
+[NesterovSolve] Iter: 560 overflow: 0.498357 HPWL: 37266182029
+[NesterovSolve] Iter: 570 overflow: 0.378453 HPWL: 56004940200
+[NesterovSolve] Iter: 580 overflow: 0.445906 HPWL: 43643760888
+[NesterovSolve] Iter: 590 overflow: 0.396313 HPWL: 42573679371
+[NesterovSolve] Iter: 600 overflow: 0.361044 HPWL: 46124111056
+[NesterovSolve] Iter: 610 overflow: 0.385615 HPWL: 42534363525
+[NesterovSolve] Iter: 620 overflow: 0.3441 HPWL: 42435751901
+[NesterovSolve] Iter: 630 overflow: 0.329524 HPWL: 42011065375
+[NesterovSolve] Iter: 640 overflow: 0.307334 HPWL: 41405238503
+[NesterovSolve] Iter: 650 overflow: 0.279724 HPWL: 41051886592
+[NesterovSolve] Iter: 660 overflow: 0.256842 HPWL: 40603145852
+[NesterovSolve] Iter: 670 overflow: 0.232002 HPWL: 40162783047
+[NesterovSolve] Iter: 680 overflow: 0.207195 HPWL: 39865970797
+[INFO GPL-0075] Routability numCall: 2 inflationIterCnt: 2 bloatIterCnt: 0
+bash: line 1: 78538 Killed                     env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init /home/rehan/eda/orfs-2024/flow/scripts/global_place.tcl -metrics ./logs/sky130hd/mos_nanoh/base/3_3_place_gp.json
+make: *** [Makefile:668: do-3_3_place_gp] Error 137

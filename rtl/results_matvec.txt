@@ -1,0 +1,8 @@
+unit                   cycles  vectors mismatch  warn  transistors  T/weight
+mv_const_16x16              1      200        0     0       228694     893.3
+mv_rom_16x16_l4            65      200        0     1        31778     124.1
+mv_const_64x64              1      200        0     0      2185382     533.5
+mv_rom_64x64_l8           513      200        0     1        87660      21.4
+mv_rom_64x64_l16          257      200        0     1       103360      25.2
+
+ALL BIT-EXACT

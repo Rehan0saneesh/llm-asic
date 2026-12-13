@@ -1,0 +1,12 @@
+{
+ "tokens": 128,
+ "weight_format": "INT4 per-row (compiled ROM image), activations bf16",
+ "ppl_fp": 6.163036170736946,
+ "ppl_chip": 6.373531164107778,
+ "kl_fp_chip": 0.1355258673429489,
+ "top1_agreement": 0.8359375,
+ "next_token_acc_fp": 0.5196850299835205,
+ "next_token_acc_chip": 0.5039370059967041,
+ "minutes": 23.018598266442616,
+ "mode": "rom_nofold"
+}

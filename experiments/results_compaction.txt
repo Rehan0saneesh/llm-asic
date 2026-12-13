@@ -1,0 +1,40 @@
+L=1986 depth=0.1 trial=0 done in 97s
+L=1995 depth=0.1 trial=1 done in 106s
+L=1990 depth=0.5 trial=0 done in 103s
+L=1990 depth=0.5 trial=1 done in 103s
+L=1997 depth=0.9 trial=0 done in 115s
+L=1986 depth=0.9 trial=1 done in 113s
+L=4033 depth=0.1 trial=0 done in 218s
+L=4034 depth=0.1 trial=1 done in 214s
+L=4035 depth=0.5 trial=0 done in 206s
+L=4033 depth=0.5 trial=1 done in 220s
+L=4035 depth=0.9 trial=0 done in 219s
+L=4034 depth=0.9 trial=1 done in 221s
+
+   ctx  budget policy   positions  accuracy
+  2048       - full     keep      6/6   (100%)
+  2048    1024 evict    keep      2/6   (33%)
+  2048    1024 evict    reindex   2/6   (33%)
+  2048    1024 merge    keep      2/6   (33%)
+  2048    1024 merge    reindex   2/6   (33%)
+  2048    1024 recent   keep      4/6   (67%)
+  2048    1024 recent   reindex   4/6   (67%)
+  2048     512 evict    keep      2/6   (33%)
+  2048     512 evict    reindex   2/6   (33%)
+  2048     512 merge    keep      2/6   (33%)
+  2048     512 merge    reindex   2/6   (33%)
+  2048     512 recent   keep      2/6   (33%)
+  2048     512 recent   reindex   2/6   (33%)
+  4096       - full     keep      6/6   (100%)
+  4096    1024 evict    keep      2/6   (33%)
+  4096    1024 evict    reindex   2/6   (33%)
+  4096    1024 merge    keep      2/6   (33%)
+  4096    1024 merge    reindex   2/6   (33%)
+  4096    1024 recent   keep      2/6   (33%)
+  4096    1024 recent   reindex   2/6   (33%)
+  4096     512 evict    keep      1/6   (17%)
+  4096     512 evict    reindex   1/6   (17%)
+  4096     512 merge    keep      0/6   (0%)
+  4096     512 merge    reindex   0/6   (0%)
+  4096     512 recent   keep      2/6   (33%)
+  4096     512 recent   reindex   2/6   (33%)

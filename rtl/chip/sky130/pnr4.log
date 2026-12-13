@@ -1,0 +1,88 @@
+=== 3_place.sdc 01:51:22
+cp ./results/sky130hd/mos_nanoh/base/2_floorplan.sdc ./results/sky130hd/mos_nanoh/base/3_place.sdc
+=== 4_1_cts 01:51:22
+(trap 'mv ./logs/sky130hd/mos_nanoh/base/4_1_cts.tmp.log ./logs/sky130hd/mos_nanoh/base/4_1_cts.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/cts.tcl -metrics ./logs/sky130hd/mos_nanoh/base/4_1_cts.json) 2>&1 | tee ./logs/sky130hd/mos_nanoh/base/4_1_cts.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+clock_tree_synthesis -sink_clustering_enable -balance_levels
+[INFO CTS-0050] Root buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0051] Sink buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    sky130_fd_sc_hd__clkbuf_16
+[INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_16.
+[INFO CTS-0007] Net "wb_clk_i" found for clock "clk".
+[INFO CTS-0010]  Clock net "wb_clk_i" has 81370 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 1 buffer(s) types.
+[INFO CTS-0200] 0 placement blockages have been identified.
+[INFO CTS-0201] 0 placed hard macros will be treated like blockages.
+[INFO CTS-0027] Generating H-Tree topology for net wb_clk_i.
+[INFO CTS-0028]  Total number of sinks: 81370.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
+[INFO CTS-0206] Best clustering solution was found from clustering size of 10 and clustering diameter of 50.
+[INFO CTS-0019]  Total number of sinks after clustering: 7015.
+[INFO CTS-0024]  Normalized sink region: [(1.70137, 7.33333), (211.682, 255.139)].
+[INFO CTS-0025]     Width:  209.9806.
+[INFO CTS-0026]     Height: 247.8058.
+ Level 1
+    Direction: Vertical
+    Sinks per sub-region: 3508
+    Sub-region size: 209.9806 X 123.9029
+[INFO CTS-0034]     Segment length (rounded): 62.
+ Level 2
+    Direction: Horizontal
+    Sinks per sub-region: 1754
+    Sub-region size: 104.9903 X 123.9029
+[INFO CTS-0034]     Segment length (rounded): 52.
+ Level 3
+    Direction: Vertical
+    Sinks per sub-region: 877
+    Sub-region size: 104.9903 X 61.9514
+[INFO CTS-0034]     Segment length (rounded): 30.
+ Level 4
+    Direction: Horizontal
+    Sinks per sub-region: 439
+    Sub-region size: 52.4952 X 61.9514
+[INFO CTS-0034]     Segment length (rounded): 26.
+ Level 5
+    Direction: Vertical
+    Sinks per sub-region: 220
+    Sub-region size: 52.4952 X 30.9757
+[INFO CTS-0034]     Segment length (rounded): 16.
+ Level 6
+    Direction: Horizontal
+    Sinks per sub-region: 110
+    Sub-region size: 26.2476 X 30.9757
+[INFO CTS-0034]     Segment length (rounded): 14.
+ Level 7
+    Direction: Vertical
+    Sinks per sub-region: 55
+    Sub-region size: 26.2476 X 15.4879
+[INFO CTS-0034]     Segment length (rounded): 8.
+ Level 8
+    Direction: Horizontal
+    Sinks per sub-region: 28
+    Sub-region size: 13.1238 X 15.4879
+[INFO CTS-0034]     Segment length (rounded): 6.
+ Level 9
+    Direction: Vertical
+    Sinks per sub-region: 14
+    Sub-region size: 13.1238 X 7.7439
+[INFO CTS-0034]     Segment length (rounded): 4.
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 7015.
+[INFO CTS-0018]     Created 7717 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 9.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 10.
+[INFO CTS-0015]     Created 7717 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 2:5, 3:6, 4:17, 5:37, 6:50, 7:66, 8:85, 9:302, 10:810, 11:1870, 12:2183, 13:1342, 14:436, 15:104, 16:43, 17:33, 18:39, 19:32, 20:18, 21:15, 22:9, 23:8, 24:6, 25:5, 26:1, 27:2..
+[INFO CTS-0017]     Max level of the clock tree: 9.
+[INFO CTS-0098] Clock net "wb_clk_i"
+[INFO CTS-0099]  Sinks 81370
+[INFO CTS-0100]  Leaf buffers 7012
+[INFO CTS-0101]  Average sink wire length 5994.45 um
+[INFO CTS-0102]  Path depth 9 - 10
+Warning: There are 76 unconstrained endpoints.

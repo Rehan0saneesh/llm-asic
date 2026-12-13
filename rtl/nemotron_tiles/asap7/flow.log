@@ -1,0 +1,1721 @@
+make: Entering directory '/home/rehan/eda/orfs-2024/flow'
+[INFO-FLOW] ASU ASAP7 - version 2
+Default PVT selection: BC
+mkdir -p results/asap7/nemo_q16/base/
+echo 2500 > results/asap7/nemo_q16/base/clock_period.txt
+/home/rehan/eda/orfs-2024/flow/util/markDontUse.py -p "*x1p*_ASAP7* *xp*_ASAP7* SDF* ICG*" -i /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_AO_RVT_FF_nldm_211120.lib.gz -o objects/asap7/nemo_q16/base/lib/asap7sc7p5t_AO_RVT_FF_nldm_211120.lib
+/home/rehan/eda/orfs-2024/flow/util/markDontUse.py:33: SyntaxWarning: "\)" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\)"? A raw string is also an option.
+  pattern = r"(^\s*cell\s*\(\s*([\"]*"+"[\"]*|[\"]*".join(patternList)+"[\"]*)\)\s*\{)"
+/home/rehan/eda/orfs-2024/flow/util/markDontUse.py:37: DeprecationWarning: 'count' is passed as positional argument
+  content, count = re.subn(pattern, replace, content, 0, re.M)
+Opening file for replace: /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_AO_RVT_FF_nldm_211120.lib.gz
+Marked 19 cells as dont_use
+Commented 0 lines containing "original_pin"
+Replaced malformed functions 0
+Writing replaced file: objects/asap7/nemo_q16/base/lib/asap7sc7p5t_AO_RVT_FF_nldm_211120.lib
+/home/rehan/eda/orfs-2024/flow/util/markDontUse.py -p "*x1p*_ASAP7* *xp*_ASAP7* SDF* ICG*" -i /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib.gz -o objects/asap7/nemo_q16/base/lib/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib
+/home/rehan/eda/orfs-2024/flow/util/markDontUse.py:33: SyntaxWarning: "\)" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\)"? A raw string is also an option.
+  pattern = r"(^\s*cell\s*\(\s*([\"]*"+"[\"]*|[\"]*".join(patternList)+"[\"]*)\)\s*\{)"
+/home/rehan/eda/orfs-2024/flow/util/markDontUse.py:37: DeprecationWarning: 'count' is passed as positional argument
+  content, count = re.subn(pattern, replace, content, 0, re.M)
+Opening file for replace: /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib.gz
+Marked 6 cells as dont_use
+Commented 0 lines containing "original_pin"
+Replaced malformed functions 0
+Writing replaced file: objects/asap7/nemo_q16/base/lib/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib
+/home/rehan/eda/orfs-2024/flow/util/markDontUse.py -p "*x1p*_ASAP7* *xp*_ASAP7* SDF* ICG*" -i /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_OA_RVT_FF_nldm_211120.lib.gz -o objects/asap7/nemo_q16/base/lib/asap7sc7p5t_OA_RVT_FF_nldm_211120.lib
+/home/rehan/eda/orfs-2024/flow/util/markDontUse.py:33: SyntaxWarning: "\)" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\)"? A raw string is also an option.
+  pattern = r"(^\s*cell\s*\(\s*([\"]*"+"[\"]*|[\"]*".join(patternList)+"[\"]*)\)\s*\{)"
+/home/rehan/eda/orfs-2024/flow/util/markDontUse.py:37: DeprecationWarning: 'count' is passed as positional argument
+  content, count = re.subn(pattern, replace, content, 0, re.M)
+Opening file for replace: /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_OA_RVT_FF_nldm_211120.lib.gz
+Marked 19 cells as dont_use
+Commented 0 lines containing "original_pin"
+Replaced malformed functions 0
+Writing replaced file: objects/asap7/nemo_q16/base/lib/asap7sc7p5t_OA_RVT_FF_nldm_211120.lib
+/home/rehan/eda/orfs-2024/flow/util/markDontUse.py -p "*x1p*_ASAP7* *xp*_ASAP7* SDF* ICG*" -i /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz -o objects/asap7/nemo_q16/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib
+/home/rehan/eda/orfs-2024/flow/util/markDontUse.py:33: SyntaxWarning: "\)" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\)"? A raw string is also an option.
+  pattern = r"(^\s*cell\s*\(\s*([\"]*"+"[\"]*|[\"]*".join(patternList)+"[\"]*)\)\s*\{)"
+/home/rehan/eda/orfs-2024/flow/util/markDontUse.py:37: DeprecationWarning: 'count' is passed as positional argument
+  content, count = re.subn(pattern, replace, content, 0, re.M)
+Opening file for replace: /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz
+Marked 19 cells as dont_use
+Commented 0 lines containing "original_pin"
+Replaced malformed functions 0
+Writing replaced file: objects/asap7/nemo_q16/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib
+/home/rehan/eda/orfs-2024/flow/util/markDontUse.py -p "*x1p*_ASAP7* *xp*_ASAP7* SDF* ICG*" -i /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib -o objects/asap7/nemo_q16/base/lib/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib
+/home/rehan/eda/orfs-2024/flow/util/markDontUse.py:33: SyntaxWarning: "\)" is an invalid escape sequence. Such sequences will not work in the future. Did you mean "\\)"? A raw string is also an option.
+  pattern = r"(^\s*cell\s*\(\s*([\"]*"+"[\"]*|[\"]*".join(patternList)+"[\"]*)\)\s*\{)"
+/home/rehan/eda/orfs-2024/flow/util/markDontUse.py:37: DeprecationWarning: 'count' is passed as positional argument
+  content, count = re.subn(pattern, replace, content, 0, re.M)
+Opening file for replace: /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib
+Marked 18 cells as dont_use
+Commented 0 lines containing "original_pin"
+Replaced malformed functions 0
+Writing replaced file: objects/asap7/nemo_q16/base/lib/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib
+/home/rehan/eda/orfs-2024/flow/util/mergeLib.pl asap7_merged  ./objects/asap7/nemo_q16/base/lib/asap7sc7p5t_AO_RVT_FF_nldm_211120.lib  ./objects/asap7/nemo_q16/base/lib/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib  ./objects/asap7/nemo_q16/base/lib/asap7sc7p5t_OA_RVT_FF_nldm_211120.lib  ./objects/asap7/nemo_q16/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib ./objects/asap7/nemo_q16/base/lib/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib > objects/asap7/nemo_q16/base/lib/merged.lib
+mkdir -p ./results/asap7/nemo_q16/base ./logs/asap7/nemo_q16/base ./reports/asap7/nemo_q16/base
+(env /usr/bin/yosys -v 3 -c /home/rehan/eda/orfs-2024/flow/scripts/synth.tcl) 2>&1 | tee ./logs/asap7/nemo_q16/base/1_1_yosys.log
+1. Executing Verilog-2005 frontend: /home/rehan/llm-asic/rtl/nemotron_tiles/asap7/src/mos_core.sv
+2. Executing Verilog-2005 frontend: /home/rehan/llm-asic/rtl/nemotron_tiles/asap7/src/tt_um_mos_matvec.sv
+3. Executing Liberty frontend: ./objects/asap7/nemo_q16/base/lib/asap7sc7p5t_AO_RVT_FF_nldm_211120.lib
+4. Executing Liberty frontend: ./objects/asap7/nemo_q16/base/lib/asap7sc7p5t_INVBUF_RVT_FF_nldm_220122.lib
+5. Executing Liberty frontend: ./objects/asap7/nemo_q16/base/lib/asap7sc7p5t_OA_RVT_FF_nldm_211120.lib
+6. Executing Liberty frontend: ./objects/asap7/nemo_q16/base/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib
+7. Executing Liberty frontend: ./objects/asap7/nemo_q16/base/lib/asap7sc7p5t_SEQ_RVT_FF_nldm_220123.lib
+8. Executing Verilog-2005 frontend: /home/rehan/eda/orfs-2024/flow/platforms/asap7/yoSys/cells_clkgate_R.v
+Using ABC speed script.
+[FLOW] Extracting clock period from SDC file: ./results/asap7/nemo_q16/base/clock_period.txt
+[FLOW] Setting clock period to 2500
+9. Executing SYNTH pass.
+9.1. Executing HIERARCHY pass (managing design hierarchy).
+9.2. Executing AST frontend in derive mode using pre-parsed AST for module `\tt_um_mos_matvec'.
+9.2.1. Analyzing design hierarchy..
+9.2.2. Executing AST frontend in derive mode using pre-parsed AST for module `\mos_core'.
+9.2.3. Analyzing design hierarchy..
+9.2.4. Analyzing design hierarchy..
+9.3. Executing PROC pass (convert processes to netlists).
+9.3.1. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+9.3.2. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+9.3.3. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+9.3.4. Executing PROC_INIT pass (extract init attributes).
+9.3.5. Executing PROC_ARST pass (detect async resets in processes).
+9.3.6. Executing PROC_ROM pass (convert switches to ROMs).
+9.3.7. Executing PROC_MUX pass (convert decision trees to multiplexers).
+9.3.8. Executing PROC_DLATCH pass (convert process syncs to latches).
+9.3.9. Executing PROC_DFF pass (convert process syncs to FFs).
+9.3.10. Executing PROC_MEMWR pass (convert process memory writes to cells).
+9.3.11. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+9.3.12. Executing OPT_EXPR pass (perform const folding).
+9.4. Executing CHECK pass (checking for obvious problems).
+9.5. Executing FLATTEN pass (flatten design).
+9.6. Executing OPT_EXPR pass (perform const folding).
+9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.8. Executing CHECK pass (checking for obvious problems).
+9.9. Executing OPT pass (performing simple optimizations).
+9.9.1. Executing OPT_EXPR pass (perform const folding).
+9.9.2. Executing OPT_MERGE pass (detect identical cells).
+9.9.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+9.9.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+9.9.5. Executing OPT_MERGE pass (detect identical cells).
+9.9.6. Executing OPT_DFF pass (perform DFF optimizations).
+9.9.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.9.8. Executing OPT_EXPR pass (perform const folding).
+9.9.9. Rerunning OPT passes. (Maybe there is more to do..)
+9.9.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+9.9.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+9.9.12. Executing OPT_MERGE pass (detect identical cells).
+9.9.13. Executing OPT_DFF pass (perform DFF optimizations).
+9.9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.9.15. Executing OPT_EXPR pass (perform const folding).
+9.9.16. Rerunning OPT passes. (Maybe there is more to do..)
+9.9.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+9.9.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+9.9.19. Executing OPT_MERGE pass (detect identical cells).
+9.9.20. Executing OPT_DFF pass (perform DFF optimizations).
+9.9.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.9.22. Executing OPT_EXPR pass (perform const folding).
+9.9.23. Finished fast OPT passes. (There is nothing left to do.)
+9.10. Executing FSM pass (extract and optimize FSM).
+9.10.1. Executing FSM_DETECT pass (finding FSMs in design).
+9.10.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+9.10.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+9.10.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.10.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+9.10.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+9.10.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+9.10.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+9.11. Executing OPT pass (performing simple optimizations).
+9.11.1. Executing OPT_EXPR pass (perform const folding).
+9.11.2. Executing OPT_MERGE pass (detect identical cells).
+9.11.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+9.11.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+9.11.5. Executing OPT_MERGE pass (detect identical cells).
+9.11.6. Executing OPT_DFF pass (perform DFF optimizations).
+9.11.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.11.8. Executing OPT_EXPR pass (perform const folding).
+9.11.9. Rerunning OPT passes. (Maybe there is more to do..)
+9.11.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+9.11.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+9.11.12. Executing OPT_MERGE pass (detect identical cells).
+9.11.13. Executing OPT_DFF pass (perform DFF optimizations).
+9.11.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.11.15. Executing OPT_EXPR pass (perform const folding).
+9.11.16. Rerunning OPT passes. (Maybe there is more to do..)
+9.11.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+9.11.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+9.11.19. Executing OPT_MERGE pass (detect identical cells).
+9.11.20. Executing OPT_DFF pass (perform DFF optimizations).
+9.11.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.11.22. Executing OPT_EXPR pass (perform const folding).
+9.11.23. Finished fast OPT passes. (There is nothing left to do.)
+9.12. Executing WREDUCE pass (reducing word size of cells).
+9.13. Executing PEEPOPT pass (run peephole optimizers).
+9.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.15. Executing ALUMACC pass (create $alu and $macc cells).
+9.16. Executing SHARE pass (SAT-based resource sharing).
+9.17. Executing OPT pass (performing simple optimizations).
+9.17.1. Executing OPT_EXPR pass (perform const folding).
+9.17.2. Executing OPT_MERGE pass (detect identical cells).
+9.17.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+9.17.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+9.17.5. Executing OPT_MERGE pass (detect identical cells).
+9.17.6. Executing OPT_DFF pass (perform DFF optimizations).
+9.17.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.17.8. Executing OPT_EXPR pass (perform const folding).
+9.17.9. Rerunning OPT passes. (Maybe there is more to do..)
+9.17.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+9.17.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+9.17.12. Executing OPT_MERGE pass (detect identical cells).
+9.17.13. Executing OPT_DFF pass (perform DFF optimizations).
+9.17.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.17.15. Executing OPT_EXPR pass (perform const folding).
+9.17.16. Finished fast OPT passes. (There is nothing left to do.)
+9.18. Executing MEMORY pass.
+9.18.1. Executing OPT_MEM pass (optimize memories).
+9.18.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+9.18.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+9.18.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+9.18.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+9.18.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.18.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+9.18.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+9.18.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.18.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+9.19. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.20. Executing OPT pass (performing simple optimizations).
+9.20.1. Executing OPT_EXPR pass (perform const folding).
+9.20.2. Executing OPT_MERGE pass (detect identical cells).
+9.20.3. Executing OPT_DFF pass (perform DFF optimizations).
+9.20.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.20.5. Finished fast OPT passes.
+9.21. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+9.22. Executing OPT pass (performing simple optimizations).
+9.22.1. Executing OPT_EXPR pass (perform const folding).
+9.22.2. Executing OPT_MERGE pass (detect identical cells).
+9.22.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+9.22.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+9.22.5. Executing OPT_MERGE pass (detect identical cells).
+9.22.6. Executing OPT_SHARE pass.
+9.22.7. Executing OPT_DFF pass (perform DFF optimizations).
+9.22.8. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.22.9. Executing OPT_EXPR pass (perform const folding).
+9.22.10. Rerunning OPT passes. (Maybe there is more to do..)
+9.22.11. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+9.22.12. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+9.22.13. Executing OPT_MERGE pass (detect identical cells).
+9.22.14. Executing OPT_SHARE pass.
+9.22.15. Executing OPT_DFF pass (perform DFF optimizations).
+9.22.16. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.22.17. Executing OPT_EXPR pass (perform const folding).
+9.22.18. Rerunning OPT passes. (Maybe there is more to do..)
+9.22.19. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+9.22.20. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+9.22.21. Executing OPT_MERGE pass (detect identical cells).
+9.22.22. Executing OPT_SHARE pass.
+9.22.23. Executing OPT_DFF pass (perform DFF optimizations).
+9.22.24. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.22.25. Executing OPT_EXPR pass (perform const folding).
+9.22.26. Finished fast OPT passes. (There is nothing left to do.)
+9.23. Executing TECHMAP pass (map to technology primitives).
+9.23.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+9.23.2. Continuing TECHMAP pass.
+9.23.34. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+9.23.35. Executing OPT_EXPR pass (perform const folding).
+9.24. Executing OPT pass (performing simple optimizations).
+9.24.1. Executing OPT_EXPR pass (perform const folding).
+9.24.2. Executing OPT_MERGE pass (detect identical cells).
+9.24.3. Executing OPT_DFF pass (perform DFF optimizations).
+9.24.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.24.5. Finished fast OPT passes.
+9.25. Executing ABC pass (technology mapping using ABC).
+9.25.1. Extracting gate netlist of module `\tt_um_mos_matvec' to `<abc-temp-dir>/input.blif'..
+9.26. Executing OPT pass (performing simple optimizations).
+9.26.1. Executing OPT_EXPR pass (perform const folding).
+9.26.2. Executing OPT_MERGE pass (detect identical cells).
+9.26.3. Executing OPT_DFF pass (perform DFF optimizations).
+9.26.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+9.26.5. Finished fast OPT passes.
+9.27. Executing HIERARCHY pass (managing design hierarchy).
+9.27.1. Analyzing design hierarchy..
+9.27.2. Analyzing design hierarchy..
+9.28. Printing statistics.
+9.29. Executing CHECK pass (checking for obvious problems).
+10. Executing OPT pass (performing simple optimizations).
+10.1. Executing OPT_EXPR pass (perform const folding).
+10.2. Executing OPT_MERGE pass (detect identical cells).
+10.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+10.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+10.5. Executing OPT_MERGE pass (detect identical cells).
+10.6. Executing OPT_DFF pass (perform DFF optimizations).
+10.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+10.8. Executing OPT_EXPR pass (perform const folding).
+10.9. Rerunning OPT passes. (Maybe there is more to do..)
+10.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+10.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+10.12. Executing OPT_MERGE pass (detect identical cells).
+10.13. Executing OPT_DFF pass (perform DFF optimizations).
+10.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+10.15. Executing OPT_EXPR pass (perform const folding).
+10.16. Rerunning OPT passes. (Maybe there is more to do..)
+10.17. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+10.18. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+10.19. Executing OPT_MERGE pass (detect identical cells).
+10.20. Executing OPT_DFF pass (perform DFF optimizations).
+10.21. Executing OPT_CLEAN pass (remove unused cells and wires).
+10.22. Executing OPT_EXPR pass (perform const folding).
+10.23. Finished fast OPT passes. (There is nothing left to do.)
+11. Executing EXTRACT_FA pass (find and extract full/half adders).
+12. Executing TECHMAP pass (map to technology primitives).
+12.1. Executing Verilog-2005 frontend: /home/rehan/eda/orfs-2024/flow/platforms/asap7/yoSys/cells_adders_R.v
+12.2. Continuing TECHMAP pass.
+13. Executing TECHMAP pass (map to technology primitives).
+13.1. Executing Verilog-2005 frontend: /usr/bin/../share/yosys/techmap.v
+13.2. Continuing TECHMAP pass.
+14. Executing OPT pass (performing simple optimizations).
+14.1. Executing OPT_EXPR pass (perform const folding).
+14.2. Executing OPT_MERGE pass (detect identical cells).
+14.3. Executing OPT_DFF pass (perform DFF optimizations).
+14.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+14.5. Finished fast OPT passes.
+15. Executing TECHMAP pass (map to technology primitives).
+15.1. Executing Verilog-2005 frontend: /home/rehan/eda/orfs-2024/flow/platforms/asap7/yoSys/cells_latch_R.v
+15.2. Continuing TECHMAP pass.
+16. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+16.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+17. Executing OPT pass (performing simple optimizations).
+17.1. Executing OPT_EXPR pass (perform const folding).
+17.2. Executing OPT_MERGE pass (detect identical cells).
+17.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+17.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+17.5. Executing OPT_MERGE pass (detect identical cells).
+17.6. Executing OPT_DFF pass (perform DFF optimizations).
+17.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+17.8. Executing OPT_EXPR pass (perform const folding).
+17.9. Rerunning OPT passes. (Maybe there is more to do..)
+17.10. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+17.11. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+17.12. Executing OPT_MERGE pass (detect identical cells).
+17.13. Executing OPT_DFF pass (perform DFF optimizations).
+17.14. Executing OPT_CLEAN pass (remove unused cells and wires).
+17.15. Executing OPT_EXPR pass (perform const folding).
+17.16. Finished fast OPT passes. (There is nothing left to do.)
+abc -script /home/rehan/eda/orfs-2024/flow/scripts/abc_speed.script -liberty ./objects/asap7/nemo_q16/base/lib/merged.lib -constr ./objects/asap7/nemo_q16/base/abc.constr -dont_use *x1p*_ASAP7* -dont_use *xp*_ASAP7* -dont_use SDF* -dont_use ICG* -D 2500
+18. Executing ABC pass (technology mapping using ABC).
+18.1. Extracting gate netlist of module `\tt_um_mos_matvec' to `<abc-temp-dir>/input.blif'..
+18.1.1. Executed ABC.
+18.1.2. Re-integrating ABC results.
+19. Executing SETUNDEF pass (replace undef values with defined constants).
+20. Executing SPLITNETS pass (splitting up multi-bit signals).
+21. Executing OPT_CLEAN pass (remove unused cells and wires).
+22. Executing HILOMAP pass (mapping to constant drivers).
+23. Executing INSBUF pass (insert buffer cells for connected wires).
+24. Executing CHECK pass (checking for obvious problems).
+25. Printing statistics.
+26. Executing Verilog backend.
+End of script. Logfile hash: 5db9d7ab3b, time: 11.45s, user: 6.72s, system: 0.27s, MEM: 163.53 MB peak
+Yosys 0.66 (git sha1 86f2ddebc-dirty, g++ 16.1.1 -march=x86-64 -mtune=generic -O2 -fno-plt -fexceptions -fstack-clash-protection -fcf-protection -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/yosys/src=/usr/src/debug/yosys -fPIC -O3) [startdir/yosys at makepkg]
+Time spent: 42% 2x abc (4 sec), 11% 1x extract_fa (1 sec), ...
+mkdir -p ./results/asap7/nemo_q16/base ./logs/asap7/nemo_q16/base ./reports/asap7/nemo_q16/base
+cp ./results/asap7/nemo_q16/base/1_1_yosys.v ./results/asap7/nemo_q16/base/1_synth.v
+mkdir -p ./reports/asap7/nemo_q16/base
+cp /home/rehan/llm-asic/rtl/tt/flow/asap7/constraint.sdc ./results/asap7/nemo_q16/base/1_synth.sdc
+(trap 'mv ./logs/asap7/nemo_q16/base/2_1_floorplan.tmp.log ./logs/asap7/nemo_q16/base/2_1_floorplan.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/floorplan.tcl -metrics ./logs/asap7/nemo_q16/base/2_1_floorplan.json) 2>&1 | tee ./logs/asap7/nemo_q16/base/2_1_floorplan.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13178, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13211, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13244, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13277, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13310, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13343, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13376, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14772, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14805, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14838, timing group from output port.
+[INFO ODB-0222] Reading LEF file: /home/rehan/eda/orfs-2024/flow/platforms/asap7/lef/asap7_tech_1x_201209.lef
+[INFO ODB-0223]     Created 24 technology layers
+[INFO ODB-0224]     Created 9 technology vias
+[INFO ODB-0226] Finished LEF file:  /home/rehan/eda/orfs-2024/flow/platforms/asap7/lef/asap7_tech_1x_201209.lef
+[INFO ODB-0222] Reading LEF file: /home/rehan/eda/orfs-2024/flow/platforms/asap7/lef/asap7sc7p5t_28_R_1x_220121a.lef
+[INFO ODB-0225]     Created 212 library cells
+[INFO ODB-0226] Finished LEF file:  /home/rehan/eda/orfs-2024/flow/platforms/asap7/lef/asap7sc7p5t_28_R_1x_220121a.lef
+
+==========================================================================
+Floorplan check_setup
+--------------------------------------------------------------------------
+Warning: There are 14 unconstrained endpoints.
+number instances in verilog is 4888
+[WARNING IFP-0028] Core area lower left (1.000, 1.000) snapped to (1.026, 1.080).
+[INFO IFP-0001] Added 140 rows of 702 site asap7sc7p5t.
+[INFO RSZ-0026] Removed 267 buffers.
+Default units for flow
+ time 1ps
+ capacitance 1fF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1pW
+ distance 1um
+Warning: There are 14 unconstrained endpoints.
+
+==========================================================================
+floorplan final report_design_area
+--------------------------------------------------------------------------
+Design area 557 u^2 39% utilization.
+(trap 'mv ./logs/asap7/nemo_q16/base/2_2_floorplan_io.tmp.log ./logs/asap7/nemo_q16/base/2_2_floorplan_io.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/io_placement_random.tcl -metrics ./logs/asap7/nemo_q16/base/2_2_floorplan_io.json) 2>&1 | tee ./logs/asap7/nemo_q16/base/2_2_floorplan_io.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13178, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13211, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13244, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13277, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13310, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13343, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13376, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14772, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14805, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14838, timing group from output port.
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0007] Random pin placement.
+(trap 'mv ./logs/asap7/nemo_q16/base/2_3_floorplan_tdms.tmp.log ./logs/asap7/nemo_q16/base/2_3_floorplan_tdms.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/tdms_place.tcl -metrics ./logs/asap7/nemo_q16/base/2_3_floorplan_tdms.json) 2>&1 | tee ./logs/asap7/nemo_q16/base/2_3_floorplan_tdms.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13178, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13211, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13244, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13277, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13310, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13343, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13376, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14772, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14805, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14838, timing group from output port.
+No macros found: Skipping global_placement
+(trap 'mv ./logs/asap7/nemo_q16/base/2_4_floorplan_macro.tmp.log ./logs/asap7/nemo_q16/base/2_4_floorplan_macro.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/macro_place.tcl -metrics ./logs/asap7/nemo_q16/base/2_4_floorplan_macro.json) 2>&1 | tee ./logs/asap7/nemo_q16/base/2_4_floorplan_macro.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13178, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13211, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13244, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13277, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13310, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13343, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13376, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14772, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14805, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14838, timing group from output port.
+[INFO ORD-0030] Using 4 thread(s).
+No macros found: Skipping macro_placement
+(trap 'mv ./logs/asap7/nemo_q16/base/2_5_floorplan_tapcell.tmp.log ./logs/asap7/nemo_q16/base/2_5_floorplan_tapcell.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/tapcell.tcl -metrics ./logs/asap7/nemo_q16/base/2_5_floorplan_tapcell.json) 2>&1 | tee ./logs/asap7/nemo_q16/base/2_5_floorplan_tapcell.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13178, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13211, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13244, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13277, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13310, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13343, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13376, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14772, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14805, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14838, timing group from output port.
+[INFO-FLOW] Tap and End Cap cell insertion
+[INFO-FLOW]   TAP Cell          : TAPCELL_ASAP7_75t_R
+[INFO-FLOW]   ENDCAP Cell       : TAPCELL_ASAP7_75t_R
+[INFO-FLOW]   Halo Around Macro : 2 2
+[INFO-FLOW]   TAP Cell Distance : 25
+[INFO TAP-0004] Inserted 280 endcaps.
+[INFO TAP-0005] Inserted 71 tapcells.
+(trap 'mv ./logs/asap7/nemo_q16/base/2_6_floorplan_pdn.tmp.log ./logs/asap7/nemo_q16/base/2_6_floorplan_pdn.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/pdn.tcl -metrics ./logs/asap7/nemo_q16/base/2_6_floorplan_pdn.json) 2>&1 | tee ./logs/asap7/nemo_q16/base/2_6_floorplan_pdn.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13178, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13211, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13244, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13277, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13310, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13343, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13376, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14772, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14805, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14838, timing group from output port.
+[INFO PDN-0001] Inserting grid: top
+cp ./results/asap7/nemo_q16/base/2_6_floorplan_pdn.odb ./results/asap7/nemo_q16/base/2_floorplan.odb
+(trap 'mv ./logs/asap7/nemo_q16/base/3_1_place_gp_skip_io.tmp.log ./logs/asap7/nemo_q16/base/3_1_place_gp_skip_io.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/global_place_skip_io.tcl -metrics ./logs/asap7/nemo_q16/base/3_1_place_gp_skip_io.json) 2>&1 | tee ./logs/asap7/nemo_q16/base/3_1_place_gp_skip_io.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13178, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13211, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13244, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13277, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13310, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13343, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13376, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14772, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14805, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14838, timing group from output port.
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: 54 270
+[INFO GPL-0004] CoreAreaLxLy: 1026 1080
+[INFO GPL-0005] CoreAreaUxUy: 38934 38880
+[INFO GPL-0006] NumInstances: 4972
+[INFO GPL-0007] NumPlaceInstances: 4621
+[INFO GPL-0008] NumFixedInstances: 351
+[INFO GPL-0009] NumDummyInstances: 0
+[INFO GPL-0010] NumNets: 5399
+[INFO GPL-0011] NumPins: 16053
+[INFO GPL-0012] DieAreaLxLy: 0 0
+[INFO GPL-0013] DieAreaUxUy: 39976 39976
+[INFO GPL-0014] CoreAreaLxLy: 1026 1080
+[INFO GPL-0015] CoreAreaUxUy: 38934 38880
+[INFO GPL-0016] CoreArea: 1432922400
+[INFO GPL-0017] NonPlaceInstsArea: 10235160
+[INFO GPL-0018] PlaceInstsArea: 826102800
+[INFO GPL-0019] Util(%): 58.07
+[INFO GPL-0020] StdInstsArea: 826102800
+[INFO GPL-0021] MacroInstsArea: 0
+[INFO GPL-0031] FillerInit: NumGCells: 5628
+[INFO GPL-0032] FillerInit: NumGNets: 5399
+[INFO GPL-0033] FillerInit: NumGPins: 16053
+[INFO GPL-0023] TargetDensity: 0.70
+[INFO GPL-0024] AveragePlaceInstArea: 178771
+[INFO GPL-0025] IdealBinArea: 255387
+[INFO GPL-0026] IdealBinCnt: 5610
+[INFO GPL-0027] TotalBinArea: 1432922400
+[INFO GPL-0028] BinCnt: 64 64
+[INFO GPL-0029] BinSize: 593 591
+[INFO GPL-0030] NumBins: 4096
+[NesterovSolve] Iter: 1 overflow: 0.98911 HPWL: 3655509
+[NesterovSolve] Iter: 10 overflow: 0.992578 HPWL: 879910
+[NesterovSolve] Iter: 20 overflow: 0.992574 HPWL: 780681
+[NesterovSolve] Iter: 30 overflow: 0.992417 HPWL: 757944
+[NesterovSolve] Iter: 40 overflow: 0.992422 HPWL: 749958
+[NesterovSolve] Iter: 50 overflow: 0.992257 HPWL: 747676
+[NesterovSolve] Iter: 60 overflow: 0.991832 HPWL: 745978
+[NesterovSolve] Iter: 70 overflow: 0.991397 HPWL: 746360
+[NesterovSolve] Iter: 80 overflow: 0.990858 HPWL: 753852
+[NesterovSolve] Iter: 90 overflow: 0.990772 HPWL: 772995
+[NesterovSolve] Iter: 100 overflow: 0.989686 HPWL: 811363
+[NesterovSolve] Iter: 110 overflow: 0.987751 HPWL: 862054
+[NesterovSolve] Iter: 120 overflow: 0.984774 HPWL: 969742
+[NesterovSolve] Iter: 130 overflow: 0.977883 HPWL: 1211127
+[NesterovSolve] Iter: 140 overflow: 0.964728 HPWL: 1591702
+[NesterovSolve] Iter: 150 overflow: 0.945322 HPWL: 2025518
+[NesterovSolve] Iter: 160 overflow: 0.926357 HPWL: 2425824
+[NesterovSolve] Iter: 170 overflow: 0.908124 HPWL: 2828319
+[NesterovSolve] Iter: 180 overflow: 0.883559 HPWL: 3309757
+[NesterovSolve] Iter: 190 overflow: 0.854495 HPWL: 3854148
+[NesterovSolve] Iter: 200 overflow: 0.823194 HPWL: 4436640
+[NesterovSolve] Iter: 210 overflow: 0.791416 HPWL: 5030553
+[NesterovSolve] Iter: 220 overflow: 0.75249 HPWL: 5576358
+[NesterovSolve] Iter: 230 overflow: 0.713466 HPWL: 6098421
+[NesterovSolve] Iter: 240 overflow: 0.672931 HPWL: 6605337
+[NesterovSolve] Iter: 250 overflow: 0.627084 HPWL: 7091381
+[NesterovSolve] Iter: 260 overflow: 0.579321 HPWL: 7546986
+[NesterovSolve] Iter: 270 overflow: 0.52487 HPWL: 7919905
+[NesterovSolve] Iter: 280 overflow: 0.471344 HPWL: 8255493
+[NesterovSolve] Iter: 290 overflow: 0.418961 HPWL: 8602010
+[NesterovSolve] Iter: 300 overflow: 0.368316 HPWL: 8795438
+[NesterovSolve] Iter: 310 overflow: 0.329966 HPWL: 8901113
+[NesterovSolve] Iter: 320 overflow: 0.305138 HPWL: 8983641
+[NesterovSolve] Iter: 330 overflow: 0.270653 HPWL: 9058091
+[NesterovSolve] Iter: 340 overflow: 0.240866 HPWL: 9112069
+[NesterovSolve] Iter: 350 overflow: 0.210535 HPWL: 9159306
+[NesterovSolve] Iter: 360 overflow: 0.186109 HPWL: 9201255
+[NesterovSolve] Iter: 370 overflow: 0.163602 HPWL: 9229243
+[NesterovSolve] Iter: 380 overflow: 0.139498 HPWL: 9256251
+[NesterovSolve] Iter: 390 overflow: 0.121724 HPWL: 9288492
+[NesterovSolve] Iter: 400 overflow: 0.104607 HPWL: 9320986
+[NesterovSolve] Finished with Overflow: 0.099193
+(trap 'mv ./logs/asap7/nemo_q16/base/3_2_place_iop.tmp.log ./logs/asap7/nemo_q16/base/3_2_place_iop.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/io_placement.tcl -metrics ./logs/asap7/nemo_q16/base/3_2_place_iop.json) 2>&1 | tee ./logs/asap7/nemo_q16/base/3_2_place_iop.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13178, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13211, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13244, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13277, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13310, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13343, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13376, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14772, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14805, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14838, timing group from output port.
+Found 0 macro blocks.
+Using 2 tracks default min distance between IO pins.
+[INFO PPL-0010] Tentative 0 to set up sections.
+[INFO PPL-0001] Number of slots           1612
+[INFO PPL-0002] Number of I/O             43
+[INFO PPL-0003] Number of I/O w/sink      38
+[INFO PPL-0004] Number of I/O w/o sink    5
+[INFO PPL-0005] Slots per section         200
+[INFO PPL-0006] Slots increase factor     0.01
+[INFO PPL-0008] Successfully assigned pins to sections.
+[INFO PPL-0012] I/O nets HPWL: 360.52 um.
+(trap 'mv ./logs/asap7/nemo_q16/base/3_3_place_gp.tmp.log ./logs/asap7/nemo_q16/base/3_3_place_gp.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/global_place.tcl -metrics ./logs/asap7/nemo_q16/base/3_3_place_gp.json) 2>&1 | tee ./logs/asap7/nemo_q16/base/3_3_place_gp.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13178, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13211, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13244, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13277, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13310, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13343, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13376, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14772, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14805, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14838, timing group from output port.
+global_placement -density 0.70 -pad_left 2 -pad_right 2 -routability_driven -timing_driven
+[INFO GPL-0002] DBU: 1000
+[INFO GPL-0003] SiteSize: 54 270
+[INFO GPL-0004] CoreAreaLxLy: 1026 1080
+[INFO GPL-0005] CoreAreaUxUy: 38934 38880
+[INFO GPL-0006] NumInstances: 4972
+[INFO GPL-0007] NumPlaceInstances: 4621
+[INFO GPL-0008] NumFixedInstances: 351
+[INFO GPL-0009] NumDummyInstances: 0
+[INFO GPL-0010] NumNets: 5399
+[INFO GPL-0011] NumPins: 16096
+[INFO GPL-0012] DieAreaLxLy: 0 0
+[INFO GPL-0013] DieAreaUxUy: 39976 39976
+[INFO GPL-0014] CoreAreaLxLy: 1026 1080
+[INFO GPL-0015] CoreAreaUxUy: 38934 38880
+[INFO GPL-0016] CoreArea: 1432922400
+[INFO GPL-0017] NonPlaceInstsArea: 10235160
+[INFO GPL-0018] PlaceInstsArea: 826102800
+[INFO GPL-0019] Util(%): 58.07
+[INFO GPL-0020] StdInstsArea: 826102800
+[INFO GPL-0021] MacroInstsArea: 0
+[InitialPlace]  Iter: 1 CG residual: 0.00140412 HPWL: 14182363
+[InitialPlace]  Iter: 2 CG residual: 0.00039631 HPWL: 6562115
+[InitialPlace]  Iter: 3 CG residual: 0.00018791 HPWL: 6521138
+[InitialPlace]  Iter: 4 CG residual: 0.00048100 HPWL: 6520437
+[InitialPlace]  Iter: 5 CG residual: 0.00017793 HPWL: 6502649
+[InitialPlace]  Iter: 6 CG residual: 0.00006883 HPWL: 6499799
+[InitialPlace]  Iter: 7 CG residual: 0.00017045 HPWL: 6484575
+[InitialPlace]  Iter: 8 CG residual: 0.00014869 HPWL: 6487405
+[InitialPlace]  Iter: 9 CG residual: 0.00009667 HPWL: 6481047
+[InitialPlace]  Iter: 10 CG residual: 0.00009310 HPWL: 6478496
+[InitialPlace]  Iter: 11 CG residual: 0.00004903 HPWL: 6472656
+[InitialPlace]  Iter: 12 CG residual: 0.00001033 HPWL: 6470195
+[InitialPlace]  Iter: 13 CG residual: 0.00009167 HPWL: 6467017
+[InitialPlace]  Iter: 14 CG residual: 0.00003478 HPWL: 6473954
+[InitialPlace]  Iter: 15 CG residual: 0.00007071 HPWL: 6467613
+[InitialPlace]  Iter: 16 CG residual: 0.00003141 HPWL: 6470487
+[InitialPlace]  Iter: 17 CG residual: 0.00000674 HPWL: 6465836
+[INFO GPL-0031] FillerInit: NumGCells: 5628
+[INFO GPL-0032] FillerInit: NumGNets: 5399
+[INFO GPL-0033] FillerInit: NumGPins: 16096
+[INFO GPL-0023] TargetDensity: 0.70
+[INFO GPL-0024] AveragePlaceInstArea: 178771
+[INFO GPL-0025] IdealBinArea: 255387
+[INFO GPL-0026] IdealBinCnt: 5610
+[INFO GPL-0027] TotalBinArea: 1432922400
+[INFO GPL-0028] BinCnt: 64 64
+[INFO GPL-0029] BinSize: 593 591
+[INFO GPL-0030] NumBins: 4096
+[NesterovSolve] Iter: 1 overflow: 0.952705 HPWL: 4251876
+[NesterovSolve] Iter: 10 overflow: 0.953752 HPWL: 1978592
+[NesterovSolve] Iter: 20 overflow: 0.951188 HPWL: 1992342
+[NesterovSolve] Iter: 30 overflow: 0.950056 HPWL: 2049289
+[NesterovSolve] Iter: 40 overflow: 0.948981 HPWL: 2089096
+[NesterovSolve] Iter: 50 overflow: 0.947974 HPWL: 2112213
+[NesterovSolve] Iter: 60 overflow: 0.946355 HPWL: 2126537
+[NesterovSolve] Iter: 70 overflow: 0.945382 HPWL: 2139234
+[NesterovSolve] Iter: 80 overflow: 0.945343 HPWL: 2153962
+[NesterovSolve] Iter: 90 overflow: 0.944517 HPWL: 2172786
+[NesterovSolve] Iter: 100 overflow: 0.943805 HPWL: 2202558
+[NesterovSolve] Iter: 110 overflow: 0.942509 HPWL: 2259511
+[NesterovSolve] Iter: 120 overflow: 0.940099 HPWL: 2377069
+[NesterovSolve] Iter: 130 overflow: 0.934054 HPWL: 2586429
+[NesterovSolve] Iter: 140 overflow: 0.926103 HPWL: 2927673
+[NesterovSolve] Iter: 150 overflow: 0.909427 HPWL: 3358154
+[NesterovSolve] Iter: 160 overflow: 0.88821 HPWL: 3773133
+[NesterovSolve] Iter: 170 overflow: 0.856928 HPWL: 4194717
+[NesterovSolve] Iter: 180 overflow: 0.828354 HPWL: 4689804
+[NesterovSolve] Iter: 190 overflow: 0.796192 HPWL: 5275637
+[INFO GPL-0100] worst slack 5.38e-10
+[INFO GPL-0103] Weighted 538 nets.
+[NesterovSolve] Iter: 200 overflow: 0.761337 HPWL: 5705100
+[NesterovSolve] Iter: 210 overflow: 0.726464 HPWL: 6202383
+[NesterovSolve] Iter: 220 overflow: 0.684229 HPWL: 6791039
+[NesterovSolve] Iter: 230 overflow: 0.642823 HPWL: 7373605
+[INFO GPL-0100] worst slack 4.49e-10
+[INFO GPL-0103] Weighted 537 nets.
+[NesterovSolve] Iter: 240 overflow: 0.596366 HPWL: 7798346
+[NesterovSolve] Snapshot saved at iter = 239
+[NesterovSolve] Iter: 250 overflow: 0.553634 HPWL: 8141607
+[NesterovSolve] Iter: 260 overflow: 0.501246 HPWL: 8503847
+[INFO GPL-0100] worst slack 4.93e-10
+[INFO GPL-0103] Weighted 532 nets.
+[NesterovSolve] Iter: 270 overflow: 0.449739 HPWL: 8714363
+[NesterovSolve] Iter: 280 overflow: 0.394484 HPWL: 8900836
+[NesterovSolve] Iter: 290 overflow: 0.347496 HPWL: 9065371
+[NesterovSolve] Iter: 300 overflow: 0.314799 HPWL: 9143938
+[NesterovSolve] Iter: 310 overflow: 0.284358 HPWL: 9202047
+[INFO GPL-0100] worst slack 4.64e-10
+[INFO GPL-0103] Weighted 530 nets.
+[NesterovSolve] Iter: 320 overflow: 0.253305 HPWL: 9292167
+[NesterovSolve] Iter: 330 overflow: 0.22633 HPWL: 9336878
+[INFO GPL-0100] worst slack 4.5e-10
+[INFO GPL-0103] Weighted 538 nets.
+[INFO GPL-0075] Routability numCall: 1 inflationIterCnt: 1 bloatIterCnt: 0
+[INFO GPL-0036] TileLxLy: 0 0
+[INFO GPL-0037] TileSize: 540 540
+[INFO GPL-0038] TileCnt: 74 74
+[INFO GPL-0039] numRoutingLayers: 10
+[INFO GPL-0040] NumTiles: 5476
+[INFO GPL-0063] TotalRouteOverflowH2: 0
+[INFO GPL-0064] TotalRouteOverflowV2: 0
+[INFO GPL-0065] OverflowTileCnt2: 0
+[INFO GPL-0066] 0.5%RC: 1
+[INFO GPL-0067] 1.0%RC: 1
+[INFO GPL-0068] 2.0%RC: 1
+[INFO GPL-0069] 5.0%RC: 0.9875024227561519
+[INFO GPL-0070] 0.5rcK: 1
+[INFO GPL-0071] 1.0rcK: 1
+[INFO GPL-0072] 2.0rcK: 0
+[INFO GPL-0073] 5.0rcK: 0
+[INFO GPL-0074] FinalRC: 1
+[NesterovSolve] Iter: 340 overflow: 0.19588 HPWL: 9378366
+[NesterovSolve] Iter: 350 overflow: 0.175281 HPWL: 9427967
+[NesterovSolve] Iter: 360 overflow: 0.152465 HPWL: 9459552
+[INFO GPL-0100] worst slack 4.33e-10
+[INFO GPL-0103] Weighted 538 nets.
+[NesterovSolve] Iter: 370 overflow: 0.130155 HPWL: 9491973
+[NesterovSolve] Iter: 380 overflow: 0.112981 HPWL: 9515113
+[NesterovSolve] Finished with Overflow: 0.099930
+Warning: There are 14 unconstrained endpoints.
+
+==========================================================================
+global place report_design_area
+--------------------------------------------------------------------------
+Design area 567 u^2 40% utilization.
+(trap 'mv ./logs/asap7/nemo_q16/base/3_4_place_resized.tmp.log ./logs/asap7/nemo_q16/base/3_4_place_resized.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/resize.tcl -metrics ./logs/asap7/nemo_q16/base/3_4_place_resized.json) 2>&1 | tee ./logs/asap7/nemo_q16/base/3_4_place_resized.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13178, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13211, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13244, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13277, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13310, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13343, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13376, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14772, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14805, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14838, timing group from output port.
+Warning: There are 14 unconstrained endpoints.
+
+==========================================================================
+resizer pre report_design_area
+--------------------------------------------------------------------------
+Design area 567 u^2 40% utilization.
+
+==========================================================================
+instance_count
+--------------------------------------------------------------------------
+4972
+
+==========================================================================
+pin_count
+--------------------------------------------------------------------------
+16053
+
+Perform port buffering...
+[INFO RSZ-0027] Inserted 13 input buffers.
+[INFO RSZ-0028] Inserted 10 output buffers.
+Perform buffer insertion...
+[INFO RSZ-0058] Using max wire length 162um.
+[INFO RSZ-0034] Found 8 slew violations.
+[INFO RSZ-0036] Found 9 capacitance violations.
+[INFO RSZ-0038] Inserted 23 buffers in 10 nets.
+[INFO RSZ-0039] Resized 331 instances.
+Repair tie lo fanout...
+[INFO RSZ-0042] Inserted 12 tie TIELOx1_ASAP7_75t_R instances.
+Repair tie hi fanout...
+[INFO RSZ-0042] Inserted 377 tie TIEHIx1_ASAP7_75t_R instances.
+
+==========================================================================
+report_floating_nets
+--------------------------------------------------------------------------
+Warning: There are 14 unconstrained endpoints.
+
+==========================================================================
+resizer report_design_area
+--------------------------------------------------------------------------
+Design area 606 u^2 42% utilization.
+
+==========================================================================
+instance_count
+--------------------------------------------------------------------------
+5405
+
+==========================================================================
+pin_count
+--------------------------------------------------------------------------
+16532
+
+(trap 'mv ./logs/asap7/nemo_q16/base/3_5_place_dp.tmp.log ./logs/asap7/nemo_q16/base/3_5_place_dp.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/detail_place.tcl -metrics ./logs/asap7/nemo_q16/base/3_5_place_dp.json) 2>&1 | tee ./logs/asap7/nemo_q16/base/3_5_place_dp.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13178, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13211, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13244, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13277, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13310, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13343, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13376, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14772, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14805, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14838, timing group from output port.
+Placement Analysis
+---------------------------------
+total displacement       1195.9 u
+average displacement        0.2 u
+max displacement            1.3 u
+original HPWL            9874.7 u
+legalized HPWL          10909.4 u
+delta HPWL                   10 %
+
+Detailed placement improvement.
+Importing netlist into detailed improver.
+[INFO DPO-0100] Creating network with 5405 cells, 43 terminals, 5832 edges and 16575 pins.
+[INFO DPO-0109] Network stats: inst 5448, edges 5832, pins 16575
+[INFO DPO-0110] Number of regions is 1
+[INFO DPO-0401] Setting random seed to 1.
+[INFO DPO-0402] Setting maximum displacement 5 1 to 1350 270 units.
+[INFO DPO-0320] Collected 394 fixed cells (excluded terminal_NI).
+[INFO DPO-0318] Collected 5054 single height cells.
+[INFO DPO-0321] Collected 0 wide cells.
+[INFO DPO-0322] Image (1026, 1080) - (38934, 38880)
+[INFO DPO-0310] Assigned 5054 cells into segments.  Movement in X-direction is 0.000000, movement in Y-direction is 0.000000.
+[INFO DPO-0313] Found 0 cells in wrong regions.
+[INFO DPO-0315] Found 0 row alignment problems.
+[INFO DPO-0314] Found 0 site alignment problems.
+[INFO DPO-0311] Found 0 overlaps between adjacent cells.
+[INFO DPO-0312] Found 0 edge spacing violations and 0 padding violations.
+[INFO DPO-0303] Running algorithm for independent set matching.
+[INFO DPO-0300] Set matching objective is wirelength.
+[INFO DPO-0301] Pass   1 of matching; objective is 1.087569e+07.
+[INFO DPO-0302] End of matching; objective is 1.085494e+07, improvement is 0.19 percent.
+[INFO DPO-0303] Running algorithm for global swaps.
+[INFO DPO-0306] Pass   1 of global swaps; hpwl is 1.073006e+07.
+[INFO DPO-0306] Pass   2 of global swaps; hpwl is 1.071439e+07.
+[INFO DPO-0307] End of global swaps; objective is 1.071439e+07, improvement is 1.29 percent.
+[INFO DPO-0303] Running algorithm for vertical swaps.
+[INFO DPO-0308] Pass   1 of vertical swaps; hpwl is 1.067949e+07.
+[INFO DPO-0309] End of vertical swaps; objective is 1.067949e+07, improvement is 0.33 percent.
+[INFO DPO-0303] Running algorithm for reordering.
+[INFO DPO-0304] Pass   1 of reordering; objective is 1.065572e+07.
+[INFO DPO-0305] End of reordering; objective is 1.065572e+07, improvement is 0.22 percent.
+[INFO DPO-0303] Running algorithm for random improvement.
+[INFO DPO-0324] Random improver is using displacement generator.
+[INFO DPO-0325] Random improver is using hpwl objective.
+[INFO DPO-0326] Random improver cost string is (a).
+[INFO DPO-0332] End of pass, Generator displacement called 101080 times.
+[INFO DPO-0335] Generator displacement, Cumulative attempts 101080, swaps 14602, moves 25139 since last reset.
+[INFO DPO-0333] End of pass, Objective hpwl, Initial cost 1.058487e+07, Scratch cost 1.050543e+07, Incremental cost 1.050543e+07, Mismatch? N
+[INFO DPO-0338] End of pass, Total cost is 1.050543e+07.
+[INFO DPO-0327] Pass   1 of random improver; improvement in cost is 0.75 percent.
+[INFO DPO-0328] End of random improver; improvement is 0.750524 percent.
+[INFO DPO-0380] Cell flipping.
+[INFO DPO-0382] Changed 2566 cell orientations for row compatibility.
+[INFO DPO-0383] Performed 1695 cell flips.
+[INFO DPO-0384] End of flipping; objective is 1.036827e+07, improvement is 1.97 percent.
+[INFO DPO-0313] Found 0 cells in wrong regions.
+[INFO DPO-0315] Found 0 row alignment problems.
+[INFO DPO-0314] Found 0 site alignment problems.
+[INFO DPO-0311] Found 0 overlaps between adjacent cells.
+[INFO DPO-0312] Found 0 edge spacing violations and 0 padding violations.
+Detailed Improvement Results
+------------------------------------------
+Original HPWL            10909.4 u
+Final HPWL               10354.2 u
+Delta HPWL                  -5.1 %
+
+[INFO DPL-0020] Mirrored 765 instances
+[INFO DPL-0021] HPWL before           10354.2 u
+[INFO DPL-0022] HPWL after            10317.3 u
+[INFO DPL-0023] HPWL delta               -0.4 %
+[INFO FLW-0012] Placement violations .
+Warning: There are 14 unconstrained endpoints.
+
+==========================================================================
+detailed place report_design_area
+--------------------------------------------------------------------------
+Design area 606 u^2 42% utilization.
+cp ./results/asap7/nemo_q16/base/3_5_place_dp.odb ./results/asap7/nemo_q16/base/3_place.odb
+cp ./results/asap7/nemo_q16/base/2_floorplan.sdc ./results/asap7/nemo_q16/base/3_place.sdc
+(trap 'mv ./logs/asap7/nemo_q16/base/4_1_cts.tmp.log ./logs/asap7/nemo_q16/base/4_1_cts.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/cts.tcl -metrics ./logs/asap7/nemo_q16/base/4_1_cts.json) 2>&1 | tee ./logs/asap7/nemo_q16/base/4_1_cts.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13178, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13211, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13244, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13277, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13310, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13343, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13376, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14772, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14805, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14838, timing group from output port.
+clock_tree_synthesis -sink_clustering_enable -balance_levels
+[INFO CTS-0050] Root buffer is BUFx8_ASAP7_75t_R.
+[INFO CTS-0051] Sink buffer is BUFx16f_ASAP7_75t_R.
+[INFO CTS-0052] The following clock buffers will be used for CTS:
+                    BUFx10_ASAP7_75t_R
+                    BUFx16f_ASAP7_75t_R
+[INFO CTS-0049] Characterization buffer is BUFx16f_ASAP7_75t_R.
+[INFO CTS-0007] Net "clk" found for clock "clk".
+[INFO CTS-0010]  Clock net "clk" has 375 sinks.
+[INFO CTS-0008] TritonCTS found 1 clock nets.
+[INFO CTS-0097] Characterization used 2 buffer(s) types.
+[INFO CTS-0200] 0 placement blockages have been identified.
+[INFO CTS-0201] 0 placed hard macros will be treated like blockages.
+[INFO CTS-0027] Generating H-Tree topology for net clk.
+[INFO CTS-0028]  Total number of sinks: 375.
+[INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
+[INFO CTS-0030]  Number of static layers: 0.
+[INFO CTS-0020]  Wire segment unit: 1350  dbu (1 um).
+[INFO CTS-0206] Best clustering solution was found from clustering size of 20 and clustering diameter of 50.
+[INFO CTS-0019]  Total number of sinks after clustering: 19.
+[INFO CTS-0024]  Normalized sink region: [(2.20868, 2.15601), (26.5044, 24.523)].
+[INFO CTS-0025]     Width:  24.2957.
+[INFO CTS-0026]     Height: 22.3670.
+ Level 1
+    Direction: Horizontal
+    Sinks per sub-region: 10
+    Sub-region size: 12.1479 X 22.3670
+[INFO CTS-0034]     Segment length (rounded): 6.
+[INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
+[INFO CTS-0035]  Number of sinks covered: 19.
+[INFO CTS-0018]     Created 22 clock buffers.
+[INFO CTS-0012]     Minimum number of buffers in the clock path: 3.
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 3.
+[INFO CTS-0015]     Created 22 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 8:1, 11:1, 12:1, 13:2, 17:1, 18:2, 19:2, 20:1, 21:2, 22:3, 23:3, 24:1, 25:1..
+[INFO CTS-0017]     Max level of the clock tree: 1.
+[INFO CTS-0098] Clock net "clk"
+[INFO CTS-0099]  Sinks 375
+[INFO CTS-0100]  Leaf buffers 19
+[INFO CTS-0101]  Average sink wire length 60.31 um
+[INFO CTS-0102]  Path depth 3 - 3
+Warning: There are 14 unconstrained endpoints.
+
+==========================================================================
+cts pre-repair report_design_area
+--------------------------------------------------------------------------
+Design area 613 u^2 43% utilization.
+[INFO RSZ-0058] Using max wire length 162um.
+Warning: There are 14 unconstrained endpoints.
+
+==========================================================================
+cts post-repair report_design_area
+--------------------------------------------------------------------------
+Design area 613 u^2 43% utilization.
+Placement Analysis
+---------------------------------
+total displacement         30.1 u
+average displacement        0.0 u
+max displacement            1.0 u
+original HPWL           10644.1 u
+legalized HPWL          10970.8 u
+delta HPWL                    3 %
+
+Repair setup and hold violations...
+TNS end percent 5
+[INFO RSZ-0033] No hold violations found.
+Placement Analysis
+---------------------------------
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL           10970.8 u
+legalized HPWL          10970.8 u
+delta HPWL                    0 %
+
+Warning: There are 14 unconstrained endpoints.
+
+==========================================================================
+cts final report_design_area
+--------------------------------------------------------------------------
+Design area 613 u^2 43% utilization.
+cp ./results/asap7/nemo_q16/base/4_1_cts.odb ./results/asap7/nemo_q16/base/4_cts.odb
+(trap 'mv ./logs/asap7/nemo_q16/base/5_1_grt.tmp.log ./logs/asap7/nemo_q16/base/5_1_grt.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/global_route.tcl -metrics ./logs/asap7/nemo_q16/base/5_1_grt.json) 2>&1 | tee ./logs/asap7/nemo_q16/base/5_1_grt.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13178, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13211, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13244, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13277, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13310, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13343, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13376, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14772, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14805, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14838, timing group from output port.
+global_route -guide_file ./results/asap7/nemo_q16/base/route.guide -congestion_report_file ./reports/asap7/nemo_q16/base/congestion.rpt -congestion_iterations 30 -congestion_report_iter_step 5 -verbose
+[INFO GRT-0020] Min routing layer: M2
+[INFO GRT-0021] Max routing layer: M7
+[INFO GRT-0022] Global adjustment: 0%
+[INFO GRT-0023] Grid origin: (0, 0)
+[INFO GRT-0043] No OR_DEFAULT vias defined.
+[INFO GRT-0088] Layer M1      Track-Pitch = 0.0360  line-2-Via Pitch: 0.0360
+[INFO GRT-0088] Layer M2      Track-Pitch = 0.0390  line-2-Via Pitch: 0.0360
+[INFO GRT-0088] Layer M3      Track-Pitch = 0.0360  line-2-Via Pitch: 0.0360
+[INFO GRT-0088] Layer M4      Track-Pitch = 0.0480  line-2-Via Pitch: 0.0480
+[INFO GRT-0088] Layer M5      Track-Pitch = 0.0480  line-2-Via Pitch: 0.0480
+[INFO GRT-0088] Layer M6      Track-Pitch = 0.0640  line-2-Via Pitch: 0.0640
+[INFO GRT-0088] Layer M7      Track-Pitch = 0.0640  line-2-Via Pitch: 0.0640
+[INFO GRT-0019] Found 23 clock nets.
+[INFO GRT-0001] Minimum degree: 2
+[INFO GRT-0002] Maximum degree: 88
+[INFO GRT-0003] Macros: 0
+[INFO GRT-0004] Blockages: 2250
+
+[INFO GRT-0053] Routing resources analysis:
+          Routing      Original      Derated      Resource
+Layer     Direction    Resources     Resources    Reduction (%)
+---------------------------------------------------------------
+M1         Vertical            0             0          0.00%
+M2         Horizontal      71262         24939          65.00%
+M3         Vertical        82140         37317          54.57%
+M4         Horizontal      60236         26992          55.19%
+M5         Vertical        60236         25535          57.61%
+M6         Horizontal      43808         19508          55.47%
+M7         Vertical        43808         21608          50.68%
+---------------------------------------------------------------
+
+[INFO GRT-0197] Via related to pin nodes: 28984
+[INFO GRT-0198] Via related Steiner nodes: 781
+[INFO GRT-0199] Via filling finished.
+[INFO GRT-0111] Final number of vias: 36804
+[INFO GRT-0112] Final usage 3D: 135651
+
+[INFO GRT-0096] Final congestion report:
+Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
+---------------------------------------------------------------------------------------
+M1                   0             0            0.00%             0 /  0 /  0
+M2               24939          8847           35.47%             0 /  0 /  0
+M3               37317         12401           33.23%             0 /  0 /  0
+M4               26992          3382           12.53%             0 /  0 /  0
+M5               25535           546            2.14%             0 /  0 /  0
+M6               19508            42            0.22%             0 /  0 /  0
+M7               21608            21            0.10%             0 /  0 /  0
+---------------------------------------------------------------------------------------
+Total           155899         25239           16.19%             0 /  0 /  0
+
+[INFO GRT-0018] Total wirelength: 20608 um
+[INFO GRT-0014] Routed nets: 5815
+Warning: There are 14 unconstrained endpoints.
+
+==========================================================================
+global route pre repair design report_design_area
+--------------------------------------------------------------------------
+Design area 613 u^2 43% utilization.
+Perform buffer insertion...
+[INFO RSZ-0058] Using max wire length 162um.
+[INFO RSZ-0039] Resized 33 instances.
+Warning: There are 14 unconstrained endpoints.
+
+==========================================================================
+global route post repair design report_design_area
+--------------------------------------------------------------------------
+Design area 615 u^2 43% utilization.
+Placement Analysis
+---------------------------------
+total displacement          6.6 u
+average displacement        0.0 u
+max displacement            0.8 u
+original HPWL           10970.1 u
+legalized HPWL          10973.1 u
+delta HPWL                    0 %
+
+Repair setup and hold violations...
+[INFO RSZ-0033] No hold violations found.
+Warning: There are 14 unconstrained endpoints.
+
+==========================================================================
+global route post repair timing report_design_area
+--------------------------------------------------------------------------
+Design area 615 u^2 43% utilization.
+Placement Analysis
+---------------------------------
+total displacement          0.0 u
+average displacement        0.0 u
+max displacement            0.0 u
+original HPWL           10973.1 u
+legalized HPWL          10973.1 u
+delta HPWL                    0 %
+
+
+==========================================================================
+check_antennas
+--------------------------------------------------------------------------
+[WARNING GRT-0246] No diode with LEF class CORE ANTENNACELL found.
+[WARNING ANT-0011] -report_violating_nets is deprecated.
+[INFO ANT-0002] Found 0 net violations.
+[INFO ANT-0001] Found 0 pin violations.
+Warning: There are 14 unconstrained endpoints.
+
+==========================================================================
+global route report_design_area
+--------------------------------------------------------------------------
+Design area 615 u^2 43% utilization.
+[INFO FLW-0007] clock clk period 2500.000000
+[INFO FLW-0008] Clock clk period 2023.282
+[INFO FLW-0009] Clock clk slack 370.229
+[INFO FLW-0011] Path endpoint count 793
+(trap 'mv ./logs/asap7/nemo_q16/base/5_2_fillcell.tmp.log ./logs/asap7/nemo_q16/base/5_2_fillcell.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/fillcell.tcl -metrics ./logs/asap7/nemo_q16/base/5_2_fillcell.json) 2>&1 | tee ./logs/asap7/nemo_q16/base/5_2_fillcell.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13178, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13211, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13244, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13277, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13310, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13343, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13376, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14772, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14805, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14838, timing group from output port.
+[INFO DPL-0001] Placed 9228 filler instances.
+(trap 'mv ./logs/asap7/nemo_q16/base/5_3_route.tmp.log ./logs/asap7/nemo_q16/base/5_3_route.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/detail_route.tcl -metrics ./logs/asap7/nemo_q16/base/5_3_route.json) 2>&1 | tee ./logs/asap7/nemo_q16/base/5_3_route.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13178, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13211, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13244, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13277, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13310, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13343, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13376, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14772, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14805, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14838, timing group from output port.
+[INFO ORD-0030] Using 4 thread(s).
+detailed_route -output_drc ./reports/asap7/nemo_q16/base/5_route_drc.rpt -output_maze ./results/asap7/nemo_q16/base/maze.log -bottom_routing_layer M2 -top_routing_layer M7 -save_guide_updates -verbose 1 -drc_report_iter_step 5
+[INFO DRT-0149] Reading tech and libs.
+[WARNING DRT-0145] New SPACINGTABLE PARALLELRUNLENGTH overrides old SPACING rule.
+[WARNING DRT-0145] New SPACINGTABLE PARALLELRUNLENGTH overrides old SPACING rule.
+[WARNING DRT-0145] New SPACINGTABLE PARALLELRUNLENGTH overrides old SPACING rule.
+[WARNING DRT-0145] New SPACINGTABLE PARALLELRUNLENGTH overrides old SPACING rule.
+
+Units:                1000
+Number of layers:     21
+Number of macros:     212
+Number of vias:       9
+Number of viarulegen: 11
+
+[INFO DRT-0150] Reading design.
+
+Design:                   tt_um_mos_matvec
+Die area:                 ( 0 0 ) ( 39976 39976 )
+Number of track patterns: 32
+Number of DEF vias:       0
+Number of components:     14655
+Number of terminals:      43
+Number of snets:          2
+Number of nets:           5854
+
+[WARNING DRT-0422] No routing tracks pass through the center of Term ena
+[WARNING DRT-0422] No routing tracks pass through the center of Term rst_n
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_in[2]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_in[4]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_in[5]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_in[6]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_in[7]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_oe[0]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_oe[1]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_oe[2]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_oe[3]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_oe[4]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_oe[6]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_oe[7]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_out[0]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_out[1]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_out[2]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_out[3]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_out[6]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uio_out[7]
+[WARNING DRT-0422] No routing tracks pass through the center of Term uo_out[0]
+[WARNING DRT-0240] CUT layer V3 does not have square single-cut via, cut layer width may be set incorrectly.
+[WARNING DRT-0240] CUT layer V5 does not have square single-cut via, cut layer width may be set incorrectly.
+[INFO DRT-0167] List of default vias:
+  Layer V2
+    default via: VIA23
+  Layer V3
+    default via: VIA34
+  Layer V4
+    default via: VIA45
+  Layer V5
+    default via: VIA56
+  Layer V6
+    default via: VIA67
+  Layer V7
+    default via: VIA78
+  Layer V8
+    default via: VIA89
+  Layer V9
+    default via: VIA9Pad
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+  Complete 10000 instances.
+[INFO DRT-0164] Number of unique instances = 258.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0018]   Complete 10000 insts.
+[INFO DRT-0024]   Complete Active.
+[INFO DRT-0024]   Complete V0.
+[INFO DRT-0024]   Complete M1.
+[INFO DRT-0024]   Complete V1.
+[INFO DRT-0024]   Complete M2.
+[INFO DRT-0024]   Complete V2.
+[INFO DRT-0024]   Complete M3.
+[INFO DRT-0024]   Complete V3.
+[INFO DRT-0024]   Complete M4.
+[INFO DRT-0024]   Complete V4.
+[INFO DRT-0024]   Complete M5.
+[INFO DRT-0024]   Complete V5.
+[INFO DRT-0024]   Complete M6.
+[INFO DRT-0024]   Complete V6.
+[INFO DRT-0024]   Complete M7.
+[INFO DRT-0024]   Complete V7.
+[INFO DRT-0024]   Complete M8.
+[INFO DRT-0024]   Complete V8.
+[INFO DRT-0024]   Complete M9.
+[INFO DRT-0024]   Complete V9.
+[INFO DRT-0024]   Complete Pad.
+[INFO DRT-0033] Active shape region query size = 0.
+[INFO DRT-0033] V0 shape region query size = 0.
+[INFO DRT-0033] M1 shape region query size = 124302.
+[INFO DRT-0033] V1 shape region query size = 162677.
+[INFO DRT-0033] M2 shape region query size = 8587.
+[INFO DRT-0033] V2 shape region query size = 2961.
+[INFO DRT-0033] M3 shape region query size = 5922.
+[INFO DRT-0033] V3 shape region query size = 1974.
+[INFO DRT-0033] M4 shape region query size = 4957.
+[INFO DRT-0033] V4 shape region query size = 1974.
+[INFO DRT-0033] M5 shape region query size = 2107.
+[INFO DRT-0033] V5 shape region query size = 196.
+[INFO DRT-0033] M6 shape region query size = 112.
+[INFO DRT-0033] V6 shape region query size = 0.
+[INFO DRT-0033] M7 shape region query size = 0.
+[INFO DRT-0033] V7 shape region query size = 0.
+[INFO DRT-0033] M8 shape region query size = 0.
+[INFO DRT-0033] V8 shape region query size = 0.
+[INFO DRT-0033] M9 shape region query size = 0.
+[INFO DRT-0033] V9 shape region query size = 0.
+[INFO DRT-0033] Pad shape region query size = 0.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0076]   Complete 100 pins.
+[INFO DRT-0076]   Complete 200 pins.
+[INFO DRT-0076]   Complete 300 pins.
+[INFO DRT-0076]   Complete 400 pins.
+[INFO DRT-0076]   Complete 500 pins.
+[INFO DRT-0076]   Complete 600 pins.
+[INFO DRT-0076]   Complete 700 pins.
+[INFO DRT-0076]   Complete 800 pins.
+[INFO DRT-0078]   Complete 847 pins.
+[INFO DRT-0079]   Complete 100 unique inst patterns.
+[INFO DRT-0079]   Complete 200 unique inst patterns.
+[INFO DRT-0081]   Complete 226 unique inst patterns.
+[INFO DRT-0082]   Complete 1000 groups.
+[INFO DRT-0082]   Complete 2000 groups.
+[INFO DRT-0082]   Complete 3000 groups.
+[INFO DRT-0082]   Complete 4000 groups.
+[INFO DRT-0082]   Complete 5000 groups.
+[INFO DRT-0084]   Complete 5076 groups.
+#scanned instances     = 14655
+#unique  instances     = 244
+#stdCellGenAp          = 7478
+#stdCellValidPlanarAp  = 120
+#stdCellValidViaAp     = 6053
+#stdCellPinNoAp        = 0
+#stdCellPinCnt         = 16187
+#instTermValidViaApCnt = 0
+#macroGenAp            = 0
+#macroValidPlanarAp    = 0
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:00:37, elapsed time = 00:00:09, memory = 221.16 (MB), peak = 221.55 (MB)
+
+Number of guides:     40504
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 74 STEP 540 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 74 STEP 540 ;
+[INFO DRT-0026]   Complete 10000 origin guides.
+[INFO DRT-0026]   Complete 20000 origin guides.
+[INFO DRT-0026]   Complete 30000 origin guides.
+[INFO DRT-0026]   Complete 40000 origin guides.
+[INFO DRT-0028]   Complete Active.
+[INFO DRT-0028]   Complete V0.
+[INFO DRT-0028]   Complete M1.
+[INFO DRT-0028]   Complete V1.
+[INFO DRT-0028]   Complete M2.
+[INFO DRT-0028]   Complete V2.
+[INFO DRT-0028]   Complete M3.
+[INFO DRT-0028]   Complete V3.
+[INFO DRT-0028]   Complete M4.
+[INFO DRT-0028]   Complete V4.
+[INFO DRT-0028]   Complete M5.
+[INFO DRT-0028]   Complete V5.
+[INFO DRT-0028]   Complete M6.
+[INFO DRT-0028]   Complete V6.
+[INFO DRT-0028]   Complete M7.
+[INFO DRT-0028]   Complete V7.
+[INFO DRT-0028]   Complete M8.
+[INFO DRT-0028]   Complete V8.
+[INFO DRT-0028]   Complete M9.
+[INFO DRT-0028]   Complete V9.
+[INFO DRT-0028]   Complete Pad.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0035]   Complete Active (guide).
+[INFO DRT-0035]   Complete V0 (guide).
+[INFO DRT-0035]   Complete M1 (guide).
+[INFO DRT-0035]   Complete V1 (guide).
+[INFO DRT-0035]   Complete M2 (guide).
+[INFO DRT-0035]   Complete V2 (guide).
+[INFO DRT-0035]   Complete M3 (guide).
+[INFO DRT-0035]   Complete V3 (guide).
+[INFO DRT-0035]   Complete M4 (guide).
+[INFO DRT-0035]   Complete V4 (guide).
+[INFO DRT-0035]   Complete M5 (guide).
+[INFO DRT-0035]   Complete V5 (guide).
+[INFO DRT-0035]   Complete M6 (guide).
+[INFO DRT-0035]   Complete V6 (guide).
+[INFO DRT-0035]   Complete M7 (guide).
+[INFO DRT-0035]   Complete V7 (guide).
+[INFO DRT-0035]   Complete M8 (guide).
+[INFO DRT-0035]   Complete V8 (guide).
+[INFO DRT-0035]   Complete M9 (guide).
+[INFO DRT-0035]   Complete V9 (guide).
+[INFO DRT-0035]   Complete Pad (guide).
+[INFO DRT-0036] Active guide region query size = 0.
+[INFO DRT-0036] V0 guide region query size = 0.
+[INFO DRT-0036] M1 guide region query size = 12502.
+[INFO DRT-0036] V1 guide region query size = 0.
+[INFO DRT-0036] M2 guide region query size = 12440.
+[INFO DRT-0036] V2 guide region query size = 0.
+[INFO DRT-0036] M3 guide region query size = 7045.
+[INFO DRT-0036] V3 guide region query size = 0.
+[INFO DRT-0036] M4 guide region query size = 832.
+[INFO DRT-0036] V4 guide region query size = 0.
+[INFO DRT-0036] M5 guide region query size = 108.
+[INFO DRT-0036] V5 guide region query size = 0.
+[INFO DRT-0036] M6 guide region query size = 13.
+[INFO DRT-0036] V6 guide region query size = 0.
+[INFO DRT-0036] M7 guide region query size = 4.
+[INFO DRT-0036] V7 guide region query size = 0.
+[INFO DRT-0036] M8 guide region query size = 0.
+[INFO DRT-0036] V8 guide region query size = 0.
+[INFO DRT-0036] M9 guide region query size = 0.
+[INFO DRT-0036] V9 guide region query size = 0.
+[INFO DRT-0036] Pad guide region query size = 0.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0185] Post process initialize RPin region query.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 19659 vertical wires in 2 frboxes and 13285 horizontal wires in 2 frboxes.
+[INFO DRT-0186] Done with 1959 vertical wires in 2 frboxes and 2376 horizontal wires in 2 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:00:04, elapsed time = 00:00:02, memory = 390.88 (MB), peak = 390.54 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 390.88 (MB), peak = 390.54 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 0 violations.
+    elapsed time = 00:00:05, memory = 636.78 (MB).
+    Completing 20% with 0 violations.
+    elapsed time = 00:00:09, memory = 813.84 (MB).
+    Completing 30% with 173 violations.
+    elapsed time = 00:00:13, memory = 901.71 (MB).
+    Completing 40% with 173 violations.
+    elapsed time = 00:00:20, memory = 941.50 (MB).
+    Completing 50% with 173 violations.
+    elapsed time = 00:00:28, memory = 956.08 (MB).
+    Completing 60% with 336 violations.
+    elapsed time = 00:00:34, memory = 1092.84 (MB).
+    Completing 70% with 336 violations.
+    elapsed time = 00:00:41, memory = 1090.85 (MB).
+    Completing 80% with 480 violations.
+    elapsed time = 00:00:50, memory = 1094.05 (MB).
+    Completing 90% with 480 violations.
+    elapsed time = 00:01:01, memory = 1086.52 (MB).
+    Completing 100% with 651 violations.
+    elapsed time = 00:01:14, memory = 909.71 (MB).
+[INFO DRT-0199]   Number of violations = 2454.
+Viol/Layer          M1     V1     M2     V2     M3     V3     M4     V4     M5     M6     M7
+Cut Spacing          0      0      0      2      0      0      0      0      0      0      0
+CutSpcTbl            0      0      0      0      0      5      0      0      0      0      0
+EOL                  0      0     37      0      1      0      1      0      0      0      0
+Metal Spacing      216      0      9      0     25      0      2      0      0      0      0
+NS Metal             5      0      0      0      0      0      0      0      0      0      0
+Recheck              0      0    993      0    675      0    120      0     10      4      1
+Rect Only            0      0      7      0      0      0      6      0      0      0      0
+Short               59      1     35      1      2      0      0      3      0      0      0
+eolKeepOut           0      0    227      0      4      0      3      0      0      0      0
+[INFO DRT-0267] cpu time = 00:04:38, elapsed time = 00:01:14, memory = 1265.19 (MB), peak = 1264.87 (MB)
+Total wire length = 13602 um.
+Total wire length on LAYER M1 = 0 um.
+Total wire length on LAYER M2 = 4362 um.
+Total wire length on LAYER M3 = 6821 um.
+Total wire length on LAYER M4 = 2102 um.
+Total wire length on LAYER M5 = 286 um.
+Total wire length on LAYER M6 = 22 um.
+Total wire length on LAYER M7 = 6 um.
+Total wire length on LAYER M8 = 0 um.
+Total wire length on LAYER M9 = 0 um.
+Total wire length on LAYER Pad = 0 um.
+Total number of vias = 39092.
+Up-via summary (total 39092):.
+
+----------------
+ Active        0
+     M1    13478
+     M2    22807
+     M3     2563
+     M4      225
+     M5       15
+     M6        4
+     M7        0
+     M8        0
+     M9        0
+----------------
+           39092
+
+
+[INFO DRT-0195] Start 1st optimization iteration.
+    Completing 10% with 2454 violations.
+    elapsed time = 00:00:07, memory = 1457.90 (MB).
+    Completing 20% with 2454 violations.
+    elapsed time = 00:00:13, memory = 1459.48 (MB).
+    Completing 30% with 1639 violations.
+    elapsed time = 00:00:19, memory = 1395.26 (MB).
+    Completing 40% with 1639 violations.
+    elapsed time = 00:00:27, memory = 1447.68 (MB).
+    Completing 50% with 1639 violations.
+    elapsed time = 00:00:35, memory = 1430.29 (MB).
+    Completing 60% with 1056 violations.
+    elapsed time = 00:00:40, memory = 1457.67 (MB).
+    Completing 70% with 1056 violations.
+    elapsed time = 00:00:48, memory = 1451.30 (MB).
+    Completing 80% with 471 violations.
+    elapsed time = 00:00:56, memory = 1454.61 (MB).
+    Completing 90% with 471 violations.
+    elapsed time = 00:01:05, memory = 1444.93 (MB).
+    Completing 100% with 39 violations.
+    elapsed time = 00:01:15, memory = 1326.54 (MB).
+[INFO DRT-0199]   Number of violations = 42.
+Viol/Layer          M1     M2     M3
+EOL                  0      2      0
+Metal Spacing        5      1      4
+Recheck              0      2      1
+Short                1      2      0
+eolKeepOut           0     24      0
+[INFO DRT-0267] cpu time = 00:04:43, elapsed time = 00:01:15, memory = 1329.60 (MB), peak = 1523.36 (MB)
+Total wire length = 13454 um.
+Total wire length on LAYER M1 = 0 um.
+Total wire length on LAYER M2 = 4304 um.
+Total wire length on LAYER M3 = 6734 um.
+Total wire length on LAYER M4 = 2109 um.
+Total wire length on LAYER M5 = 279 um.
+Total wire length on LAYER M6 = 21 um.
+Total wire length on LAYER M7 = 4 um.
+Total wire length on LAYER M8 = 0 um.
+Total wire length on LAYER M9 = 0 um.
+Total wire length on LAYER Pad = 0 um.
+Total number of vias = 38230.
+Up-via summary (total 38230):.
+
+----------------
+ Active        0
+     M1    13473
+     M2    22072
+     M3     2462
+     M4      209
+     M5       12
+     M6        2
+     M7        0
+     M8        0
+     M9        0
+----------------
+           38230
+
+
+[INFO DRT-0195] Start 2nd optimization iteration.
+    Completing 10% with 42 violations.
+    elapsed time = 00:00:00, memory = 1329.66 (MB).
+    Completing 20% with 42 violations.
+    elapsed time = 00:00:00, memory = 1329.66 (MB).
+    Completing 30% with 32 violations.
+    elapsed time = 00:00:04, memory = 1329.66 (MB).
+    Completing 40% with 32 violations.
+    elapsed time = 00:00:04, memory = 1329.66 (MB).
+    Completing 50% with 32 violations.
+    elapsed time = 00:00:07, memory = 1328.97 (MB).
+    Completing 60% with 26 violations.
+    elapsed time = 00:00:07, memory = 1328.93 (MB).
+    Completing 70% with 26 violations.
+    elapsed time = 00:00:10, memory = 1457.84 (MB).
+    Completing 80% with 22 violations.
+    elapsed time = 00:00:14, memory = 1328.93 (MB).
+    Completing 90% with 22 violations.
+    elapsed time = 00:00:14, memory = 1328.93 (MB).
+    Completing 100% with 11 violations.
+    elapsed time = 00:00:18, memory = 1320.67 (MB).
+[INFO DRT-0199]   Number of violations = 11.
+Viol/Layer          M2
+EOL                  1
+Short                1
+eolKeepOut           9
+[INFO DRT-0267] cpu time = 00:00:52, elapsed time = 00:00:18, memory = 1320.67 (MB), peak = 1523.36 (MB)
+Total wire length = 13444 um.
+Total wire length on LAYER M1 = 0 um.
+Total wire length on LAYER M2 = 4292 um.
+Total wire length on LAYER M3 = 6740 um.
+Total wire length on LAYER M4 = 2108 um.
+Total wire length on LAYER M5 = 277 um.
+Total wire length on LAYER M6 = 21 um.
+Total wire length on LAYER M7 = 4 um.
+Total wire length on LAYER M8 = 0 um.
+Total wire length on LAYER M9 = 0 um.
+Total wire length on LAYER Pad = 0 um.
+Total number of vias = 38178.
+Up-via summary (total 38178):.
+
+----------------
+ Active        0
+     M1    13473
+     M2    22028
+     M3     2454
+     M4      209
+     M5       12
+     M6        2
+     M7        0
+     M8        0
+     M9        0
+----------------
+           38178
+
+
+[INFO DRT-0195] Start 3rd optimization iteration.
+    Completing 10% with 11 violations.
+    elapsed time = 00:00:00, memory = 1324.67 (MB).
+    Completing 20% with 11 violations.
+    elapsed time = 00:00:00, memory = 1324.67 (MB).
+    Completing 30% with 7 violations.
+    elapsed time = 00:00:01, memory = 1324.67 (MB).
+    Completing 40% with 7 violations.
+    elapsed time = 00:00:01, memory = 1324.67 (MB).
+    Completing 50% with 7 violations.
+    elapsed time = 00:00:01, memory = 1324.67 (MB).
+    Completing 60% with 0 violations.
+    elapsed time = 00:00:03, memory = 1324.67 (MB).
+    Completing 70% with 0 violations.
+    elapsed time = 00:00:03, memory = 1324.67 (MB).
+    Completing 80% with 0 violations.
+    elapsed time = 00:00:03, memory = 1324.67 (MB).
+    Completing 90% with 0 violations.
+    elapsed time = 00:00:03, memory = 1324.67 (MB).
+    Completing 100% with 0 violations.
+    elapsed time = 00:00:03, memory = 1324.67 (MB).
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:00:05, elapsed time = 00:00:03, memory = 1324.67 (MB), peak = 1523.36 (MB)
+Total wire length = 13442 um.
+Total wire length on LAYER M1 = 0 um.
+Total wire length on LAYER M2 = 4280 um.
+Total wire length on LAYER M3 = 6741 um.
+Total wire length on LAYER M4 = 2117 um.
+Total wire length on LAYER M5 = 275 um.
+Total wire length on LAYER M6 = 21 um.
+Total wire length on LAYER M7 = 4 um.
+Total wire length on LAYER M8 = 0 um.
+Total wire length on LAYER M9 = 0 um.
+Total wire length on LAYER Pad = 0 um.
+Total number of vias = 38166.
+Up-via summary (total 38166):.
+
+----------------
+ Active        0
+     M1    13473
+     M2    21999
+     M3     2473
+     M4      207
+     M5       12
+     M6        2
+     M7        0
+     M8        0
+     M9        0
+----------------
+           38166
+
+
+[INFO DRT-0198] Complete detail routing.
+Total wire length = 13442 um.
+Total wire length on LAYER M1 = 0 um.
+Total wire length on LAYER M2 = 4280 um.
+Total wire length on LAYER M3 = 6741 um.
+Total wire length on LAYER M4 = 2117 um.
+Total wire length on LAYER M5 = 275 um.
+Total wire length on LAYER M6 = 21 um.
+Total wire length on LAYER M7 = 4 um.
+Total wire length on LAYER M8 = 0 um.
+Total wire length on LAYER M9 = 0 um.
+Total wire length on LAYER Pad = 0 um.
+Total number of vias = 38166.
+Up-via summary (total 38166):.
+
+----------------
+ Active        0
+     M1    13473
+     M2    21999
+     M3     2473
+     M4      207
+     M5       12
+     M6        2
+     M7        0
+     M8        0
+     M9        0
+----------------
+           38166
+
+
+[INFO DRT-0267] cpu time = 00:10:20, elapsed time = 00:02:53, memory = 1324.71 (MB), peak = 1523.36 (MB)
+
+[INFO DRT-0180] Post processing.
+cp ./results/asap7/nemo_q16/base/5_3_route.odb ./results/asap7/nemo_q16/base/5_route.odb
+cp ./results/asap7/nemo_q16/base/5_route.odb ./results/asap7/nemo_q16/base/6_1_fill.odb
+cp ./results/asap7/nemo_q16/base/4_cts.sdc ./results/asap7/nemo_q16/base/5_route.sdc
+cp ./results/asap7/nemo_q16/base/5_route.sdc ./results/asap7/nemo_q16/base/6_1_fill.sdc
+(trap 'mv ./logs/asap7/nemo_q16/base/6_report.tmp.log ./logs/asap7/nemo_q16/base/6_report.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/final_report.tcl -metrics ./logs/asap7/nemo_q16/base/6_report.json) 2>&1 | tee ./logs/asap7/nemo_q16/base/6_report.tmp.log
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13178, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13211, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13244, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13277, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13310, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13343, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 13376, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14772, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14805, timing group from output port.
+[WARNING STA-1212] /home/rehan/eda/orfs-2024/flow/platforms/asap7/lib/asap7sc7p5t_SIMPLE_RVT_FF_nldm_211120.lib.gz line 14838, timing group from output port.
+[INFO] Deleted 0 routing obstructions
+[INFO RCX-0431] Defined process_corner X with ext_model_index 0
+[INFO RCX-0029] Defined extraction corner X
+[INFO RCX-0008] extracting parasitics of tt_um_mos_matvec ...
+[INFO RCX-0435] Reading extraction model file /home/rehan/eda/orfs-2024/flow/platforms/asap7/rcx_patterns.rules ...
+[INFO RCX-0436] RC segment generation tt_um_mos_matvec (max_merge_res 50.0) ...
+[INFO RCX-0040] Final 29784 rc segments
+[INFO RCX-0439] Coupling Cap extraction tt_um_mos_matvec ...
+[INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
+[INFO RCX-0043] 30565 wires to be extracted
+[INFO RCX-0442] 55% completion -- 16999 wires have been extracted
+[INFO RCX-0442] 100% completion -- 30565 wires have been extracted
+[INFO RCX-0045] Extract 5854 nets, 35599 rsegs, 35599 caps, 36121 ccs
+[INFO RCX-0015] Finished extracting tt_um_mos_matvec.
+[INFO RCX-0016] Writing SPEF ...
+[INFO RCX-0443] 5854 nets finished
+[INFO RCX-0017] Finished writing SPEF ...
+[INFO PSM-0022] Using 0.770V for VDD
+[WARNING PSM-0016] Voltage pad location (VSRC) file not specified, defaulting pad location to checkerboard pattern on core area.
+[WARNING PSM-0017] X direction bump pitch is not specified, defaulting to 140um.
+[WARNING PSM-0018] Y direction bump pitch is not specified, defaulting to 140um.
+[WARNING PSM-0063] Specified bump pitches of 140.000 and 140.000 are less than core width of 37.908 or core height of 37.800. Changing bump location to the center of the die at (19.980, 19.980).
+[WARNING PSM-0065] VSRC location not specified, using default checkerboard pattern with one VDD every size bumps in x-direction and one in two bumps in the y-direction
+[INFO PSM-0076] Setting metal node density to be standard cell height times 5.
+[INFO PSM-0031] Number of PDN nodes on net VDD = 14266.
+[INFO PSM-0064] Number of voltage sources = 1.
+[INFO PSM-0040] All PDN stripes on net VDD are connected.
+########## IR report #################
+Corner: default
+Worstcase voltage: 2.09e-01 V
+Average IR drop  : 2.55e-01 V
+Worstcase IR drop: 5.61e-01 V
+######################################
+[INFO PSM-0022] Using 0.000V for VSS
+[WARNING PSM-0016] Voltage pad location (VSRC) file not specified, defaulting pad location to checkerboard pattern on core area.
+[WARNING PSM-0017] X direction bump pitch is not specified, defaulting to 140um.
+[WARNING PSM-0018] Y direction bump pitch is not specified, defaulting to 140um.
+[WARNING PSM-0063] Specified bump pitches of 140.000 and 140.000 are less than core width of 37.908 or core height of 37.800. Changing bump location to the center of the die at (19.980, 19.980).
+[WARNING PSM-0065] VSRC location not specified, using default checkerboard pattern with one VDD every size bumps in x-direction and one in two bumps in the y-direction
+[INFO PSM-0076] Setting metal node density to be standard cell height times 5.
+[INFO PSM-0031] Number of PDN nodes on net VSS = 14468.
+[INFO PSM-0064] Number of voltage sources = 1.
+[INFO PSM-0040] All PDN stripes on net VSS are connected.
+########## IR report #################
+Corner: default
+Worstcase voltage: 5.22e-01 V
+Average IR drop  : 2.60e-01 V
+Worstcase IR drop: 5.22e-01 V
+######################################
+Warning: There are 14 unconstrained endpoints.
+
+==========================================================================
+finish report_design_area
+--------------------------------------------------------------------------
+Design area 615 u^2 43% utilization.
+cp ./results/asap7/nemo_q16/base/5_route.sdc ./results/asap7/nemo_q16/base/6_final.sdc
+cp /home/rehan/eda/orfs-2024/flow/platforms/asap7/lef/asap7_tech_1x_201209.lef ./objects/asap7/nemo_q16/base/klayout_tech.lef
+SC_LEF_RELATIVE_PATH="$\(env('FLOW_HOME')\)/platforms/asap7/lef/asap7sc7p5t_28_R_1x_220121a.lef"; \
+OTHER_LEFS_RELATIVE_PATHS=$(echo "<lef-files>$(realpath --relative-to=./results/asap7/nemo_q16/base ./objects/asap7/nemo_q16/base/klayout_tech.lef)</lef-files>"); \
+sed 's,<lef-files>.*</lef-files>,<lef-files>'"$SC_LEF_RELATIVE_PATH"'</lef-files>'"$OTHER_LEFS_RELATIVE_PATHS"',g' /home/rehan/eda/orfs-2024/flow/platforms/asap7/KLayout/asap7.lyt > ./objects/asap7/nemo_q16/base/klayout.lyt
+(env stdbuf -o L /home/rehan/eda/mamba/envs/klayout-rb/bin/klayout -zz -rd design_name=tt_um_mos_matvec \
+        -rd in_def=./results/asap7/nemo_q16/base/6_final.def \
+        -rd in_files="/home/rehan/eda/orfs-2024/flow/platforms/asap7/gds/asap7sc7p5t_28_R_220121a.gds  " \
+        -rd seal_file="" \
+        -rd out_file=./results/asap7/nemo_q16/base/6_1_merged.gds \
+        -rd tech_file=./objects/asap7/nemo_q16/base/klayout.lyt \
+        -rd layer_map= \
+        -r /home/rehan/eda/orfs-2024/flow/util/def2stream.py) 2>&1 | tee ./logs/asap7/nemo_q16/base/6_1_merge.log
+[INFO] Reporting cells prior to loading DEF ...
+[INFO] Reading DEF ...
+[INFO] Clearing cells...
+[INFO] Merging GDS/OAS files...
+	/home/rehan/eda/orfs-2024/flow/platforms/asap7/gds/asap7sc7p5t_28_R_220121a.gds
+[INFO] Copying toplevel cell 'tt_um_mos_matvec'
+[INFO] Checking for missing cell from GDS/OAS...
+[INFO] Found GDS_ALLOW_EMPTY variable.
+[INFO] All LEF cells have matching GDS/OAS cells
+[INFO] Checking for orphan cell in the final layout...
+[INFO] No orphan cells
+[INFO] Writing out GDS/OAS './results/asap7/nemo_q16/base/6_1_merged.gds'
+cp results/asap7/nemo_q16/base/6_1_merged.gds results/asap7/nemo_q16/base/6_final.gds
+No elapsed time found in logs/asap7/nemo_q16/base/1_1_yosys.log
+No elapsed time found in logs/asap7/nemo_q16/base/2_1_floorplan.log
+No elapsed time found in logs/asap7/nemo_q16/base/2_2_floorplan_io.log
+No elapsed time found in logs/asap7/nemo_q16/base/2_3_floorplan_tdms.log
+No elapsed time found in logs/asap7/nemo_q16/base/2_4_floorplan_macro.log
+No elapsed time found in logs/asap7/nemo_q16/base/2_5_floorplan_tapcell.log
+No elapsed time found in logs/asap7/nemo_q16/base/2_6_floorplan_pdn.log
+No elapsed time found in logs/asap7/nemo_q16/base/3_1_place_gp_skip_io.log
+No elapsed time found in logs/asap7/nemo_q16/base/3_2_place_iop.log
+No elapsed time found in logs/asap7/nemo_q16/base/3_3_place_gp.log
+No elapsed time found in logs/asap7/nemo_q16/base/3_4_place_resized.log
+No elapsed time found in logs/asap7/nemo_q16/base/3_5_place_dp.log
+No elapsed time found in logs/asap7/nemo_q16/base/4_1_cts.log
+No elapsed time found in logs/asap7/nemo_q16/base/5_1_grt.log
+No elapsed time found in logs/asap7/nemo_q16/base/5_2_fillcell.log
+No elapsed time found in logs/asap7/nemo_q16/base/5_3_route.log
+No elapsed time found in logs/asap7/nemo_q16/base/6_1_merge.log
+No elapsed time found in logs/asap7/nemo_q16/base/6_report.log
+./logs/asap7/nemo_q16/base
+make: Leaving directory '/home/rehan/eda/orfs-2024/flow'

@@ -1,0 +1,35 @@
+   Chip area for module '\mos_caravel_core': 4513777.820798
+=== 2_1_floorplan 18:36:13
+(trap 'mv ./logs/sky130hd/mos_nanoh/base/2_1_floorplan.tmp.log ./logs/sky130hd/mos_nanoh/base/2_1_floorplan.log' EXIT; env /home/rehan/eda/mamba/envs/openroad/bin/openroad -exit -no_init  /home/rehan/eda/orfs-2024/flow/scripts/floorplan.tcl -metrics ./logs/sky130hd/mos_nanoh/base/2_1_floorplan.json) 2>&1 | tee ./logs/sky130hd/mos_nanoh/base/2_1_floorplan.tmp.log
+tee: ./logs/sky130hd/mos_nanoh/base/2_1_floorplan.tmp.log: No such file or directory
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0222] Reading LEF file: /home/rehan/eda/orfs-2024/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef
+[INFO ODB-0223]     Created 13 technology layers
+[INFO ODB-0224]     Created 25 technology vias
+[INFO ODB-0226] Finished LEF file:  /home/rehan/eda/orfs-2024/flow/platforms/sky130hd/lef/sky130_fd_sc_hd.tlef
+[INFO ODB-0222] Reading LEF file: /home/rehan/eda/orfs-2024/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef
+[INFO ODB-0225]     Created 441 library cells
+[INFO ODB-0226] Finished LEF file:  /home/rehan/eda/orfs-2024/flow/platforms/sky130hd/lef/sky130_fd_sc_hd_merged.lef
+
+==========================================================================
+Floorplan check_setup
+--------------------------------------------------------------------------
+Warning: There are 76 unconstrained endpoints.
+number instances in verilog is 395016
+[WARNING IFP-0028] Core area lower left (20.000, 20.000) snapped to (20.240, 21.760).
+[INFO IFP-0001] Added 1271 rows of 6216 site unithd.
+[INFO RSZ-0026] Removed 534 buffers.
+Default units for flow
+ time 1ns
+ capacitance 1pF
+ resistance 1kohm
+ voltage 1v
+ current 1mA
+ power 1nW
+ distance 1um
+Error: floorplan.tcl, 117 couldn't open "./reports/sky130hd/mos_nanoh/base/2_floorplan_final.rpt": no such file or directory
+[WARNING UTL-0001] Unable to open ./logs/sky130hd/mos_nanoh/base/2_1_floorplan.json to write metrics
+mv: cannot stat './logs/sky130hd/mos_nanoh/base/2_1_floorplan.tmp.log': No such file or directory
+make: *** [Makefile:596: do-2_1_floorplan] Error 1

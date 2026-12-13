@@ -1,0 +1,40 @@
+# Tiny Tapeout project metadata — starting point; merge into a repo created from the
+# Tiny Tapeout Verilog template (github.com/TinyTapeout/ttsky-verilog-template) and check its current schema.
+project:
+  title:        "MoS hardwired-weight 16x16 INT4 matvec"
+  author:       ""          # fill in
+  discord:      ""
+  description:  "Model-on-silicon test block: INT4 weights hardwired in ROM, 4 MAC lanes, INT8 in/out"
+  language:     "SystemVerilog"
+  clock_hz:     25000000
+  tiles:        "2x2"
+  top_module:   "tt_um_mos_matvec"
+  source_files:
+    - "mos_core.sv"
+    - "tt_um_mos_matvec.sv"
+pinout:
+  ui[0]: "x data bit 0"
+  ui[1]: "x data bit 1"
+  ui[2]: "x data bit 2"
+  ui[3]: "x data bit 3"
+  ui[4]: "x data bit 4"
+  ui[5]: "x data bit 5"
+  ui[6]: "x data bit 6"
+  ui[7]: "x data bit 7"
+  uo[0]: "y[rptr] bit 0"
+  uo[1]: "y[rptr] bit 1"
+  uo[2]: "y[rptr] bit 2"
+  uo[3]: "y[rptr] bit 3"
+  uo[4]: "y[rptr] bit 4"
+  uo[5]: "y[rptr] bit 5"
+  uo[6]: "y[rptr] bit 6"
+  uo[7]: "y[rptr] bit 7"
+  uio[0]: "WR strobe (in)"
+  uio[1]: "START strobe (in)"
+  uio[2]: "RD strobe (in)"
+  uio[3]: "CLR strobe (in)"
+  uio[4]: "DONE (out)"
+  uio[5]: "BUSY (out)"
+  uio[6]: ""
+  uio[7]: ""
+yaml_version: 6

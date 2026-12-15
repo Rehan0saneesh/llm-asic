@@ -1,0 +1,675 @@
+  violation type: Metal Spacing
+    srcs: net:u_chip.u_wrom.bd\[20\]\[25\] net:net2569 
+    bbox = ( 2024.76, 3289.84 ) - ( 2024.86, 3290.03 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:u_chip.u_wrom.bd\[20\]\[25\] 
+    bbox = ( 2024.93, 3289.74 ) - ( 2025.14, 3289.84 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:u_chip.u_wrom.bd\[46\]\[23\] 
+    bbox = ( 2779.71, 2487.44 ) - ( 2779.93, 2487.54 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_117361_ net:u_chip.u_wrom.bd\[17\]\[26\] 
+    bbox = ( 2086.68, 2013.88 ) - ( 2086.8, 2014 ) on Layer met1
+  violation type: Short
+    srcs: net:u_chip.u_attn.qreg\[135\] net:net3324 
+    bbox = ( 438.11, 2846.25 ) - ( 438.125, 2846.36 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:u_chip.u_attn.qreg\[135\] net:net3324 
+    bbox = ( 438.125, 2846.25 ) - ( 438.175, 2846.4 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:u_chip.u_attn.qreg\[135\] net:net3324 
+    bbox = ( 438.05, 2846.25 ) - ( 438.175, 2846.4 ) on Layer met1
+  violation type: Cut Spacing
+    srcs: net:u_chip.u_attn.qreg\[135\] net:net3324 
+    bbox = ( 438.065, 2846.28 ) - ( 438.235, 2846.37 ) on Layer mcon
+  violation type: Short
+    srcs: net:_043038_ net:net521 
+    bbox = ( 1875.12, 1521.89 ) - ( 1875.26, 1522.03 ) on Layer met1
+  violation type: Short
+    srcs: net:_043038_ net:net521 
+    bbox = ( 1875.05, 1521.89 ) - ( 1875.34, 1522.03 ) on Layer met1
+  violation type: Short
+    srcs: net:_043038_ net:net521 
+    bbox = ( 1875.12, 1521.94 ) - ( 1875.26, 1522.03 ) on Layer met1
+  violation type: Short
+    srcs: net:_043038_ net:net521 
+    bbox = ( 1875.05, 1521.94 ) - ( 1875.34, 1522.03 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:net753 
+    bbox = ( 1858.03, 1522.12 ) - ( 1858.32, 1522.22 ) on Layer met1
+  violation type: Short
+    srcs: net:_041532_ net:VSS 
+    bbox = ( 1879.26, 1435.92 ) - ( 1879.4, 1436.4 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_041589_ net:VSS 
+    bbox = ( 1878.48, 1435.97 ) - ( 1878.56, 1436.35 ) on Layer met2
+  violation type: Short
+    srcs: net:net576 net:frFakeVSS 
+    bbox = ( 1980.23, 1272.72 ) - ( 1980.37, 1273.2 ) on Layer met1
+  violation type: Short
+    srcs: net:_036796_ net:net412 
+    bbox = ( 2020.02, 1288.36 ) - ( 2020.16, 1288.5 ) on Layer met1
+  violation type: Short
+    srcs: net:VSS net:net576 
+    bbox = ( 1980.23, 1272.72 ) - ( 1980.37, 1273.2 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_039041_ net:VSS 
+    bbox = ( 2015.8, 1289.46 ) - ( 2015.88, 1289.55 ) on Layer met2
+  violation type: Short
+    srcs: net:net346 net:frFakeVSS 
+    bbox = ( 2053.6, 1435.92 ) - ( 2053.74, 1436.4 ) on Layer met1
+  violation type: Short
+    srcs: net:_036704_ net:_037107_ 
+    bbox = ( 2045.32, 1437.62 ) - ( 2045.46, 1437.76 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_037206_ net:net527 
+    bbox = ( 2018.11, 1437.12 ) - ( 2018.39, 1437.22 ) on Layer met1
+  violation type: Short
+    srcs: net:_036984_ net:_037219_ 
+    bbox = ( 2053.14, 1443.4 ) - ( 2053.28, 1443.54 ) on Layer met1
+  violation type: Short
+    srcs: net:_036984_ net:_039959_ 
+    bbox = ( 2049.39, 1437.28 ) - ( 2049.68, 1437.42 ) on Layer met1
+  violation type: Short
+    srcs: net:_036984_ net:_039959_ 
+    bbox = ( 2049.39, 1437.28 ) - ( 2049.68, 1437.38 ) on Layer met1
+  violation type: Short
+    srcs: net:_036984_ net:_039959_ 
+    bbox = ( 2049.37, 1437.28 ) - ( 2049.69, 1437.42 ) on Layer met1
+  violation type: Short
+    srcs: net:_036984_ net:_039959_ 
+    bbox = ( 2049.37, 1437.28 ) - ( 2049.69, 1437.38 ) on Layer met1
+  violation type: Short
+    srcs: net:_037107_ net:_039959_ 
+    bbox = ( 2045.32, 1436.94 ) - ( 2045.46, 1437.08 ) on Layer met1
+  violation type: Short
+    srcs: net:_043012_ net:net346 
+    bbox = ( 2053.6, 1437.17 ) - ( 2053.74, 1437.31 ) on Layer met1
+  violation type: Short
+    srcs: net:_043012_ net:net346 
+    bbox = ( 2053.05, 1437.22 ) - ( 2053.37, 1437.31 ) on Layer met1
+  violation type: Short
+    srcs: net:_043012_ net:net346 
+    bbox = ( 2053.05, 1437.28 ) - ( 2053.74, 1437.31 ) on Layer met1
+  violation type: Short
+    srcs: net:_043012_ net:net346 
+    bbox = ( 2053.6, 1437.25 ) - ( 2053.74, 1437.31 ) on Layer met1
+  violation type: Short
+    srcs: net:_043012_ net:net346 
+    bbox = ( 2053.05, 1437.25 ) - ( 2053.37, 1437.31 ) on Layer met1
+  violation type: Short
+    srcs: net:_037060_ net:net523 
+    bbox = ( 2060.89, 1448.13 ) - ( 2061.1, 1448.17 ) on Layer met1
+  violation type: Short
+    srcs: net:_037060_ net:net523 
+    bbox = ( 2060.89, 1448.13 ) - ( 2061.18, 1448.17 ) on Layer met1
+  violation type: Short
+    srcs: net:_037060_ net:net523 
+    bbox = ( 2060.89, 1448.16 ) - ( 2061.1, 1448.17 ) on Layer met1
+  violation type: Short
+    srcs: net:_037060_ net:net523 
+    bbox = ( 2060.89, 1448.16 ) - ( 2061.18, 1448.17 ) on Layer met1
+  violation type: Short
+    srcs: net:_036972_ net:net425 
+    bbox = ( 2057.74, 1494.4 ) - ( 2057.88, 1494.54 ) on Layer met1
+  violation type: Short
+    srcs: net:_036972_ net:net425 
+    bbox = ( 2057.74, 1494.36 ) - ( 2057.88, 1494.5 ) on Layer met1
+  violation type: Short
+    srcs: net:_036972_ net:net425 
+    bbox = ( 2057.74, 1494.36 ) - ( 2057.88, 1494.54 ) on Layer met1
+  violation type: Short
+    srcs: net:_036972_ net:net425 
+    bbox = ( 2057.74, 1494.4 ) - ( 2057.88, 1494.5 ) on Layer met1
+  violation type: Short
+    srcs: net:VSS net:net346 
+    bbox = ( 2053.6, 1435.92 ) - ( 2053.74, 1436.4 ) on Layer met1
+  violation type: Short
+    srcs: net:_036892_ net:net711 
+    bbox = ( 2054.06, 1436.94 ) - ( 2054.2, 1437.08 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_037246_ net:_040048_ 
+    bbox = ( 2053.55, 1435.72 ) - ( 2053.69, 1435.75 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_037246_ net:_040048_ 
+    bbox = ( 2053.6, 1435.72 ) - ( 2053.69, 1435.75 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_036892_ net:net346 
+    bbox = ( 2053.14, 1437.08 ) - ( 2053.28, 1437.19 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_036892_ 
+    bbox = ( 2053.14, 1436.83 ) - ( 2053.34, 1436.94 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_036892_ net:_037246_ 
+    bbox = ( 2054.46, 1437.08 ) - ( 2054.72, 1437.19 ) on Layer met2
+  violation type: Short
+    srcs: net:_036892_ net:_037246_ 
+    bbox = ( 2054.52, 1436.94 ) - ( 2054.66, 1437.08 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_036892_ net:net346 
+    bbox = ( 2053.14, 1437.08 ) - ( 2053.34, 1437.19 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_043142_ net:net698 
+    bbox = ( 1878.25, 1435.1 ) - ( 1878.48, 1435.13 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_043142_ net:net698 
+    bbox = ( 1878.34, 1435.1 ) - ( 1878.48, 1435.13 ) on Layer met1
+  violation type: Short
+    srcs: net:_041589_ net:_043142_ 
+    bbox = ( 1878.34, 1434.81 ) - ( 1878.48, 1435.13 ) on Layer met2
+  violation type: Short
+    srcs: net:_041589_ net:_043142_ 
+    bbox = ( 1878.34, 1434.9 ) - ( 1878.48, 1435.04 ) on Layer met2
+  violation type: Short
+    srcs: net:_039892_ net:_039894_ 
+    bbox = ( 1976.8, 1350.19 ) - ( 1976.94, 1350.33 ) on Layer met1
+  violation type: Short
+    srcs: net:_039892_ net:_039894_ 
+    bbox = ( 1976.8, 1350.24 ) - ( 1976.94, 1350.33 ) on Layer met1
+  violation type: Short
+    srcs: net:_039892_ net:_039894_ 
+    bbox = ( 1976.72, 1350.19 ) - ( 1977.02, 1350.33 ) on Layer met1
+  violation type: Short
+    srcs: net:_039892_ net:_039894_ 
+    bbox = ( 1976.72, 1350.24 ) - ( 1977.02, 1350.33 ) on Layer met1
+  violation type: Short
+    srcs: net:net419 net:net711 
+    bbox = ( 2048.08, 1432.52 ) - ( 2048.22, 1432.66 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_039876_ net:net523 
+    bbox = ( 1998.6, 1396.66 ) - ( 1998.68, 1396.78 ) on Layer met1
+  violation type: Short
+    srcs: net:net510 net:net711 
+    bbox = ( 2047.62, 1431.5 ) - ( 2047.76, 1431.64 ) on Layer met1
+  violation type: Short
+    srcs: net:_037962_ net:net417 
+    bbox = ( 2045.24, 1432.86 ) - ( 2045.54, 1433 ) on Layer met1
+  violation type: Short
+    srcs: net:_037962_ net:net417 
+    bbox = ( 2045.32, 1432.86 ) - ( 2045.46, 1433 ) on Layer met1
+  violation type: Short
+    srcs: net:net346 net:net711 
+    bbox = ( 2053.6, 1435.58 ) - ( 2053.74, 1435.72 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: inst:_213649_ net:_038862_ 
+    bbox = ( 2043.87, 1428.65 ) - ( 2044.16, 1428.78 ) on Layer met1
+  violation type: Short
+    srcs: net:_037642_ net:net654 
+    bbox = ( 2044.3, 1429.12 ) - ( 2045, 1429.22 ) on Layer met1
+  violation type: Short
+    srcs: net:_037642_ net:net654 
+    bbox = ( 2044.86, 1429.12 ) - ( 2045, 1429.26 ) on Layer met1
+  violation type: Short
+    srcs: net:_037642_ net:net654 
+    bbox = ( 2044.3, 1429.12 ) - ( 2044.44, 1429.22 ) on Layer met1
+  violation type: Short
+    srcs: net:_037642_ net:net654 
+    bbox = ( 2044.3, 1429.13 ) - ( 2045, 1429.22 ) on Layer met1
+  violation type: Short
+    srcs: net:_037642_ net:net654 
+    bbox = ( 2044.86, 1429.13 ) - ( 2045, 1429.26 ) on Layer met1
+  violation type: Short
+    srcs: net:_037246_ net:net711 
+    bbox = ( 2054.06, 1435.58 ) - ( 2054.2, 1435.72 ) on Layer met2
+  violation type: Short
+    srcs: net:_037964_ net:net417 
+    bbox = ( 2043.48, 1433.03 ) - ( 2043.62, 1433.09 ) on Layer met2
+  violation type: Short
+    srcs: net:_037964_ net:net417 
+    bbox = ( 2043.42, 1433.03 ) - ( 2043.62, 1433.09 ) on Layer met2
+  violation type: Short
+    srcs: net:_036895_ net:_037206_ 
+    bbox = ( 2018.64, 1435.24 ) - ( 2018.78, 1435.38 ) on Layer met2
+  violation type: Short
+    srcs: net:_036895_ net:_037206_ 
+    bbox = ( 2018.64, 1435.13 ) - ( 2018.78, 1435.38 ) on Layer met2
+  violation type: Short
+    srcs: net:_036895_ net:_037206_ 
+    bbox = ( 2018.64, 1435.24 ) - ( 2018.78, 1435.27 ) on Layer met2
+  violation type: Short
+    srcs: net:_036895_ net:_037206_ 
+    bbox = ( 2018.64, 1435.13 ) - ( 2018.78, 1435.27 ) on Layer met2
+  violation type: Short
+    srcs: net:_037962_ net:_041820_ 
+    bbox = ( 2043.94, 1432.43 ) - ( 2044.08, 1433.85 ) on Layer met2
+  violation type: Short
+    srcs: net:_037962_ net:_041820_ 
+    bbox = ( 2043.94, 1432.43 ) - ( 2044.08, 1432.75 ) on Layer met2
+  violation type: Short
+    srcs: net:_037962_ net:_041820_ 
+    bbox = ( 2043.94, 1433.71 ) - ( 2044.08, 1433.85 ) on Layer met2
+  violation type: Short
+    srcs: net:_037964_ net:_041820_ 
+    bbox = ( 2043.48, 1433.71 ) - ( 2043.62, 1433.85 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_036882_ 
+    bbox = ( 2054.46, 1416.09 ) - ( 2054.66, 1416.2 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_037964_ net:VSS 
+    bbox = ( 2042.94, 1430.45 ) - ( 2043.02, 1430.54 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_037964_ 
+    bbox = ( 2043.13, 1430.03 ) - ( 2043.16, 1430.14 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_037964_ 
+    bbox = ( 2043.02, 1430.03 ) - ( 2043.16, 1430.14 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_037964_ 
+    bbox = ( 2042.96, 1430.03 ) - ( 2043.16, 1430.14 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_117340_ net:u_chip.u_wrom.bd\[9\]\[27\] 
+    bbox = ( 2554.95, 1005.1 ) - ( 2555.07, 1005.33 ) on Layer met1
+  violation type: Short
+    srcs: net:_117340_ net:u_chip.u_wrom.bd\[9\]\[27\] 
+    bbox = ( 2555, 1005.1 ) - ( 2555.03, 1005.27 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_117340_ net:u_chip.u_wrom.bd\[9\]\[27\] 
+    bbox = ( 2555.03, 1005.1 ) - ( 2555.07, 1005.33 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:u_chip.u_wrom.bd\[24\]\[27\] 
+    bbox = ( 2555.84, 1005.1 ) - ( 2555.92, 1005.29 ) on Layer met1
+  violation type: Cut Spacing
+    srcs: net:_117340_ net:u_chip.u_wrom.bd\[9\]\[27\] 
+    bbox = ( 2554.97, 1005.12 ) - ( 2555.14, 1005.29 ) on Layer mcon
+  violation type: Short
+    srcs: net:_037515_ net:_043286_ 
+    bbox = ( 1931.93, 1268.64 ) - ( 1932.07, 1268.67 ) on Layer met1
+  violation type: Short
+    srcs: net:_037515_ net:_043286_ 
+    bbox = ( 1931.93, 1268.61 ) - ( 1932.07, 1268.67 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_037515_ net:_043286_ 
+    bbox = ( 1931.91, 1268.6 ) - ( 1931.93, 1268.67 ) on Layer met1
+  violation type: Short
+    srcs: net:_037515_ net:_043286_ 
+    bbox = ( 1931.93, 1268.69 ) - ( 1931.98, 1268.75 ) on Layer met1
+  violation type: Short
+    srcs: net:_037515_ net:_043286_ 
+    bbox = ( 1931.93, 1268.64 ) - ( 1931.98, 1268.75 ) on Layer met1
+  violation type: Short
+    srcs: net:_037515_ net:_043286_ 
+    bbox = ( 1931.93, 1268.61 ) - ( 1931.98, 1268.75 ) on Layer met1
+  violation type: Short
+    srcs: net:_037515_ net:_043286_ 
+    bbox = ( 1931.93, 1268.61 ) - ( 1931.98, 1268.78 ) on Layer met1
+  violation type: Short
+    srcs: net:_037515_ net:_043286_ 
+    bbox = ( 1931.93, 1268.64 ) - ( 1931.98, 1268.78 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_037515_ net:_043286_ 
+    bbox = ( 1931.91, 1268.6 ) - ( 1931.93, 1268.83 ) on Layer met1
+  violation type: Short
+    srcs: net:_037515_ net:_043286_ 
+    bbox = ( 1931.84, 1268.69 ) - ( 1931.98, 1268.75 ) on Layer met1
+  violation type: Short
+    srcs: net:_037515_ net:_043286_ 
+    bbox = ( 1931.84, 1268.64 ) - ( 1931.98, 1268.75 ) on Layer met1
+  violation type: Short
+    srcs: net:_037515_ net:_043286_ 
+    bbox = ( 1931.84, 1268.64 ) - ( 1931.98, 1268.78 ) on Layer met1
+  violation type: Short
+    srcs: net:_037515_ net:_043286_ 
+    bbox = ( 1931.84, 1268.6 ) - ( 1931.91, 1268.83 ) on Layer met1
+  violation type: Short
+    srcs: net:_037515_ net:_043286_ 
+    bbox = ( 1931.84, 1268.64 ) - ( 1932.07, 1268.67 ) on Layer met1
+  violation type: Short
+    srcs: net:_037515_ net:_043286_ 
+    bbox = ( 1931.84, 1268.6 ) - ( 1931.91, 1268.67 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_037515_ 
+    bbox = ( 1931.91, 1268.61 ) - ( 1931.93, 1268.75 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_037515_ 
+    bbox = ( 1931.91, 1268.61 ) - ( 1931.93, 1268.78 ) on Layer met1
+  violation type: Short
+    srcs: net:_040031_ net:net432 
+    bbox = ( 1901.27, 1299.24 ) - ( 1901.56, 1299.38 ) on Layer met1
+  violation type: Short
+    srcs: net:_040031_ net:net432 
+    bbox = ( 1900.88, 1299.24 ) - ( 1901.02, 1299.38 ) on Layer met1
+  violation type: Short
+    srcs: net:_040031_ net:net432 
+    bbox = ( 1900.88, 1299.24 ) - ( 1901.56, 1299.38 ) on Layer met1
+  violation type: Short
+    srcs: net:_037138_ net:net432 
+    bbox = ( 1900.88, 1298.93 ) - ( 1901.02, 1299.04 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:net411 
+    bbox = ( 1922.88, 1295.7 ) - ( 1923.17, 1295.8 ) on Layer met1
+  violation type: Short
+    srcs: net:_039794_ net:net422 
+    bbox = ( 1972.16, 1330.86 ) - ( 1972.3, 1331 ) on Layer met1
+  violation type: Short
+    srcs: net:_036831_ net:net422 
+    bbox = ( 1972.16, 1331.26 ) - ( 1972.3, 1331.34 ) on Layer met1
+  violation type: Short
+    srcs: net:_036831_ net:net422 
+    bbox = ( 1972.16, 1331.26 ) - ( 1972.3, 1331.35 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_039794_ net:net422 
+    bbox = ( 1972.11, 1331 ) - ( 1972.39, 1331.12 ) on Layer met1
+  violation type: Short
+    srcs: net:_036831_ net:net422 
+    bbox = ( 1972.11, 1331.26 ) - ( 1972.39, 1331.34 ) on Layer met1
+  violation type: Short
+    srcs: net:_036831_ net:net422 
+    bbox = ( 1972.11, 1331.26 ) - ( 1972.39, 1331.35 ) on Layer met1
+  violation type: Short
+    srcs: net:_038862_ net:_039203_ 
+    bbox = ( 1946.88, 1288.87 ) - ( 1947.02, 1289.01 ) on Layer met2
+  violation type: Short
+    srcs: net:_040476_ net:_040478_ 
+    bbox = ( 2105.12, 1323.38 ) - ( 2105.26, 1323.52 ) on Layer met1
+  violation type: Short
+    srcs: net:_040476_ net:_040478_ 
+    bbox = ( 2105.12, 1323.38 ) - ( 2105.26, 1323.51 ) on Layer met1
+  violation type: Short
+    srcs: net:_031423_ net:_034415_ 
+    bbox = ( 1772.54, 839.175 ) - ( 1772.68, 839.36 ) on Layer met1
+  violation type: Short
+    srcs: net:_031423_ net:_034415_ 
+    bbox = ( 1772.54, 839.22 ) - ( 1772.68, 839.36 ) on Layer met1
+  violation type: Short
+    srcs: net:_031423_ net:_034415_ 
+    bbox = ( 1772.44, 839.22 ) - ( 1772.68, 839.36 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:net325 net:net739 
+    bbox = ( 1947.95, 1249.83 ) - ( 1948.24, 1249.89 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:net325 net:net739 
+    bbox = ( 1947.94, 1249.89 ) - ( 1947.95, 1250.03 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:net325 net:net739 
+    bbox = ( 1948.18, 1249.83 ) - ( 1948.24, 1249.89 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:net325 net:net739 
+    bbox = ( 1947.94, 1249.97 ) - ( 1947.95, 1250.03 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:net325 
+    bbox = ( 1949.11, 1249.83 ) - ( 1949.28, 1249.89 ) on Layer met1
+  violation type: Short
+    srcs: net:_040746_ net:VSS 
+    bbox = ( 1948.1, 1212.88 ) - ( 1948.24, 1213.36 ) on Layer met1
+  violation type: Short
+    srcs: net:_040759_ net:VSS 
+    bbox = ( 1957.92, 1240.08 ) - ( 1958.06, 1240.56 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_040752_ net:VDD 
+    bbox = ( 1947.8, 1215.57 ) - ( 1947.94, 1215.65 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_038368_ net:_040752_ 
+    bbox = ( 1948.27, 1215.4 ) - ( 1948.32, 1215.43 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_040752_ net:VDD 
+    bbox = ( 1947.8, 1215.57 ) - ( 1947.95, 1215.65 ) on Layer met2
+  violation type: Short
+    srcs: net:_036963_ net:frFakeVDD 
+    bbox = ( 1958.84, 1367.92 ) - ( 1958.98, 1368.4 ) on Layer met1
+  violation type: Short
+    srcs: net:_039929_ net:net435 
+    bbox = ( 1962.89, 1369.28 ) - ( 1963.11, 1369.42 ) on Layer met1
+  violation type: Short
+    srcs: net:_039929_ net:net435 
+    bbox = ( 1962.97, 1369.23 ) - ( 1963.11, 1369.42 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_036749_ 
+    bbox = ( 1963.8, 1371.83 ) - ( 1963.9, 1371.97 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_036749_ 
+    bbox = ( 1963.8, 1371.83 ) - ( 1963.9, 1372.03 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_036749_ 
+    bbox = ( 1963.8, 1371.8 ) - ( 1963.9, 1371.83 ) on Layer met1
+  violation type: Short
+    srcs: net:_036749_ net:_036970_ 
+    bbox = ( 1964.36, 1371.95 ) - ( 1964.5, 1371.97 ) on Layer met1
+  violation type: Short
+    srcs: net:_036749_ net:_036970_ 
+    bbox = ( 1964.29, 1371.95 ) - ( 1964.58, 1371.97 ) on Layer met1
+  violation type: Short
+    srcs: net:_036809_ net:net422 
+    bbox = ( 1968.04, 1402.26 ) - ( 1968.18, 1402.4 ) on Layer met1
+  violation type: Short
+    srcs: net:_039930_ net:net513 
+    bbox = ( 1962.97, 1366.73 ) - ( 1963.11, 1366.75 ) on Layer met1
+  violation type: Short
+    srcs: net:_039930_ net:net513 
+    bbox = ( 1962.98, 1366.73 ) - ( 1963.11, 1367.04 ) on Layer met1
+  violation type: Short
+    srcs: net:_039930_ net:net513 
+    bbox = ( 1962.97, 1366.73 ) - ( 1963.11, 1366.74 ) on Layer met1
+  violation type: Short
+    srcs: net:_039930_ net:net513 
+    bbox = ( 1962.98, 1366.73 ) - ( 1963.11, 1366.87 ) on Layer met1
+  violation type: Short
+    srcs: net:_039930_ net:net513 
+    bbox = ( 1962.9, 1366.73 ) - ( 1963.11, 1366.74 ) on Layer met1
+  violation type: Short
+    srcs: net:_039933_ net:net513 
+    bbox = ( 1963.46, 1366.9 ) - ( 1963.61, 1367.04 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_039933_ net:net513 
+    bbox = ( 1963.41, 1366.8 ) - ( 1963.7, 1366.9 ) on Layer met1
+  violation type: Short
+    srcs: net:_039930_ net:net513 
+    bbox = ( 1962.98, 1366.9 ) - ( 1963.12, 1367.04 ) on Layer met1
+  violation type: Short
+    srcs: net:_039933_ net:net513 
+    bbox = ( 1963.46, 1366.9 ) - ( 1963.8, 1367.04 ) on Layer met1
+  violation type: Short
+    srcs: net:_039933_ net:net513 
+    bbox = ( 1963.66, 1366.9 ) - ( 1963.8, 1367.04 ) on Layer met1
+  violation type: Short
+    srcs: net:_036963_ net:net513 
+    bbox = ( 1958.84, 1368.6 ) - ( 1958.98, 1368.74 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_042462_ 
+    bbox = ( 1916.9, 1432.03 ) - ( 1917.19, 1432.12 ) on Layer met1
+  violation type: Short
+    srcs: net:_036884_ net:net553 
+    bbox = ( 1936.3, 1377.41 ) - ( 1936.44, 1377.55 ) on Layer met1
+  violation type: Short
+    srcs: net:_036884_ net:net553 
+    bbox = ( 1936.3, 1377.44 ) - ( 1936.44, 1377.55 ) on Layer met1
+  violation type: Short
+    srcs: net:_036884_ net:net553 
+    bbox = ( 1936.22, 1377.41 ) - ( 1936.52, 1377.55 ) on Layer met1
+  violation type: Short
+    srcs: net:_036884_ net:net553 
+    bbox = ( 1936.22, 1377.44 ) - ( 1936.52, 1377.55 ) on Layer met1
+  violation type: Short
+    srcs: net:_036970_ net:_037360_ 
+    bbox = ( 1964.36, 1372.34 ) - ( 1964.5, 1372.48 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_039933_ 
+    bbox = ( 1963.46, 1366.8 ) - ( 1963.7, 1366.9 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_039933_ 
+    bbox = ( 1963.66, 1366.8 ) - ( 1963.7, 1366.9 ) on Layer met1
+  violation type: Short
+    srcs: net:_036963_ net:VDD 
+    bbox = ( 1958.84, 1367.92 ) - ( 1958.98, 1368.4 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_039930_ net:net435 
+    bbox = ( 1962.98, 1369.08 ) - ( 1963.12, 1369.2 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_039930_ net:net435 
+    bbox = ( 1962.92, 1369.08 ) - ( 1963.12, 1369.2 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_036749_ 
+    bbox = ( 1962, 1371.46 ) - ( 1962.2, 1371.57 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_041743_ 
+    bbox = ( 1962.46, 1366.53 ) - ( 1962.66, 1366.56 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_041743_ 
+    bbox = ( 1962.46, 1366.53 ) - ( 1962.6, 1366.56 ) on Layer met2
+  violation type: Short
+    srcs: net:_036963_ net:_039930_ 
+    bbox = ( 1962.98, 1368.51 ) - ( 1963.12, 1368.57 ) on Layer met2
+  violation type: Short
+    srcs: net:_036963_ net:_039930_ 
+    bbox = ( 1962.98, 1368.51 ) - ( 1963.12, 1368.83 ) on Layer met2
+  violation type: Short
+    srcs: net:_036963_ net:_039930_ 
+    bbox = ( 1962.98, 1368.43 ) - ( 1963.12, 1368.83 ) on Layer met2
+  violation type: Short
+    srcs: net:_036963_ net:_039930_ 
+    bbox = ( 1962.98, 1368.43 ) - ( 1963.12, 1368.57 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_036963_ net:_039930_ 
+    bbox = ( 1962.92, 1368.83 ) - ( 1963.12, 1368.94 ) on Layer met2
+  violation type: Short
+    srcs: net:_037186_ net:_043116_ 
+    bbox = ( 1961.6, 1369.62 ) - ( 1961.74, 1369.76 ) on Layer met2
+  violation type: Short
+    srcs: net:_037186_ net:_043116_ 
+    bbox = ( 1961.61, 1369.62 ) - ( 1961.74, 1369.76 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:net450 
+    bbox = ( 1896.82, 1551.76 ) - ( 1896.88, 1551.86 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:net450 
+    bbox = ( 1896.82, 1551.76 ) - ( 1897.1, 1551.86 ) on Layer met1
+  violation type: Metal Spacing
+    srcs: net:_037272_ 
+    bbox = ( 1915.37, 1565.98 ) - ( 1915.42, 1566.08 ) on Layer met1
+  violation type: Short
+    srcs: net:net353 net:net425 
+    bbox = ( 2101.44, 1432.18 ) - ( 2102.04, 1432.32 ) on Layer met1
+  violation type: Short
+    srcs: net:net353 net:net425 
+    bbox = ( 2101.9, 1432.18 ) - ( 2102.04, 1432.32 ) on Layer met1
+  violation type: Short
+    srcs: net:net353 net:net425 
+    bbox = ( 2101.44, 1432.18 ) - ( 2101.58, 1432.32 ) on Layer met1
+  violation type: Short
+    srcs: net:net353 net:net425 
+    bbox = ( 2101.01, 1432.25 ) - ( 2101.3, 1432.37 ) on Layer met1
+  violation type: Short
+    srcs: net:net353 net:net425 
+    bbox = ( 2101.01, 1432.25 ) - ( 2101.58, 1432.32 ) on Layer met1
+  violation type: Short
+    srcs: net:net353 net:net425 
+    bbox = ( 2101.01, 1432.25 ) - ( 2101.3, 1432.32 ) on Layer met1
+  violation type: Short
+    srcs: net:net353 net:net425 
+    bbox = ( 2101.01, 1432.25 ) - ( 2102.04, 1432.32 ) on Layer met1
+  violation type: Short
+    srcs: net:net353 net:net425 
+    bbox = ( 2101.9, 1432.25 ) - ( 2102.04, 1432.32 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:net745 
+    bbox = ( 2100.98, 1426.36 ) - ( 2101.2, 1426.37 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:net745 
+    bbox = ( 2100.98, 1426.36 ) - ( 2101.12, 1426.51 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:net745 
+    bbox = ( 2100.91, 1426.37 ) - ( 2101.12, 1426.51 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:net745 
+    bbox = ( 2100.91, 1426.4 ) - ( 2101.12, 1426.51 ) on Layer met1
+  violation type: Short
+    srcs: net:_037552_ net:net745 
+    bbox = ( 2100.91, 1426.45 ) - ( 2101.01, 1426.59 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:net745 
+    bbox = ( 2100.56, 1426.4 ) - ( 2100.7, 1426.54 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:net745 
+    bbox = ( 2100.56, 1426.37 ) - ( 2100.7, 1426.54 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:net745 
+    bbox = ( 2100.56, 1426.37 ) - ( 2100.7, 1426.51 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:net745 
+    bbox = ( 2100.56, 1426.4 ) - ( 2100.7, 1426.51 ) on Layer met1
+  violation type: Short
+    srcs: net:_037552_ net:net745 
+    bbox = ( 2100.56, 1426.45 ) - ( 2100.7, 1426.59 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:net745 
+    bbox = ( 2100.98, 1426.37 ) - ( 2101.2, 1426.37 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:net745 
+    bbox = ( 2100.98, 1426.37 ) - ( 2101.12, 1426.51 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:net745 
+    bbox = ( 2100.56, 1426.37 ) - ( 2101.12, 1426.51 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:net745 
+    bbox = ( 2100.56, 1426.4 ) - ( 2101.12, 1426.51 ) on Layer met1
+  violation type: Short
+    srcs: net:_037552_ net:net745 
+    bbox = ( 2100.87, 1426.45 ) - ( 2101.01, 1426.51 ) on Layer met1
+  violation type: Short
+    srcs: net:_037552_ net:net745 
+    bbox = ( 2100.56, 1426.45 ) - ( 2101.01, 1426.51 ) on Layer met1
+  violation type: Short
+    srcs: net:_037552_ net:net745 
+    bbox = ( 2101.44, 1427.08 ) - ( 2101.58, 1427.22 ) on Layer met1
+  violation type: Short
+    srcs: net:_037552_ net:net745 
+    bbox = ( 2101.36, 1427.08 ) - ( 2101.66, 1427.22 ) on Layer met1
+  violation type: Short
+    srcs: net:_037580_ net:_037763_ 
+    bbox = ( 2089.86, 1347.89 ) - ( 2090, 1348.03 ) on Layer met1
+  violation type: Short
+    srcs: net:_037580_ net:_037763_ 
+    bbox = ( 2089.86, 1347.89 ) - ( 2090, 1348 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:_037552_ 
+    bbox = ( 2100.06, 1426.45 ) - ( 2100.2, 1426.54 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:_037552_ 
+    bbox = ( 2100.06, 1426.45 ) - ( 2100.2, 1426.51 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:_037552_ 
+    bbox = ( 2100.98, 1426.45 ) - ( 2101.01, 1426.51 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:_037552_ 
+    bbox = ( 2100.87, 1426.45 ) - ( 2101.01, 1426.51 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:_037552_ 
+    bbox = ( 2100.06, 1426.45 ) - ( 2100.7, 1426.54 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:_037552_ 
+    bbox = ( 2100.56, 1426.45 ) - ( 2100.7, 1426.54 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:_037552_ 
+    bbox = ( 2100.56, 1426.45 ) - ( 2101.01, 1426.51 ) on Layer met1
+  violation type: Short
+    srcs: net:_037122_ net:_037552_ 
+    bbox = ( 2100.06, 1426.45 ) - ( 2101.01, 1426.51 ) on Layer met1
+  violation type: Short
+    srcs: net:_043283_ net:net504 
+    bbox = ( 2101.44, 1435.13 ) - ( 2101.58, 1435.27 ) on Layer met2
+  violation type: Short
+    srcs: net:net344 net:net504 
+    bbox = ( 2101.9, 1435.13 ) - ( 2102.04, 1435.27 ) on Layer met2
+  violation type: Short
+    srcs: net:_036954_ net:net504 
+    bbox = ( 2100.98, 1435.13 ) - ( 2101.12, 1435.27 ) on Layer met2
+  violation type: Short
+    srcs: net:_036949_ net:net504 
+    bbox = ( 2103.28, 1435.13 ) - ( 2103.42, 1435.27 ) on Layer met2
+  violation type: Short
+    srcs: net:net410 net:net504 
+    bbox = ( 2102.82, 1435.13 ) - ( 2102.96, 1435.27 ) on Layer met2
+  violation type: Short
+    srcs: net:_036952_ net:net504 
+    bbox = ( 2102.36, 1435.13 ) - ( 2102.5, 1435.27 ) on Layer met2
+  violation type: Short
+    srcs: net:_038924_ net:_039241_ 
+    bbox = ( 2099.6, 1434.39 ) - ( 2099.74, 1434.45 ) on Layer met2
+  violation type: Short
+    srcs: net:_038924_ net:_039241_ 
+    bbox = ( 2099.54, 1434.39 ) - ( 2099.74, 1434.45 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:_038924_ net:_039241_ 
+    bbox = ( 2099.6, 1434.45 ) - ( 2099.8, 1434.56 ) on Layer met2
+  violation type: Metal Spacing
+    srcs: net:VSS net:net353 
+    bbox = ( 2097.22, 1349.31 ) - ( 2097.3, 1349.39 ) on Layer met2

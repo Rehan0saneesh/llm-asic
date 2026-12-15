@@ -1,0 +1,5 @@
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ODB-0303] The initial 1271 rows (7900536 sites) were cut with 3 shapes for a total of 1736 rows (7205361 sites).
+[INFO TAP-0005] Inserted 120754 tapcells.

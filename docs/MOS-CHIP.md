@@ -27,23 +27,24 @@ Everything model-specific is a ROM: weights, multipliers, requant constants, tab
 The spec is `mos/chip/isa.py`, a bit-exact golden executor. The compiler is `mos/chip/compile_chip.py` (static
 scales from calibration with `mos/chip/fpref.py`, the float reference, which matches HF NemotronH to 8e-7).
 
-| | MOS-NanoH (SKY130) | Nemotron 3 Nano 30B-A3B |
+| | MOS-NanoH s98k (SKY130 tapeout) | Nemotron 3 Nano 30B-A3B |
 |---|---|---|
 | Layers | 5: Mamba, MoE, Mamba, Attn, MoE | 52 (23 M, 23 E, 6 *) |
-| d_model / vocab | 128 / 64 characters | 2688 / 131,072 |
-| Weights in ROM | 363,520 | 31.57 B (the verified g64 image on the SD card) |
+| d_model / vocab | 64 / 64 characters | 2688 / 131,072 |
+| Weights in ROM | 97,280 (archived h366k: 363,520) | 31.57 B (the verified g64 image on the SD card) |
 | Instructions per token | 61 | 1,029 |
-| VMEM | 7,214 words (77.7 kbit) | 25.26 M words (50.5 MB: SSM states, conv history, 4k-slot KV) |
+| VMEM | 3,786 words (5,066 bytes) | 25.26 M words (50.5 MB: SSM states, conv history, 4k-slot KV) |
 | Activations | int8 (A8) | int16 everywhere (A16), per-layer residual scale |
 | MAC lanes | 8 | 64 |
-| Cycles per token | ~61k (≈ 400 tokens/s at 25 MHz) | ~92 M with one engine (a real chip replicates engines; see §4) |
-| ROM implementation | case statements → standard cells | behavioral DPI macro reading the ROM image (`dpi/mos_rom_dpi.cpp`) |
+| Cycles per token (64-token mean) | 23.0k flop VMEM / 46.0k SRAM VMEM (≈ 217 tokens/s at 10 MHz) | ~92 M with one engine (a real chip replicates engines; see §4) |
+| ROM implementation | case statements, weight ROM in 48 banks of 256 words → standard cells | behavioral DPI macro reading the ROM image (`dpi/mos_rom_dpi.cpp`) |
 
 ## 2. Verification
 | Check | Result |
 |---|---|
 | float reference vs HF NemotronH (random MOS-NanoH) | max rel. error 7.8e-7 |
 | RTL vs golden, MOS-NanoH A8 (64–96 tokens, 2–3 KV wraps) | **bit-exact**: whole VMEM after every instruction of the first tokens, VMEM checksum every token, every output |
+| RTL vs golden, s98k QAT, flop and SRAM VMEM, 48-bank weight ROM (64 tokens); Caravel core 16/16 | **bit-exact** |
 | RTL vs golden, MOS-NanoH A16 + per-layer residual (all units and flags) | **bit-exact** |
 | RTL with the large-model DPI ROMs, MOS-NanoH | **bit-exact** |
 | **RTL vs golden, Nemotron 3 Nano, real weights from the SD card**, 2 tokens × 92 M cycles | **bit-exact**: the 25.3 M-word VMEM is identical after token 0, and both checksums and tokens match |
@@ -53,8 +54,19 @@ That last check caught a real hardware bug. The rounding helper overflowed when 
 `mos_lib.sv`.
 
 ## 3. Quality
-**MOS-NanoH**: 366k parameters, trained 60 min on CPU on 30 MB of local documentation text (`experiments/nano/`).
-Held-out text, teacher forced:
+**MOS-NanoH** comes in two sizes (`experiments/nano/nano_config.py` presets). **s98k** (98,048 matrix weights, d_model
+64) is the SKY130 tapeout model, because the first version, **h366k**, did not route in the Caravel area (§5); h366k
+is archived in `experiments/nano/h366k/` and `build/nano_h366k/`. s98k trained in float lost 0.32 nats/char to int4
+weights (chip 0.973), so it was fine-tuned for 20 min with quantization-aware training (`train_nano.py --qat`: the
+chip's grouped int4 quantizer with a straight-through gradient):
+
+| | Float | Chip A8 | Chip next-char acc. | Top-1 agree |
+|---|---:|---:|---:|---:|
+| h366k (archived) | 0.570 | 0.624 | 81.4% | 93.3% |
+| s98k, float training | 0.652 | 0.973 | 71.7% | 80.7% |
+| **s98k + QAT (tapeout)** | 0.747 | **0.790** | 77.4% | 88.7% |
+
+h366k in more detail. Held-out text, teacher forced:
 
 | | Float | Chip A8 (SKY130 build) | Chip A16 |
 |---|---:|---:|---:|
@@ -113,7 +125,44 @@ laptop.
 - This repo can't do any of that without the PDK. ASAP7 remains the open predictive stand-in.
 
 ## 5. SKY130 place and route
-(filled in from `rtl/chip/sky130/` when the run completes)
+ORFS `19326a2`, OpenROAD 2.0-12381, sky130_fd_sc_hd, die 2.90 × 3.50 mm (Caravel user area), 10 MHz.
+Driver: `rtl/chip/sky130/run_pnr_full.sh` from the committed netlist `rtl/chip/sky130/out/1_synth.v`.
+
+### 5.1 History: what did not route
+| Build | Result |
+|---|---|
+| h366k, VMEM in 77,680 flops (4.51 mm² cells) | placement needed a re-spread (DPL-0036); 25 MHz impossible (SSM update ~71 ns), 10 MHz met; CTS 81k sinks; **global route ~214k overflowing gcells**, uniform |
+| h366k, VMEM in 5 OpenRAM macros (1.58 mm² cells) | CTS clean at 10 MHz; **global route 290k** (density 0.45, routability-driven) / **213k → 207k** (density 0.70 + re-spread, HPWL cut 72.6 → 48.8 m). Router capacity after PDN, macros and 20% derating ≈ 45 m; congested gcells ~2.8× over |
+| s98k, monolithic weight ROM | **50.6k** (density 0.70): one hotspot = the weight ROM (found from the `w_addr`/`w_data` net boxes). 0.45 + routability-driven: 81.4k |
+| s98k, 12 ROM banks × 1,024 words | 28.0k → 26.9k (0.70); 17.9k → 16.3k, stalls (0.50, layer adjustment 0.10) |
+
+The root cause was the hardwired weight ROM as random logic: ABC optimizes a monolithic case ROM as one shared
+cluster whose local wire density SKY130's five metal layers cannot carry. The fixes were a smaller model (h366k is archived)
+and **banking the ROM** (`gen_chip.py banked_rom`, default 256-word banks, bit-exact). Total HPWL is only
+~6–7.5 m in every s98k run, so the problem was local.
+
+### 5.2 The routed build: s98k, SRAM VMEM, 48 ROM banks
+Settings (now the `config.mk` / script defaults): PLACE_DENSITY 0.40, routability-driven off, incremental re-spread
+after resizing (on by default, density 0.40), global-route layer adjustment 0.10 with met1 0.30 / met2 0.20
+(`fastroute.tcl`), cell padding 3 sites per side (global and detailed placement).
+
+| Stage | Result |
+|---|---|
+| Synthesis | 1.20 mm² cells, 179,053 cells (weight ROM 48 × ~1.1k cells), 2,759 flip-flops, 3 SRAM macros (0.85 mm²) |
+| Placement | 3,797 buffers; ~27% utilization incl. macros |
+| CTS | 72 (clk) + 2,694 (gclk) sinks; worst slack +16.3 ns, TNS 0 |
+| Global route | **0 overflow** (iterations 5/10/15: 502 / 62 / 6); 13.6 m of wire, 18.6% track usage; worst slack +16.0 ns |
+| Detailed route | **0 DRC violations** after 21 iterations (228,734 → 21,660 → 1,003 → 100 → 6 → 0, ~75 min); 13.7 m of wire |
+| Timing (TT, 10 MHz) | setup worst slack +16.77 ns, TNS 0; hold +0.19 ns |
+| Power (estimate) | 3.2 mW at 10 MHz (OpenSTA, default activity) |
+| Open items | 8 antenna nets; ~80 drivers over max slew 1.5 ns (worst 2.37 ns), 86 over max cap: need a post-route repair |
+| GDS | `rtl/chip/sky130/out/pnr/6_final.gds` (366 MB, not in git) |
+
+Detailed routing needed cell padding. Without it (run E) the dense ROM banks gave 668k violations, mostly met1
+shorts, still 504k after two one-hour iterations. Padding 2 converged to ~140 and stalled in one 200 × 120 µm spot of
+high-fanout bank-select nets; padding 3 routes clean.
+
+Pipelining the SSM update and registering SRAM read data would allow roughly 25–30 MHz (see `docs.pdf` §9).
 
 ## Files
 - `mos/chip/`:
@@ -127,4 +176,4 @@ laptop.
   - `gen_chip.py`, `gen_chip_dpi.py`: ROM generators
   - `sim_chip.py`, `tb_chip.sv`: verification
   - `dpi/`, `caravel/`, `sky130/`
-- `experiments/nano/` (corpus builder, training, model), `experiments/nemo_actquant.py` (format study)
+- `experiments/nano/` (corpus builder, training with size presets and `--qat`, the s98k tapeout model; `s98k_fp/` float, `h366k/` archived 366k model), `experiments/nemo_actquant.py` (format study)

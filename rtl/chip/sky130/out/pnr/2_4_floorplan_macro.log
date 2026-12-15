@@ -1,0 +1,8 @@
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 12 thread(s).
+macro u_chip.g_vm.u_vm.g_m\[0\].u_ram at (40.02, 40.8)
+macro u_chip.g_vm.u_vm.g_m\[1\].u_ram at (40.02, 568.4799999999999)
+macro u_chip.g_vm.u_vm.g_m\[2\].u_ram at (40.02, 1096.1599999999999)
+[INFO][FLOW-xxxx] Using manual macro placement file /home/rehan/llm-asic/llm-asic/rtl/chip/sky130/macro_place.tcl

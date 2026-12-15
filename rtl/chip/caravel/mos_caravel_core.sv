@@ -1,4 +1,5 @@
-// Caravel (ChipFoundry SKY130 shuttle) user-project core for the MoS chip.
+// Caravel (ChipFoundry SKY130 shuttle) user-project core for the MoS chip. VMEM is in 5 OpenRAM SRAM macros
+// (mos_chip VM_SRAM = 1): one unit step = 2 clocks, ~124k clocks per token.
 // Two ways to drive it:
 //  * Wishbone (from the Caravel management RISC-V, base 0x3000_0000):
 //      0x00 W  TOK_IN[15:0]     write = feed one token (ignored while busy)
@@ -60,7 +61,7 @@ module mos_caravel_core (
         else begin start = w_tok; seq_reset = w_ctl; tok_in = wbs_dat_i; end
     end
 
-    mos_chip u_chip (.clk, .rst_n, .start(start & ~busy), .seq_reset(seq_reset & ~busy), .tok_in, .busy, .done,
+    mos_chip #(.VM_SRAM(1'b1)) u_chip (.clk, .rst_n, .start(start & ~busy), .seq_reset(seq_reset & ~busy), .tok_in, .busy, .done,
                      .tok_out, .pos, .dbg_pc(), .dbg_ins_done());
 
     always_ff @(posedge clk or negedge rst_n) begin

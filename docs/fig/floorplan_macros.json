@@ -1,0 +1,32 @@
+[
+ {
+  "name": "u_chip.g_vm.u_vm.g_m\\[0\\].u_ram",
+  "bbox": [
+   40.02,
+   40.8,
+   723.12,
+   457.34
+  ],
+  "label": "SRAM 0"
+ },
+ {
+  "name": "u_chip.g_vm.u_vm.g_m\\[1\\].u_ram",
+  "bbox": [
+   40.02,
+   568.48,
+   723.12,
+   985.02
+  ],
+  "label": "SRAM 1"
+ },
+ {
+  "name": "u_chip.g_vm.u_vm.g_m\\[2\\].u_ram",
+  "bbox": [
+   40.02,
+   1096.16,
+   723.12,
+   1512.7
+  ],
+  "label": "SRAM 2"
+ }
+]

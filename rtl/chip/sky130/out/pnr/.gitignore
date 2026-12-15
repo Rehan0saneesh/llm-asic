@@ -1,0 +1,5 @@
+# large P&R outputs (regenerate with run_pnr_full.sh; GDS is 366 MB)
+6_final.gds
+6_final.def
+6_final.spef
+6_final.v

@@ -3,8 +3,18 @@ from transformers.models.nemotron_h.configuration_nemotron_h import NemotronHCon
 
 KV_WINDOW = 32       # chip KV cache slots; training uses the same sliding window
 
+# Size presets. "h366k" is the first MOS-NanoH (archived in h366k/): its 1.45 Mbit hardwired weight ROM needs ~2x
+# the routing capacity of the Caravel user area. "s98k" is the SKY130 tapeout size (same layer pattern and
+# block types, matrix dims kept multiples of the 32-column quantization group).
+PRESETS = {
+    "h366k": {},
+    "s98k": dict(hidden_size=64, num_attention_heads=4, head_dim=16, mamba_num_heads=4, mamba_head_dim=16,
+                 moe_intermediate_size=32, moe_shared_expert_intermediate_size=64, intermediate_size=64),
+}
+DEFAULT_PRESET = "s98k"
 
-def nano_config(**over) -> NemotronHConfig:
+
+def nano_config(preset: str = DEFAULT_PRESET, **over) -> NemotronHConfig:
     kw = dict(
         vocab_size=64, hidden_size=128, hybrid_override_pattern="MEM*E",
         num_attention_heads=4, num_key_value_heads=1, head_dim=32,
@@ -17,6 +27,7 @@ def nano_config(**over) -> NemotronHConfig:
         attention_bias=False, mlp_bias=False, pad_token_id=0, bos_token_id=0, eos_token_id=0,
         max_position_embeddings=4096, num_logits_to_keep=1,
     )
+    kw.update(PRESETS[preset])
     kw.update(over)
     c = NemotronHConfig(**kw)
     c._attn_implementation = "eager"

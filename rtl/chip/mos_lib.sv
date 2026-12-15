@@ -45,3 +45,19 @@ module mos_bitlen #(parameter int W = 48, parameter int OW = 7) (
             if (v[i]) n = OW'(i + 1);
     end
 endmodule
+
+// Glitch-free clock gate: gclk follows clk while en (en is latched while clk is low).
+// MOS_SKY130 (set by sky130/synth.sh) maps it to the sky130_fd_sc_hd integrated clock-gating cell.
+module mos_icg (
+    input  logic clk,
+    input  logic en,
+    output logic gclk
+);
+`ifdef MOS_SKY130
+    sky130_fd_sc_hd__dlclkp_4 u_cg (.CLK(clk), .GATE(en), .GCLK(gclk));
+`else
+    logic en_l;
+    always_latch if (!clk) en_l = en;
+    assign gclk = clk & en_l;
+`endif
+endmodule

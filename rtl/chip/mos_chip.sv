@@ -3,7 +3,16 @@
 // seq_reset clears all of VMEM (SSM states, conv history, KV cache) and the position counter.
 //
 // Parameters come from gen/mos_chip_cfg.svh, written by rtl/chip/gen_chip.py for a compiled model image.
-module mos_chip (
+//
+// VM_SRAM = 0: VMEM is flops with a combinational read, and everything runs on clk (one unit step per clk).
+// VM_SRAM = 1: VMEM is synchronous SRAM macros (sky130/mos_vmem_sram.sv). The sequencer and units run on gclk,
+//   which passes every second clk edge, so one unit step = two clk cycles. In cycle A the SRAM latches the read
+//   address; in cycle B the read data is valid, the units consume it, and the SRAM latches the write at the end of B.
+//   Unit RTL is unchanged and results are bit-identical; clk cycles per token double. start / seq_reset / tok_in
+//   are held until the next unit step, and done / dbg_ins_done are one clk wide.
+module mos_chip #(
+    parameter bit VM_SRAM = 1'b0
+) (
     input  logic          clk,
     input  logic          rst_n,
     input  logic          start,        // pulse: process tok_in
@@ -41,18 +50,49 @@ module mos_chip (
     logic u_done;
     logic [TOPK-1:0][NEL-1:0] eidx;
 
-    always_ff @(posedge clk or negedge rst_n) begin
+    // ---------------- clocking (see VM_SRAM above) ----------------
+    logic ph, gclk;                         // ph: 0 = cycle A, 1 = cycle B of a unit step
+    logic start_e, seqrst_e, done_r;
+    logic [31:0] tok_e;
+    if (VM_SRAM) begin : g_ph
+        always_ff @(posedge clk or negedge rst_n)
+            if (!rst_n) ph <= 1'b0; else ph <= ~ph;
+        mos_icg u_icg (.clk, .en(ph), .gclk);
+        // hold host pulses (1 clk wide) until the next gclk edge
+        logic start_q, rst_q;
+        logic [31:0] tok_q;
+        always_ff @(posedge clk or negedge rst_n)
+            if (!rst_n) begin start_q <= 1'b0; rst_q <= 1'b0; tok_q <= '0; end
+            else begin
+                if (start) tok_q <= tok_in;
+                start_q <= ph ? 1'b0 : (start_q | start);
+                rst_q   <= ph ? 1'b0 : (rst_q | seq_reset);
+            end
+        assign start_e = start | start_q;
+        assign seqrst_e = seq_reset | rst_q;
+        assign tok_e = start ? tok_in : tok_q;
+        assign done = done_r & ~ph;         // done_r lasts one step (A+B): report it in A only
+    end else begin : g_noph
+        assign ph = 1'b1;
+        assign gclk = clk;
+        assign start_e = start;
+        assign seqrst_e = seq_reset;
+        assign tok_e = tok_in;
+        assign done = done_r;
+    end
+
+    always_ff @(posedge gclk or negedge rst_n) begin
         if (!rst_n) begin
-            q <= Q_IDLE; pc <= '0; tok <= '0; pos <= '0; done <= 1'b0; go <= 1'b0; clr_a <= '0;
+            q <= Q_IDLE; pc <= '0; tok <= '0; pos <= '0; done_r <= 1'b0; go <= 1'b0; clr_a <= '0;
         end else begin
-            done <= 1'b0; go <= 1'b0;
+            done_r <= 1'b0; go <= 1'b0;
             case (q)
                 Q_IDLE: begin
-                    if (seq_reset) begin q <= Q_CLR; clr_a <= '0; pos <= '0; end
-                    else if (start) begin tok <= tok_in; pc <= '0; q <= Q_FETCH; end
+                    if (seqrst_e) begin q <= Q_CLR; clr_a <= '0; pos <= '0; end
+                    else if (start_e) begin tok <= tok_e; pc <= '0; q <= Q_FETCH; end
                 end
                 Q_FETCH: begin
-                    if (op == 4'(OP_END)) begin pos <= pos + 1'b1; done <= 1'b1; q <= Q_IDLE; end
+                    if (op == 4'(OP_END)) begin pos <= pos + 1'b1; done_r <= 1'b1; q <= Q_IDLE; end
                     else begin go <= 1'b1; q <= Q_WAIT; end
                 end
                 Q_WAIT: if (u_done) begin pc <= pc + 1'b1; q <= Q_FETCH; end
@@ -66,25 +106,30 @@ module mos_chip (
     end
     assign busy = (q != Q_IDLE);
     assign dbg_pc = 16'(pc);
-    assign dbg_ins_done = u_done;
+    assign dbg_ins_done = u_done & ph;     // ph = 1 without VM_SRAM; in cycle B with it
 
     // ---------------- VMEM: 16-bit words [0, R8), 8-bit words [R8, VM_WORDS) ----------------
-    logic [15:0] vm16 [R8];
-    logic [7:0]  vm8  [VM_WORDS - R8];
     logic [VA-1:0] vm_raddr, vm_waddr;
     logic vm_we;
     logic signed [15:0] vm_rdata, vm_wdata;
-    always_comb begin
-        if (vm_raddr < VA'(R8)) vm_rdata = vm16[vm_raddr];
-        else                     vm_rdata = {{8{vm8[vm_raddr - VA'(R8)][7]}}, vm8[vm_raddr - VA'(R8)]};
-    end
     wire          w_en = (q == Q_CLR) | vm_we;
     wire [VA-1:0] w_a  = (q == Q_CLR) ? clr_a : vm_waddr;
     wire [15:0]   w_d  = (q == Q_CLR) ? 16'd0 : vm_wdata;
-    always_ff @(posedge clk) begin
-        if (w_en) begin
-            if (w_a < VA'(R8)) vm16[w_a] <= w_d;
-            else               vm8[w_a - VA'(R8)] <= w_d[7:0];
+    if (VM_SRAM) begin : g_vm
+        mos_vmem_sram #(.VA(VA), .VM_WORDS(VM_WORDS), .R8(R8)) u_vm (
+            .clk, .ph, .raddr(vm_raddr), .rdata(vm_rdata), .we(w_en), .waddr(w_a), .wdata(w_d));
+    end else begin : g_vm
+        logic [15:0] vm16 [R8];
+        logic [7:0]  vm8  [VM_WORDS - R8];
+        always_comb begin
+            if (vm_raddr < VA'(R8)) vm_rdata = vm16[vm_raddr];
+            else                     vm_rdata = {{8{vm8[vm_raddr - VA'(R8)][7]}}, vm8[vm_raddr - VA'(R8)]};
+        end
+        always_ff @(posedge clk) begin
+            if (w_en) begin
+                if (w_a < VA'(R8)) vm16[w_a] <= w_d;
+                else               vm8[w_a - VA'(R8)] <= w_d[7:0];
+            end
         end
     end
 
@@ -123,32 +168,32 @@ module mos_chip (
 
     mos_matvec #(.VA(VA), .L(LANES), .LG(LANESL), .GS(GS), .GSL(GSL), .WAW(WAW), .KAW(KAW), .RQAW(RQAW),
                  .TW(32), .RW(RWW), .CW(CWW), .ACCW(ACCW), .XW(XW)) u_mv (
-        .clk, .rst_n, .go(go & is_mv), .embed(op == 4'(OP_EMBED)), .done(d_mv), .f0, .f1, .f2, .tok,
+        .clk(gclk), .rst_n, .go(go & is_mv), .embed(op == 4'(OP_EMBED)), .done(d_mv), .f0, .f1, .f2, .tok,
         .t_wbase, .t_kbase, .t_rqbase, .t_rows, .t_cols, .w_addr, .w_data, .k_addr, .k_data, .rq_addr, .rq_data,
         .vm_raddr(ra_mv), .vm_rdata, .vm_we(we_mv), .vm_waddr(wa_mv), .vm_wdata(wd_mv));
 
     mos_vec #(.VA(VA), .LIDW(LIDW), .CAW(CAW), .TW(32)) u_vec (
-        .clk, .rst_n, .go(go & is_vec), .op, .done(d_vec), .f0, .f1, .f2, .f3, .f4, .f5, .f6, .f7, .f8, .f10, .f11,
+        .clk(gclk), .rst_n, .go(go & is_vec), .op, .done(d_vec), .f0, .f1, .f2, .f3, .f4, .f5, .f6, .f7, .f8, .f10, .f11,
         .lid, .lrom_addr(la_vec), .lrom_data, .crom_addr(ca_vec), .crom_data,
         .vm_raddr(ra_vec), .vm_rdata, .vm_we(we_vec), .vm_waddr(wa_vec), .vm_wdata(wd_vec), .tokout(tokout_w));
 
     mos_conv #(.VA(VA), .CAW(CAW)) u_conv (
-        .clk, .rst_n, .go(go & is_conv), .done(d_conv), .f0, .f1, .f2, .f3, .f4, .f6,
+        .clk(gclk), .rst_n, .go(go & is_conv), .done(d_conv), .f0, .f1, .f2, .f3, .f4, .f6,
         .crom_addr(ca_conv), .crom_data,
         .vm_raddr(ra_conv), .vm_rdata, .vm_we(we_conv), .vm_waddr(wa_conv), .vm_wdata(wd_conv));
 
     mos_ssm #(.VA(VA), .LIDW(LIDW), .CAW(CAW)) u_ssm (
-        .clk, .rst_n, .go(go & is_ssm), .done(d_ssm), .f0, .f1, .f2, .f3, .f4, .f5, .f6, .f7, .f8, .f9, .f10, .f11, .f12,
+        .clk(gclk), .rst_n, .go(go & is_ssm), .done(d_ssm), .f0, .f1, .f2, .f3, .f4, .f5, .f6, .f7, .f8, .f9, .f10, .f11, .f12,
         .f13, .f14, .f15, .lrom_addr(la_ssm), .lrom_data, .crom_addr(ca_ssm), .crom_data,
         .vm_raddr(ra_ssm), .vm_rdata, .vm_we(we_ssm), .vm_waddr(wa_ssm), .vm_wdata(wd_ssm));
 
     mos_attn #(.VA(VA), .LIDW(LIDW), .HDMAX(HDMAX), .HDL(HDL), .TWL(TWL), .PW(16)) u_attn (
-        .clk, .rst_n, .go(go & is_attn), .done(d_attn), .f0, .f1, .f2, .f3, .f4, .f5, .f6, .f7, .f8, .f9, .f10, .f11,
+        .clk(gclk), .rst_n, .go(go & is_attn), .done(d_attn), .f0, .f1, .f2, .f3, .f4, .f5, .f6, .f7, .f8, .f9, .f10, .f11,
         .f12, .f13, .f14, .f15, .pos, .lrom_addr(la_attn), .lrom_data,
         .vm_raddr(ra_attn), .vm_rdata, .vm_we(we_attn), .vm_waddr(wa_attn), .vm_wdata(wd_attn));
 
     mos_router #(.VA(VA), .LIDW(LIDW), .CAW(CAW), .NEMAX(NEMAX), .NEL(NEL), .TOPK(TOPK), .TKL(TKL)) u_rt (
-        .clk, .rst_n, .go(go & is_rt), .done(d_rt), .f0, .f1, .f2, .f3, .f4, .f5, .f6, .f7, .f8,
+        .clk(gclk), .rst_n, .go(go & is_rt), .done(d_rt), .f0, .f1, .f2, .f3, .f4, .f5, .f6, .f7, .f8,
         .lrom_addr(la_rt), .lrom_data, .crom_addr(ca_rt), .crom_data,
         .vm_raddr(ra_rt), .vm_rdata, .vm_we(we_rt), .vm_waddr(wa_rt), .vm_wdata(wd_rt), .eidx);
 

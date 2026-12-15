@@ -1,0 +1,16 @@
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO PDN-0001] Inserting grid: grid
+[INFO PDN-0001] Inserting grid: CORE_macro_grid_1 - u_chip.g_vm.u_vm.g_m\[0\].u_ram
+[INFO PDN-0001] Inserting grid: CORE_macro_grid_1 - u_chip.g_vm.u_vm.g_m\[1\].u_ram
+[INFO PDN-0001] Inserting grid: CORE_macro_grid_1 - u_chip.g_vm.u_vm.g_m\[2\].u_ram
+[WARNING PDN-0110] No via inserted between met4 and met5 at (155.1400, 564.9600) - (156.7400, 565.8800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (182.2800, 564.9600) - (183.8800, 565.8800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (236.5600, 564.9600) - (238.1600, 565.8800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (317.9800, 564.9600) - (319.5800, 565.8800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (331.5500, 987.6200) - (333.1500, 988.1600) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (345.1200, 564.9600) - (346.7200, 565.8800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (358.6900, 987.6200) - (360.2900, 988.1600) on VSS
+[WARNING PDN-0110] No via inserted between met4 and met5 at (480.8200, 564.9600) - (482.4200, 565.8800) on VDD
+[WARNING PDN-0110] No via inserted between met4 and met5 at (494.3900, 987.6200) - (495.9900, 988.1600) on VSS

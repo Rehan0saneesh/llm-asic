@@ -1,0 +1,55 @@
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+Warning: There are 74 unconstrained endpoints.
+
+==========================================================================
+resizer pre report_design_area
+--------------------------------------------------------------------------
+Design area 2201428 u^2 22% utilization.
+
+==========================================================================
+instance_count
+--------------------------------------------------------------------------
+299786
+
+==========================================================================
+pin_count
+--------------------------------------------------------------------------
+673976
+
+Perform port buffering...
+[INFO RSZ-0027] Inserted 33 input buffers.
+[INFO RSZ-0028] Inserted 42 output buffers.
+Perform buffer insertion...
+[INFO RSZ-0058] Using max wire length 2141um.
+[INFO RSZ-0034] Found 68866 slew violations.
+[INFO RSZ-0036] Found 1005 capacitance violations.
+[INFO RSZ-0037] Found 39 long wires.
+[INFO RSZ-0038] Inserted 4881 buffers in 68935 nets.
+[INFO RSZ-0039] Resized 65204 instances.
+Repair tie lo fanout...
+[INFO RSZ-0042] Inserted 3707 tie sky130_fd_sc_hd__conb_1 instances.
+Repair tie hi fanout...
+[INFO RSZ-0042] Inserted 267 tie sky130_fd_sc_hd__conb_1 instances.
+
+==========================================================================
+report_floating_nets
+--------------------------------------------------------------------------
+Warning: There are 74 unconstrained endpoints.
+
+==========================================================================
+resizer report_design_area
+--------------------------------------------------------------------------
+Design area 2800212 u^2 28% utilization.
+
+==========================================================================
+instance_count
+--------------------------------------------------------------------------
+308714
+
+==========================================================================
+pin_count
+--------------------------------------------------------------------------
+691832
+

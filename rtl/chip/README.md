@@ -7,7 +7,7 @@ The same RTL is used two ways:
 
 | Build | Model | ROMs | Use |
 |---|---|---|---|
-| `gen_chip.py` (case-statement ROMs) | MOS-NanoH, 363,520 weights | standard-cell logic | **SKY130 tapeout** (`sky130/`, `caravel/`) |
+| `gen_chip.py` (case-statement ROMs; weight ROM in banks) | MOS-NanoH s98k, 97,280 weights | standard-cell logic | **SKY130 tapeout** (`sky130/`, `caravel/`) |
 | `gen_chip_dpi.py` (behavioral ROM macros) | Nemotron 3 Nano 30B-A3B, 31.6 B weights | DPI model reading the SD-card ROM image | simulation / foundry hand-off (any node) |
 
 The spec is `mos/chip/isa.py`: the golden executor that every RTL result is compared against, bit for bit.
@@ -66,3 +66,20 @@ Results:
 - MOS-NanoH A8 and A16 + per-layer residual: **bit-exact** over 64–96 tokens. That covers 2–3 wraps of the
   32-slot KV window and every unit and flag.
 - `--dpi`: the same check with the large-model ROM macros (`dpi/mos_rom_dpi.cpp`).
+- `--sram`: the same check with VMEM in SKY130 SRAM macros (`VM_SRAM = 1`, the Caravel build): **bit-exact**,
+  2× the clocks of the flop build (s98k: 46.0k vs 23.0k clocks/token over 64 tokens). `caravel/run_tb_caravel.sh`
+  then drives the Caravel core over Wishbone and GPIO and matches every token.
+
+## Weight-ROM banking (`gen_chip.py --wrom-bank-aw`, `$MOS_WROM_BANK_AW`, default 8)
+`mos_wrom` is split by its high address bits into 2^N-word banks, one module each, plus an output mux. Same
+function (bit-exact), ~7% more cells, but Yosys/ABC optimizes each bank separately and the placer can spread them.
+A monolithic weight ROM synthesizes into one tightly shared random-logic cluster that SKY130 could not route
+(see `docs/MOS-CHIP.md` §5); 256-word banks (N = 8) route, with cell padding 3 (the `sky130/config.mk` default; 0 DRC after detailed route). `0` gives the monolithic ROM.
+
+## VMEM: flops or SRAM (`VM_SRAM`)
+- `VM_SRAM = 0` (default; Nemotron simulation): VMEM is flops with a combinational read, one unit step per clock.
+- `VM_SRAM = 1` (SKY130/Caravel): VMEM is OpenRAM macros (`sky130/mos_vmem_sram.sv`, byte-packed, 3 ×
+  `sky130_sram_2kbyte_1rw1r_32x512_8` for MOS-NanoH s98k; the count follows VM_WORDS). SRAM reads are synchronous, so the sequencer and units run on
+  `gclk` (clock gate `mos_icg`), which passes every second clock edge. In cycle A the SRAM latches the read address;
+  in cycle B the data is valid, the units consume it, and the SRAM latches the write. Unit RTL is unchanged.
+  Host pulses are held until the next `gclk` edge and `done` is one clock wide.

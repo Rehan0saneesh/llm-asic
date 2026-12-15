@@ -1,0 +1,1653 @@
+OpenROAD 2.0-12381-g01bba3695 
+This program is licensed under the BSD-3 license. See the LICENSE file for details.
+Components of this program may be licensed under more restrictive licenses which must be honored.
+[INFO ORD-0030] Using 12 thread(s).
+detailed_route -output_drc ./reports/sky130hd/mos_nanoh/qb8_d040_pad3/5_route_drc.rpt -output_maze ./results/sky130hd/mos_nanoh/qb8_d040_pad3/maze.log -bottom_routing_layer met1 -top_routing_layer met5 -save_guide_updates -verbose 1 -drc_report_iter_step 5
+[INFO DRT-0149] Reading tech and libs.
+
+Units:                1000
+Number of layers:     13
+Number of macros:     442
+Number of vias:       25
+Number of viarulegen: 25
+
+[INFO DRT-0150] Reading design.
+
+Design:                   mos_caravel_core
+Die area:                 ( 0 0 ) ( 2900000 3500000 )
+Number of track patterns: 12
+Number of DEF vias:       0
+Number of components:     1369824
+Number of terminals:      223
+Number of snets:          2
+Number of nets:           189035
+
+[INFO DRT-0167] List of default vias:
+  Layer via
+    default via: M1M2_PR
+  Layer via2
+    default via: M2M3_PR
+  Layer via3
+    default via: M3M4_PR
+  Layer via4
+    default via: M4M5_PR
+[INFO DRT-0162] Library cell analysis.
+[INFO DRT-0163] Instance analysis.
+  Complete 10000 instances.
+  Complete 20000 instances.
+  Complete 30000 instances.
+  Complete 40000 instances.
+  Complete 50000 instances.
+  Complete 60000 instances.
+  Complete 70000 instances.
+  Complete 80000 instances.
+  Complete 90000 instances.
+  Complete 100000 instances.
+  Complete 200000 instances.
+  Complete 300000 instances.
+  Complete 400000 instances.
+  Complete 500000 instances.
+  Complete 600000 instances.
+  Complete 700000 instances.
+  Complete 800000 instances.
+  Complete 900000 instances.
+  Complete 1000000 instances.
+  Complete 1100000 instances.
+  Complete 1200000 instances.
+  Complete 1300000 instances.
+[INFO DRT-0164] Number of unique instances = 542.
+[INFO DRT-0168] Init region query.
+[INFO DRT-0018]   Complete 10000 insts.
+[INFO DRT-0018]   Complete 20000 insts.
+[INFO DRT-0018]   Complete 30000 insts.
+[INFO DRT-0018]   Complete 40000 insts.
+[INFO DRT-0018]   Complete 50000 insts.
+[INFO DRT-0018]   Complete 60000 insts.
+[INFO DRT-0018]   Complete 70000 insts.
+[INFO DRT-0018]   Complete 80000 insts.
+[INFO DRT-0018]   Complete 90000 insts.
+[INFO DRT-0019]   Complete 100000 insts.
+[INFO DRT-0019]   Complete 200000 insts.
+[INFO DRT-0019]   Complete 300000 insts.
+[INFO DRT-0019]   Complete 400000 insts.
+[INFO DRT-0019]   Complete 500000 insts.
+[INFO DRT-0019]   Complete 600000 insts.
+[INFO DRT-0019]   Complete 700000 insts.
+[INFO DRT-0019]   Complete 800000 insts.
+[INFO DRT-0019]   Complete 900000 insts.
+[INFO DRT-0019]   Complete 1000000 insts.
+[INFO DRT-0019]   Complete 1100000 insts.
+[INFO DRT-0019]   Complete 1200000 insts.
+[INFO DRT-0019]   Complete 1300000 insts.
+[INFO DRT-0024]   Complete FR_MASTERSLICE.
+[INFO DRT-0024]   Complete Fr_VIA.
+[INFO DRT-0024]   Complete li1.
+[INFO DRT-0024]   Complete mcon.
+[INFO DRT-0024]   Complete met1.
+[INFO DRT-0024]   Complete via.
+[INFO DRT-0024]   Complete met2.
+[INFO DRT-0024]   Complete via2.
+[INFO DRT-0024]   Complete met3.
+[INFO DRT-0024]   Complete via3.
+[INFO DRT-0024]   Complete met4.
+[INFO DRT-0024]   Complete via4.
+[INFO DRT-0024]   Complete met5.
+[INFO DRT-0033] FR_MASTERSLICE shape region query size = 0.
+[INFO DRT-0033] FR_VIA shape region query size = 0.
+[INFO DRT-0033] li1 shape region query size = 7950721.
+[INFO DRT-0033] mcon shape region query size = 14492226.
+[INFO DRT-0033] met1 shape region query size = 3006979.
+[INFO DRT-0033] via shape region query size = 611160.
+[INFO DRT-0033] met2 shape region query size = 366820.
+[INFO DRT-0033] via2 shape region query size = 488928.
+[INFO DRT-0033] met3 shape region query size = 366963.
+[INFO DRT-0033] via3 shape region query size = 488928.
+[INFO DRT-0033] met4 shape region query size = 147917.
+[INFO DRT-0033] via4 shape region query size = 24614.
+[INFO DRT-0033] met5 shape region query size = 24871.
+[INFO DRT-0165] Start pin access.
+[INFO DRT-0076]   Complete 100 pins.
+[INFO DRT-0076]   Complete 200 pins.
+[INFO DRT-0076]   Complete 300 pins.
+[INFO DRT-0076]   Complete 400 pins.
+[INFO DRT-0076]   Complete 500 pins.
+[INFO DRT-0076]   Complete 600 pins.
+[INFO DRT-0076]   Complete 700 pins.
+[INFO DRT-0076]   Complete 800 pins.
+[INFO DRT-0076]   Complete 900 pins.
+[INFO DRT-0077]   Complete 1000 pins.
+[INFO DRT-0077]   Complete 2000 pins.
+[INFO DRT-0078]   Complete 2624 pins.
+[INFO DRT-0079]   Complete 100 unique inst patterns.
+[INFO DRT-0079]   Complete 200 unique inst patterns.
+[INFO DRT-0079]   Complete 300 unique inst patterns.
+[INFO DRT-0079]   Complete 400 unique inst patterns.
+[INFO DRT-0079]   Complete 500 unique inst patterns.
+[INFO DRT-0081]   Complete 529 unique inst patterns.
+[INFO DRT-0082]   Complete 1000 groups.
+[INFO DRT-0082]   Complete 2000 groups.
+[INFO DRT-0082]   Complete 3000 groups.
+[INFO DRT-0082]   Complete 4000 groups.
+[INFO DRT-0082]   Complete 5000 groups.
+[INFO DRT-0082]   Complete 6000 groups.
+[INFO DRT-0082]   Complete 7000 groups.
+[INFO DRT-0082]   Complete 8000 groups.
+[INFO DRT-0082]   Complete 9000 groups.
+[INFO DRT-0083]   Complete 10000 groups.
+[INFO DRT-0083]   Complete 20000 groups.
+[INFO DRT-0083]   Complete 30000 groups.
+[INFO DRT-0083]   Complete 40000 groups.
+[INFO DRT-0083]   Complete 50000 groups.
+[INFO DRT-0083]   Complete 60000 groups.
+[INFO DRT-0083]   Complete 70000 groups.
+[INFO DRT-0083]   Complete 80000 groups.
+[INFO DRT-0083]   Complete 90000 groups.
+[INFO DRT-0083]   Complete 100000 groups.
+[INFO DRT-0083]   Complete 110000 groups.
+[INFO DRT-0083]   Complete 120000 groups.
+[INFO DRT-0083]   Complete 130000 groups.
+[INFO DRT-0083]   Complete 140000 groups.
+[INFO DRT-0083]   Complete 150000 groups.
+[INFO DRT-0083]   Complete 160000 groups.
+[INFO DRT-0083]   Complete 170000 groups.
+[INFO DRT-0083]   Complete 180000 groups.
+[INFO DRT-0083]   Complete 190000 groups.
+[INFO DRT-0084]   Complete 192435 groups.
+#scanned instances     = 1369824
+#unique  instances     = 542
+#stdCellGenAp          = 18399
+#stdCellValidPlanarAp  = 193
+#stdCellValidViaAp     = 13490
+#stdCellPinNoAp        = 3
+#stdCellPinCnt         = 689231
+#instTermValidViaApCnt = 0
+#macroGenAp            = 559
+#macroValidPlanarAp    = 559
+#macroValidViaAp       = 0
+#macroNoAp             = 0
+[INFO DRT-0166] Complete pin access.
+[INFO DRT-0267] cpu time = 00:01:43, elapsed time = 00:00:10, memory = 3759.38 (MB), peak = 4096.05 (MB)
+[INFO DRT-0156] guideIn read 100000 guides.
+[INFO DRT-0156] guideIn read 200000 guides.
+[INFO DRT-0156] guideIn read 300000 guides.
+[INFO DRT-0156] guideIn read 400000 guides.
+[INFO DRT-0156] guideIn read 500000 guides.
+[INFO DRT-0156] guideIn read 600000 guides.
+[INFO DRT-0156] guideIn read 700000 guides.
+[INFO DRT-0156] guideIn read 800000 guides.
+[INFO DRT-0156] guideIn read 900000 guides.
+[INFO DRT-0157] guideIn read 1000000 guides.
+
+Number of guides:     1889722
+
+[INFO DRT-0169] Post process guides.
+[INFO DRT-0176] GCELLGRID X 0 DO 420 STEP 6900 ;
+[INFO DRT-0177] GCELLGRID Y 0 DO 507 STEP 6900 ;
+[INFO DRT-0026]   Complete 10000 origin guides.
+[INFO DRT-0026]   Complete 20000 origin guides.
+[INFO DRT-0026]   Complete 30000 origin guides.
+[INFO DRT-0026]   Complete 40000 origin guides.
+[INFO DRT-0026]   Complete 50000 origin guides.
+[INFO DRT-0026]   Complete 60000 origin guides.
+[INFO DRT-0026]   Complete 70000 origin guides.
+[INFO DRT-0026]   Complete 80000 origin guides.
+[INFO DRT-0026]   Complete 90000 origin guides.
+[INFO DRT-0027]   Complete 100000 origin guides.
+[INFO DRT-0027]   Complete 200000 origin guides.
+[INFO DRT-0027]   Complete 300000 origin guides.
+[INFO DRT-0027]   Complete 400000 origin guides.
+[INFO DRT-0027]   Complete 500000 origin guides.
+[INFO DRT-0027]   Complete 600000 origin guides.
+[INFO DRT-0027]   Complete 700000 origin guides.
+[INFO DRT-0027]   Complete 800000 origin guides.
+[INFO DRT-0027]   Complete 900000 origin guides.
+[INFO DRT-0027]   Complete 1000000 origin guides.
+[INFO DRT-0027]   Complete 1100000 origin guides.
+[INFO DRT-0027]   Complete 1200000 origin guides.
+[INFO DRT-0027]   Complete 1300000 origin guides.
+[INFO DRT-0027]   Complete 1400000 origin guides.
+[INFO DRT-0027]   Complete 1500000 origin guides.
+[INFO DRT-0027]   Complete 1600000 origin guides.
+[INFO DRT-0027]   Complete 1700000 origin guides.
+[INFO DRT-0027]   Complete 1800000 origin guides.
+[INFO DRT-0028]   Complete FR_MASTERSLICE.
+[INFO DRT-0028]   Complete Fr_VIA.
+[INFO DRT-0028]   Complete li1.
+[INFO DRT-0028]   Complete mcon.
+[INFO DRT-0028]   Complete met1.
+[INFO DRT-0028]   Complete via.
+[INFO DRT-0028]   Complete met2.
+[INFO DRT-0028]   Complete via2.
+[INFO DRT-0028]   Complete met3.
+[INFO DRT-0028]   Complete via3.
+[INFO DRT-0028]   Complete met4.
+[INFO DRT-0028]   Complete via4.
+[INFO DRT-0028]   Complete met5.
+[INFO DRT-1000] Pin _172281_/B1 not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _180217_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _181572_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _181631_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _181709_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _181868_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _182256_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _182403_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _182486_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _182488_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _182545_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _182897_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _184965_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _184968_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _185337_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _186129_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _186993_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _187294_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _188145_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+  complete 10000 nets.
+[INFO DRT-1000] Pin _189281_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _189799_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _190108_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _173300_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _173302_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _173736_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _173931_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _173863_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _173939_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _174426_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _174936_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _175192_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _175208_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _175231_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _175443_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _175555_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _175562_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _175627_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _176635_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _176637_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _177191_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _177467_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _177652_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _178878_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _178947_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+  complete 20000 nets.
+[INFO DRT-1000] Pin _179402_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _179598_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _179731_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _179870_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _194743_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _194935_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _195603_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _195940_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _197131_/B1 not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _198319_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _198650_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _198652_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _199637_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _199639_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _199641_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _200035_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _200901_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _200923_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _201077_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _201362_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _201984_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _202027_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _202037_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _202115_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _202408_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _202429_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _202638_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _202716_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _202786_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _202811_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _202819_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _203023_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _203048_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _197432_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _203205_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _203239_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+  complete 30000 nets.
+[INFO DRT-1000] Pin _204234_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _204289_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _204384_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _204459_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _204485_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+  complete 40000 nets.
+[INFO DRT-1000] Pin _226786_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _227157_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _218063_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _218067_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _218109_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _218465_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _218919_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _219190_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _219303_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _219361_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+  complete 50000 nets.
+[INFO DRT-1000] Pin _219956_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _220887_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _221997_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _222746_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _223029_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _223641_/A not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _225592_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _226070_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _230966_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _230821_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _230872_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _230895_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _230991_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+  complete 60000 nets.
+[INFO DRT-1000] Pin _235845_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _236276_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _236357_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _236685_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _236733_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _236840_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _236972_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _237088_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _237229_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _237419_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _237431_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _238529_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _238894_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _239156_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _239180_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _239236_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _239240_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _239294_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _239312_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _239315_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _239347_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _239351_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _239363_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _239437_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _239533_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _239570_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _239614_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _239895_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _243404_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _243451_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _243658_/B1 not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _244054_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _244105_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _244263_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _253135_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _253241_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _253309_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _253312_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _253313_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+  complete 70000 nets.
+[INFO DRT-1000] Pin _253607_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _254029_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _254327_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _254471_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _254926_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _255005_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _255202_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _255265_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _255306_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _255340_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _255739_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _255779_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _255820_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _255899_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _255973_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _255977_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _256054_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _256686_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _256690_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _256936_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _256968_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _257947_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _258421_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _258551_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _258628_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _258661_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _259528_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _259532_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _260030_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _260045_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _260072_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _260109_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _260150_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _260621_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _262167_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _262557_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _262660_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _263030_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+  complete 80000 nets.
+[INFO DRT-1000] Pin _263564_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _264339_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _264401_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _264472_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _264739_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _264833_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _265609_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _266159_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _266260_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _266456_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _266533_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _267637_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _267640_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _267789_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _267892_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _268603_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _269195_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _269275_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _269385_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _246134_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _246350_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _246402_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _246465_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _246564_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+  complete 90000 nets.
+[INFO DRT-1000] Pin _247967_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _248274_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _248439_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _248709_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _249088_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _249297_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _250335_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _250337_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _250345_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _250498_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _250659_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _251813_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _251855_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _252402_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _252563_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _252728_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _271935_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _272049_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _272691_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _272758_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _272772_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _272945_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _273728_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _273838_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _276324_/B1 not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _275358_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _275628_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+  complete 100000 nets.
+[INFO DRT-1000] Pin _277144_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _277274_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _277696_/B1 not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _278525_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _278472_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _278480_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _278505_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _278524_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _288887_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _288938_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _288945_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _289179_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _289262_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _289743_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _289957_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _289958_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _290835_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _280933_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _281297_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _281422_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _281512_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _281645_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _281710_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _281908_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _282049_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _282052_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _282201_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _282228_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _282301_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _282338_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _282343_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _282364_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _282406_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _282489_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _282502_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _282582_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _282705_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _283350_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _283665_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _283722_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _283870_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _284133_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _284246_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _284969_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _285270_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _285292_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _285341_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _285374_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _285577_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _285634_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _285690_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _285919_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _285959_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _286583_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _286911_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _286957_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _287319_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _287433_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _287436_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _287444_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _288204_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _293333_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _293359_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _293459_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _307997_/B1 not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _316212_/B1 not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _318273_/B1 not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _331776_/B1 not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _334554_/B1 not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _337829_/B1 not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _340231_/B1 not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _345164_/B1 not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _235005_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _197613_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _183342_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _202009_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _241604_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _239783_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _247343_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _260947_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _271164_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _271075_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _268358_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _255006_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _257148_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _257311_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _257474_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _257555_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _283296_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _283409_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _289240_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _289269_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _280667_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _286064_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _285640_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _285836_/X not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _231838_/B not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-1000] Pin _171763_/A1 not in any guide. Attempting to patch guides to cover (at least part of) the pin.
+[INFO DRT-0178] Init guide query.
+[INFO DRT-0029]   Complete 10000 nets (guide).
+[INFO DRT-0029]   Complete 20000 nets (guide).
+[INFO DRT-0029]   Complete 30000 nets (guide).
+[INFO DRT-0029]   Complete 40000 nets (guide).
+[INFO DRT-0029]   Complete 50000 nets (guide).
+[INFO DRT-0029]   Complete 60000 nets (guide).
+[INFO DRT-0029]   Complete 70000 nets (guide).
+[INFO DRT-0029]   Complete 80000 nets (guide).
+[INFO DRT-0029]   Complete 90000 nets (guide).
+[INFO DRT-0030]   Complete 100000 nets (guide).
+[INFO DRT-0035]   Complete FR_MASTERSLICE (guide).
+[INFO DRT-0035]   Complete Fr_VIA (guide).
+[INFO DRT-0035]   Complete li1 (guide).
+[INFO DRT-0035]   Complete mcon (guide).
+[INFO DRT-0035]   Complete met1 (guide).
+[INFO DRT-0035]   Complete via (guide).
+[INFO DRT-0035]   Complete met2 (guide).
+[INFO DRT-0035]   Complete via2 (guide).
+[INFO DRT-0035]   Complete met3 (guide).
+[INFO DRT-0035]   Complete via3 (guide).
+[INFO DRT-0035]   Complete met4 (guide).
+[INFO DRT-0035]   Complete via4 (guide).
+[INFO DRT-0035]   Complete met5 (guide).
+[INFO DRT-0036] FR_MASTERSLICE guide region query size = 0.
+[INFO DRT-0036] FR_VIA guide region query size = 0.
+[INFO DRT-0036] li1 guide region query size = 606740.
+[INFO DRT-0036] mcon guide region query size = 0.
+[INFO DRT-0036] met1 guide region query size = 547160.
+[INFO DRT-0036] via guide region query size = 0.
+[INFO DRT-0036] met2 guide region query size = 320774.
+[INFO DRT-0036] via2 guide region query size = 0.
+[INFO DRT-0036] met3 guide region query size = 27931.
+[INFO DRT-0036] via3 guide region query size = 0.
+[INFO DRT-0036] met4 guide region query size = 9667.
+[INFO DRT-0036] via4 guide region query size = 0.
+[INFO DRT-0036] met5 guide region query size = 321.
+[INFO DRT-0179] Init gr pin query.
+[INFO DRT-0185] Post process initialize RPin region query.
+[INFO DRT-0181] Start track assignment.
+[INFO DRT-0184] Done with 937181 vertical wires in 9 frboxes and 575412 horizontal wires in 11 frboxes.
+[INFO DRT-0186] Done with 153321 vertical wires in 9 frboxes and 170638 horizontal wires in 11 frboxes.
+[INFO DRT-0182] Complete track assignment.
+[INFO DRT-0267] cpu time = 00:02:59, elapsed time = 00:00:39, memory = 7506.90 (MB), peak = 7798.06 (MB)
+[INFO DRT-0187] Start routing data preparation.
+[INFO DRT-0267] cpu time = 00:00:00, elapsed time = 00:00:00, memory = 7530.42 (MB), peak = 7798.06 (MB)
+[INFO DRT-0194] Start detail routing.
+[INFO DRT-0195] Start 0th optimization iteration.
+    Completing 10% with 0 violations.
+    elapsed time = 00:00:31, memory = 9085.96 (MB).
+    Completing 20% with 0 violations.
+    elapsed time = 00:02:16, memory = 14445.44 (MB).
+    Completing 30% with 43677 violations.
+    elapsed time = 00:03:44, memory = 16343.71 (MB).
+    Completing 40% with 43677 violations.
+    elapsed time = 00:04:34, memory = 16343.88 (MB).
+    Completing 50% with 82274 violations.
+    elapsed time = 00:07:06, memory = 17468.36 (MB).
+    Completing 60% with 85134 violations.
+    elapsed time = 00:07:41, memory = 17469.62 (MB).
+    Completing 70% with 85134 violations.
+    elapsed time = 00:09:31, memory = 17485.87 (MB).
+    Completing 80% with 125109 violations.
+    elapsed time = 00:10:52, memory = 17925.73 (MB).
+    Completing 90% with 125109 violations.
+    elapsed time = 00:11:50, memory = 17925.74 (MB).
+    Completing 100% with 162781 violations.
+    elapsed time = 00:14:23, memory = 18393.42 (MB).
+[INFO DRT-0199]   Number of violations = 228734.
+Viol/Layer         li1   mcon   met1    via   met2   via2   met3   via3   met4   via4   met5
+Cut Spacing          0    555      0      4      0     10      0     11      0      1      0
+Metal Spacing     1572      0  18600      0  11308      0   1504      0    279      0     81
+Min Hole             0      0    133      0      0      0      0      0      0      0      0
+NS Metal             9      0     30      0      0      0      0      0      0      0      0
+Recheck             30      0  41055      0  20917      0   2548      0   1151      0    252
+Short                0      3  88640     30  34721      0   4816     17    258    103     96
+[INFO DRT-0267] cpu time = 02:45:48, elapsed time = 00:14:30, memory = 18254.98 (MB), peak = 18392.59 (MB)
+Total wire length = 13752918 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5412966 um.
+Total wire length on LAYER met2 = 6335952 um.
+Total wire length on LAYER met3 = 1072297 um.
+Total wire length on LAYER met4 = 906272 um.
+Total wire length on LAYER met5 = 25429 um.
+Total number of vias = 1625999.
+Up-via summary (total 1625999):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684618
+           met1     872967
+           met2      47827
+           met3      20171
+           met4        416
+--------------------------
+                   1625999
+
+
+[INFO DRT-0195] Start 1st optimization iteration.
+    Completing 10% with 228734 violations.
+    elapsed time = 00:00:27, memory = 18254.98 (MB).
+    Completing 20% with 228734 violations.
+    elapsed time = 00:01:59, memory = 18254.98 (MB).
+    Completing 30% with 197557 violations.
+    elapsed time = 00:03:13, memory = 18367.57 (MB).
+    Completing 40% with 197557 violations.
+    elapsed time = 00:03:57, memory = 18367.57 (MB).
+    Completing 50% with 170226 violations.
+    elapsed time = 00:06:09, memory = 18633.13 (MB).
+    Completing 60% with 167966 violations.
+    elapsed time = 00:06:39, memory = 18633.13 (MB).
+    Completing 70% with 167966 violations.
+    elapsed time = 00:08:07, memory = 18633.15 (MB).
+    Completing 80% with 137717 violations.
+    elapsed time = 00:09:30, memory = 18647.36 (MB).
+    Completing 90% with 137717 violations.
+    elapsed time = 00:10:18, memory = 18647.36 (MB).
+    Completing 100% with 108186 violations.
+    elapsed time = 00:12:30, memory = 18861.77 (MB).
+[INFO DRT-0199]   Number of violations = 108268.
+Viol/Layer         li1   mcon   met1    via   met2   via2   met3   met4   met5
+Cut Spacing          0    167      0      3      0      3      0      0      0
+Metal Spacing        4      0  11539      0   6979      0    781     39      3
+Min Hole             0      0     35      0      0      0      0      0      0
+NS Metal             0      0      3      0      0      0      0      0      0
+Recheck              0      0    114      0     33      0      1      0      0
+Short                0      0  73228      6  14356      0    832    142      0
+[INFO DRT-0267] cpu time = 02:22:36, elapsed time = 00:12:37, memory = 18639.05 (MB), peak = 18861.07 (MB)
+Total wire length = 13707295 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5398310 um.
+Total wire length on LAYER met2 = 6305789 um.
+Total wire length on LAYER met3 = 1068937 um.
+Total wire length on LAYER met4 = 909827 um.
+Total wire length on LAYER met5 = 24430 um.
+Total number of vias = 1632925.
+Up-via summary (total 1632925):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684393
+           met1     876488
+           met2      50884
+           met3      20789
+           met4        371
+--------------------------
+                   1632925
+
+
+[INFO DRT-0195] Start 2nd optimization iteration.
+    Completing 10% with 108268 violations.
+    elapsed time = 00:00:26, memory = 18510.17 (MB).
+    Completing 20% with 108268 violations.
+    elapsed time = 00:02:02, memory = 18510.18 (MB).
+    Completing 30% with 106742 violations.
+    elapsed time = 00:03:14, memory = 18626.86 (MB).
+    Completing 40% with 106742 violations.
+    elapsed time = 00:03:55, memory = 18626.86 (MB).
+    Completing 50% with 105518 violations.
+    elapsed time = 00:06:01, memory = 18626.86 (MB).
+    Completing 60% with 105510 violations.
+    elapsed time = 00:06:29, memory = 18626.86 (MB).
+    Completing 70% with 105510 violations.
+    elapsed time = 00:07:57, memory = 18626.86 (MB).
+    Completing 80% with 104665 violations.
+    elapsed time = 00:09:18, memory = 18598.86 (MB).
+    Completing 90% with 104665 violations.
+    elapsed time = 00:10:03, memory = 18598.86 (MB).
+    Completing 100% with 102996 violations.
+    elapsed time = 00:12:15, memory = 18598.86 (MB).
+[INFO DRT-0199]   Number of violations = 103064.
+Viol/Layer        mcon   met1    via   met2   via2   met3   met4
+Cut Spacing        171      0      2      0      2      0      0
+Metal Spacing        0  10775      0   6752      0    774     40
+Min Hole             0     42      0      0      0      0      0
+NS Metal             0      2      0      0      0      0      0
+Recheck              0     44      0     26      0      3      0
+Short                0  68936      8  14411      0    907    169
+[INFO DRT-0267] cpu time = 02:16:46, elapsed time = 00:12:22, memory = 18085.78 (MB), peak = 18861.07 (MB)
+Total wire length = 13685767 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5390214 um.
+Total wire length on LAYER met2 = 6293622 um.
+Total wire length on LAYER met3 = 1066739 um.
+Total wire length on LAYER met4 = 911281 um.
+Total wire length on LAYER met5 = 23908 um.
+Total number of vias = 1629260.
+Up-via summary (total 1629260):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684391
+           met1     873138
+           met2      50591
+           met3      20799
+           met4        341
+--------------------------
+                   1629260
+
+
+[INFO DRT-0195] Start 3rd optimization iteration.
+    Completing 10% with 103064 violations.
+    elapsed time = 00:00:17, memory = 18085.78 (MB).
+    Completing 20% with 103064 violations.
+    elapsed time = 00:02:02, memory = 18085.78 (MB).
+    Completing 30% with 82575 violations.
+    elapsed time = 00:03:18, memory = 18085.78 (MB).
+    Completing 40% with 82575 violations.
+    elapsed time = 00:03:53, memory = 18085.78 (MB).
+    Completing 50% with 63024 violations.
+    elapsed time = 00:06:19, memory = 18165.94 (MB).
+    Completing 60% with 61308 violations.
+    elapsed time = 00:06:38, memory = 18165.94 (MB).
+    Completing 70% with 61308 violations.
+    elapsed time = 00:08:16, memory = 18165.94 (MB).
+    Completing 80% with 41241 violations.
+    elapsed time = 00:09:17, memory = 18107.25 (MB).
+    Completing 90% with 41241 violations.
+    elapsed time = 00:09:55, memory = 18107.25 (MB).
+    Completing 100% with 21633 violations.
+    elapsed time = 00:12:10, memory = 18172.52 (MB).
+[INFO DRT-0199]   Number of violations = 21660.
+Viol/Layer        mcon   met1    via   met2   via2   met3   met4
+Cut Spacing         52      0     13      0      0      0      0
+Metal Spacing        0   3705      0   1483      0    401      9
+Min Hole             0      9      0      1      0      0      0
+NS Metal             0      1      0      1      0      0      0
+Recheck              0     21      0      5      0      1      0
+Short                0  12254     10   3204      2    464     24
+[INFO DRT-0267] cpu time = 02:17:45, elapsed time = 00:12:14, memory = 18035.29 (MB), peak = 18861.07 (MB)
+Total wire length = 13698962 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5248533 um.
+Total wire length on LAYER met2 = 6258519 um.
+Total wire length on LAYER met3 = 1198915 um.
+Total wire length on LAYER met4 = 969402 um.
+Total wire length on LAYER met5 = 23591 um.
+Total number of vias = 1684896.
+Up-via summary (total 1684896):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684397
+           met1     899155
+           met2      74367
+           met3      26642
+           met4        335
+--------------------------
+                   1684896
+
+
+[INFO DRT-0195] Start 4th optimization iteration.
+    Completing 10% with 21660 violations.
+    elapsed time = 00:00:02, memory = 17588.64 (MB).
+    Completing 20% with 21660 violations.
+    elapsed time = 00:00:35, memory = 17588.64 (MB).
+    Completing 30% with 17236 violations.
+    elapsed time = 00:00:53, memory = 17588.64 (MB).
+    Completing 40% with 17236 violations.
+    elapsed time = 00:00:57, memory = 17588.64 (MB).
+    Completing 50% with 13860 violations.
+    elapsed time = 00:01:54, memory = 17588.64 (MB).
+    Completing 60% with 13619 violations.
+    elapsed time = 00:01:58, memory = 17588.64 (MB).
+    Completing 70% with 13619 violations.
+    elapsed time = 00:02:26, memory = 17588.64 (MB).
+    Completing 80% with 10718 violations.
+    elapsed time = 00:02:45, memory = 17588.64 (MB).
+    Completing 90% with 10718 violations.
+    elapsed time = 00:02:51, memory = 17588.64 (MB).
+    Completing 100% with 7606 violations.
+    elapsed time = 00:03:37, memory = 17588.64 (MB).
+[INFO DRT-0199]   Number of violations = 7623.
+Viol/Layer        mcon   met1   met2   met3   met4
+Cut Spacing         15      0      0      0      0
+Metal Spacing        0   1148    552    154      9
+Min Hole             0      4      0      0      0
+Recheck              0     15      2      0      0
+Short                0   4306   1171    204     43
+[INFO DRT-0267] cpu time = 00:39:02, elapsed time = 00:03:40, memory = 17524.64 (MB), peak = 18861.07 (MB)
+Total wire length = 13698953 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5240526 um.
+Total wire length on LAYER met2 = 6253710 um.
+Total wire length on LAYER met3 = 1205427 um.
+Total wire length on LAYER met4 = 975650 um.
+Total wire length on LAYER met5 = 23638 um.
+Total number of vias = 1687480.
+Up-via summary (total 1687480):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900160
+           met2      75398
+           met3      27189
+           met4        335
+--------------------------
+                   1687480
+
+
+[INFO DRT-0195] Start 5th optimization iteration.
+    Completing 10% with 7623 violations.
+    elapsed time = 00:00:00, memory = 17524.64 (MB).
+    Completing 20% with 7623 violations.
+    elapsed time = 00:00:20, memory = 17524.64 (MB).
+    Completing 30% with 6966 violations.
+    elapsed time = 00:00:39, memory = 17524.64 (MB).
+    Completing 40% with 6966 violations.
+    elapsed time = 00:00:40, memory = 17524.64 (MB).
+    Completing 50% with 6123 violations.
+    elapsed time = 00:01:18, memory = 17524.64 (MB).
+    Completing 60% with 6104 violations.
+    elapsed time = 00:01:19, memory = 17524.64 (MB).
+    Completing 70% with 6104 violations.
+    elapsed time = 00:01:43, memory = 17524.64 (MB).
+    Completing 80% with 5336 violations.
+    elapsed time = 00:01:57, memory = 17524.64 (MB).
+    Completing 90% with 5336 violations.
+    elapsed time = 00:01:59, memory = 17524.64 (MB).
+    Completing 100% with 4706 violations.
+    elapsed time = 00:02:32, memory = 17478.96 (MB).
+[INFO DRT-0199]   Number of violations = 4706.
+Viol/Layer        mcon   met1   met2   met3   met4
+Cut Spacing          9      0      0      0      0
+Metal Spacing        0    671    339     28      7
+Min Hole             0      1      0      0      0
+Recheck              0      8      1      0      0
+Short                0   2692    857     56     37
+[INFO DRT-0267] cpu time = 00:22:46, elapsed time = 00:02:33, memory = 17478.96 (MB), peak = 18861.07 (MB)
+Total wire length = 13698743 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5239772 um.
+Total wire length on LAYER met2 = 6252258 um.
+Total wire length on LAYER met3 = 1205639 um.
+Total wire length on LAYER met4 = 977428 um.
+Total wire length on LAYER met5 = 23644 um.
+Total number of vias = 1687973.
+Up-via summary (total 1687973):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900392
+           met2      75594
+           met3      27254
+           met4        335
+--------------------------
+                   1687973
+
+
+[INFO DRT-0195] Start 6th optimization iteration.
+    Completing 10% with 4706 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 20% with 4706 violations.
+    elapsed time = 00:00:16, memory = 17479.09 (MB).
+    Completing 30% with 4247 violations.
+    elapsed time = 00:00:31, memory = 17479.09 (MB).
+    Completing 40% with 4247 violations.
+    elapsed time = 00:00:31, memory = 17479.09 (MB).
+    Completing 50% with 3827 violations.
+    elapsed time = 00:00:56, memory = 17479.09 (MB).
+    Completing 60% with 3827 violations.
+    elapsed time = 00:00:59, memory = 17479.09 (MB).
+    Completing 70% with 3827 violations.
+    elapsed time = 00:01:11, memory = 17479.09 (MB).
+    Completing 80% with 3529 violations.
+    elapsed time = 00:01:24, memory = 17479.09 (MB).
+    Completing 90% with 3529 violations.
+    elapsed time = 00:01:24, memory = 17479.09 (MB).
+    Completing 100% with 3297 violations.
+    elapsed time = 00:01:47, memory = 17479.09 (MB).
+[INFO DRT-0199]   Number of violations = 3297.
+Viol/Layer        mcon   met1   met2   met3   met4
+Cut Spacing          4      0      0      0      0
+Metal Spacing        0    476    250     24      1
+Min Hole             0      1      0      0      0
+NS Metal             0      1      0      0      0
+Short                0   1856    640     37      7
+[INFO DRT-0267] cpu time = 00:14:42, elapsed time = 00:01:48, memory = 17479.09 (MB), peak = 18861.07 (MB)
+Total wire length = 13698902 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5239404 um.
+Total wire length on LAYER met2 = 6251523 um.
+Total wire length on LAYER met3 = 1205980 um.
+Total wire length on LAYER met4 = 978403 um.
+Total wire length on LAYER met5 = 23589 um.
+Total number of vias = 1688228.
+Up-via summary (total 1688228):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900479
+           met2      75670
+           met3      27348
+           met4        333
+--------------------------
+                   1688228
+
+
+[INFO DRT-0195] Start 7th optimization iteration.
+    Completing 10% with 3297 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 20% with 3297 violations.
+    elapsed time = 00:00:08, memory = 17479.09 (MB).
+    Completing 30% with 2939 violations.
+    elapsed time = 00:00:30, memory = 17479.09 (MB).
+    Completing 40% with 2939 violations.
+    elapsed time = 00:00:30, memory = 17479.09 (MB).
+    Completing 50% with 2672 violations.
+    elapsed time = 00:00:58, memory = 17479.09 (MB).
+    Completing 60% with 2672 violations.
+    elapsed time = 00:00:58, memory = 17479.09 (MB).
+    Completing 70% with 2672 violations.
+    elapsed time = 00:01:03, memory = 17479.09 (MB).
+    Completing 80% with 2578 violations.
+    elapsed time = 00:01:20, memory = 17479.09 (MB).
+    Completing 90% with 2578 violations.
+    elapsed time = 00:01:20, memory = 17479.09 (MB).
+    Completing 100% with 2388 violations.
+    elapsed time = 00:01:42, memory = 17479.09 (MB).
+[INFO DRT-0199]   Number of violations = 2388.
+Viol/Layer        mcon   met1   met2   met3   met4
+Cut Spacing          3      0      0      0      0
+Metal Spacing        0    358    188      2      1
+Short                0   1465    359     10      2
+[INFO DRT-0267] cpu time = 00:12:01, elapsed time = 00:01:42, memory = 17479.09 (MB), peak = 18861.07 (MB)
+Total wire length = 13698849 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5239415 um.
+Total wire length on LAYER met2 = 6251197 um.
+Total wire length on LAYER met3 = 1205961 um.
+Total wire length on LAYER met4 = 978682 um.
+Total wire length on LAYER met5 = 23591 um.
+Total number of vias = 1688359.
+Up-via summary (total 1688359):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900574
+           met2      75690
+           met3      27364
+           met4        333
+--------------------------
+                   1688359
+
+
+[INFO DRT-0195] Start 8th optimization iteration.
+    Completing 10% with 2388 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 20% with 2388 violations.
+    elapsed time = 00:00:01, memory = 17479.09 (MB).
+    Completing 30% with 2227 violations.
+    elapsed time = 00:00:20, memory = 17479.09 (MB).
+    Completing 40% with 2227 violations.
+    elapsed time = 00:00:20, memory = 17479.09 (MB).
+    Completing 50% with 2227 violations.
+    elapsed time = 00:00:53, memory = 17479.09 (MB).
+    Completing 60% with 2206 violations.
+    elapsed time = 00:00:53, memory = 17479.09 (MB).
+    Completing 70% with 2206 violations.
+    elapsed time = 00:00:53, memory = 17479.09 (MB).
+    Completing 80% with 2184 violations.
+    elapsed time = 00:01:32, memory = 17479.09 (MB).
+    Completing 90% with 2184 violations.
+    elapsed time = 00:01:32, memory = 17479.09 (MB).
+    Completing 100% with 1949 violations.
+    elapsed time = 00:02:07, memory = 17479.09 (MB).
+[INFO DRT-0199]   Number of violations = 1949.
+Viol/Layer        mcon   met1   met2   met3   met4
+Cut Spacing          2      0      0      0      0
+Metal Spacing        0    315    162      3      1
+Short                0   1127    322     11      6
+[INFO DRT-0267] cpu time = 00:12:52, elapsed time = 00:02:08, memory = 17479.09 (MB), peak = 18861.07 (MB)
+Total wire length = 13698819 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5239269 um.
+Total wire length on LAYER met2 = 6250918 um.
+Total wire length on LAYER met3 = 1205827 um.
+Total wire length on LAYER met4 = 979194 um.
+Total wire length on LAYER met5 = 23609 um.
+Total number of vias = 1688525.
+Up-via summary (total 1688525):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900736
+           met2      75686
+           met3      27372
+           met4        333
+--------------------------
+                   1688525
+
+
+[INFO DRT-0195] Start 9th optimization iteration.
+    Completing 10% with 1949 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 20% with 1949 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 30% with 1720 violations.
+    elapsed time = 00:00:31, memory = 17479.09 (MB).
+    Completing 40% with 1720 violations.
+    elapsed time = 00:00:31, memory = 17479.09 (MB).
+    Completing 50% with 1720 violations.
+    elapsed time = 00:00:31, memory = 17479.09 (MB).
+    Completing 60% with 1496 violations.
+    elapsed time = 00:01:08, memory = 17479.09 (MB).
+    Completing 70% with 1496 violations.
+    elapsed time = 00:01:08, memory = 17479.09 (MB).
+    Completing 80% with 1305 violations.
+    elapsed time = 00:01:35, memory = 17479.09 (MB).
+    Completing 90% with 1305 violations.
+    elapsed time = 00:01:35, memory = 17479.09 (MB).
+    Completing 100% with 1003 violations.
+    elapsed time = 00:02:21, memory = 17479.09 (MB).
+[INFO DRT-0199]   Number of violations = 1003.
+Viol/Layer        mcon   met1   met2   met3   met4
+Cut Spacing          2      0      0      0      0
+Metal Spacing        0    210     55      0      0
+Short                0    591    141      3      1
+[INFO DRT-0267] cpu time = 00:08:30, elapsed time = 00:02:22, memory = 17479.09 (MB), peak = 18861.07 (MB)
+Total wire length = 13698266 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5239460 um.
+Total wire length on LAYER met2 = 6250432 um.
+Total wire length on LAYER met3 = 1205170 um.
+Total wire length on LAYER met4 = 979585 um.
+Total wire length on LAYER met5 = 23617 um.
+Total number of vias = 1688310.
+Up-via summary (total 1688310):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900694
+           met2      75545
+           met3      27342
+           met4        331
+--------------------------
+                   1688310
+
+
+[INFO DRT-0195] Start 10th optimization iteration.
+    Completing 10% with 1003 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 20% with 1003 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 30% with 899 violations.
+    elapsed time = 00:00:15, memory = 17479.09 (MB).
+    Completing 40% with 899 violations.
+    elapsed time = 00:00:15, memory = 17479.09 (MB).
+    Completing 50% with 899 violations.
+    elapsed time = 00:00:15, memory = 17479.09 (MB).
+    Completing 60% with 729 violations.
+    elapsed time = 00:00:33, memory = 17479.09 (MB).
+    Completing 70% with 729 violations.
+    elapsed time = 00:00:33, memory = 17479.09 (MB).
+    Completing 80% with 522 violations.
+    elapsed time = 00:00:48, memory = 17479.09 (MB).
+    Completing 90% with 522 violations.
+    elapsed time = 00:00:48, memory = 17479.09 (MB).
+    Completing 100% with 225 violations.
+    elapsed time = 00:01:15, memory = 17479.09 (MB).
+[INFO DRT-0199]   Number of violations = 225.
+Viol/Layer        mcon   met1   met2
+Cut Spacing          2      0      0
+Metal Spacing        0     36     24
+Short                0    133     30
+[INFO DRT-0267] cpu time = 00:03:47, elapsed time = 00:01:15, memory = 17479.09 (MB), peak = 18861.07 (MB)
+Total wire length = 13698248 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5239165 um.
+Total wire length on LAYER met2 = 6250385 um.
+Total wire length on LAYER met3 = 1205225 um.
+Total wire length on LAYER met4 = 979851 um.
+Total wire length on LAYER met5 = 23620 um.
+Total number of vias = 1688470.
+Up-via summary (total 1688470):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900859
+           met2      75549
+           met3      27333
+           met4        331
+--------------------------
+                   1688470
+
+
+[INFO DRT-0195] Start 11th optimization iteration.
+    Completing 10% with 225 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 20% with 225 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 30% with 194 violations.
+    elapsed time = 00:00:11, memory = 17479.09 (MB).
+    Completing 40% with 194 violations.
+    elapsed time = 00:00:11, memory = 17479.09 (MB).
+    Completing 50% with 194 violations.
+    elapsed time = 00:00:11, memory = 17479.09 (MB).
+    Completing 60% with 186 violations.
+    elapsed time = 00:00:49, memory = 17479.09 (MB).
+    Completing 70% with 186 violations.
+    elapsed time = 00:00:49, memory = 17479.09 (MB).
+    Completing 80% with 183 violations.
+    elapsed time = 00:01:09, memory = 17479.09 (MB).
+    Completing 90% with 183 violations.
+    elapsed time = 00:01:09, memory = 17479.09 (MB).
+    Completing 100% with 147 violations.
+    elapsed time = 00:01:31, memory = 17479.09 (MB).
+[INFO DRT-0199]   Number of violations = 147.
+Viol/Layer        met1   met2
+Metal Spacing       21     12
+Short              102     12
+[INFO DRT-0267] cpu time = 00:03:26, elapsed time = 00:01:32, memory = 17479.09 (MB), peak = 18861.07 (MB)
+Total wire length = 13698199 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5239150 um.
+Total wire length on LAYER met2 = 6250252 um.
+Total wire length on LAYER met3 = 1205207 um.
+Total wire length on LAYER met4 = 979968 um.
+Total wire length on LAYER met5 = 23620 um.
+Total number of vias = 1688420.
+Up-via summary (total 1688420):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900806
+           met2      75553
+           met3      27332
+           met4        331
+--------------------------
+                   1688420
+
+
+[INFO DRT-0195] Start 12th optimization iteration.
+    Completing 10% with 147 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 20% with 147 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 30% with 138 violations.
+    elapsed time = 00:00:35, memory = 17479.09 (MB).
+    Completing 40% with 138 violations.
+    elapsed time = 00:00:35, memory = 17479.09 (MB).
+    Completing 50% with 138 violations.
+    elapsed time = 00:00:35, memory = 17479.09 (MB).
+    Completing 60% with 105 violations.
+    elapsed time = 00:00:42, memory = 17479.09 (MB).
+    Completing 70% with 105 violations.
+    elapsed time = 00:00:42, memory = 17479.09 (MB).
+    Completing 80% with 105 violations.
+    elapsed time = 00:01:07, memory = 17479.09 (MB).
+    Completing 90% with 105 violations.
+    elapsed time = 00:01:07, memory = 17479.09 (MB).
+    Completing 100% with 100 violations.
+    elapsed time = 00:01:21, memory = 17479.09 (MB).
+[INFO DRT-0199]   Number of violations = 100.
+Viol/Layer        met1   met2
+Metal Spacing       34      3
+Short               56      7
+[INFO DRT-0267] cpu time = 00:02:15, elapsed time = 00:01:21, memory = 17479.09 (MB), peak = 18861.07 (MB)
+Total wire length = 13698255 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5239192 um.
+Total wire length on LAYER met2 = 6250151 um.
+Total wire length on LAYER met3 = 1205230 um.
+Total wire length on LAYER met4 = 980058 um.
+Total wire length on LAYER met5 = 23620 um.
+Total number of vias = 1688437.
+Up-via summary (total 1688437):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900821
+           met2      75549
+           met3      27338
+           met4        331
+--------------------------
+                   1688437
+
+
+[INFO DRT-0195] Start 13th optimization iteration.
+    Completing 10% with 100 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 20% with 100 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 30% with 99 violations.
+    elapsed time = 00:00:03, memory = 17479.09 (MB).
+    Completing 40% with 99 violations.
+    elapsed time = 00:00:03, memory = 17479.09 (MB).
+    Completing 50% with 99 violations.
+    elapsed time = 00:00:03, memory = 17479.09 (MB).
+    Completing 60% with 60 violations.
+    elapsed time = 00:00:19, memory = 17479.09 (MB).
+    Completing 70% with 60 violations.
+    elapsed time = 00:00:19, memory = 17479.09 (MB).
+    Completing 80% with 60 violations.
+    elapsed time = 00:00:47, memory = 17479.09 (MB).
+    Completing 90% with 60 violations.
+    elapsed time = 00:00:47, memory = 17479.09 (MB).
+    Completing 100% with 21 violations.
+    elapsed time = 00:01:24, memory = 17479.09 (MB).
+[INFO DRT-0199]   Number of violations = 21.
+Viol/Layer        met1
+Metal Spacing        7
+Short               14
+[INFO DRT-0267] cpu time = 00:02:04, elapsed time = 00:01:24, memory = 17479.09 (MB), peak = 18861.07 (MB)
+Total wire length = 13698141 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5239174 um.
+Total wire length on LAYER met2 = 6250017 um.
+Total wire length on LAYER met3 = 1205233 um.
+Total wire length on LAYER met4 = 980185 um.
+Total wire length on LAYER met5 = 23529 um.
+Total number of vias = 1688438.
+Up-via summary (total 1688438):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900818
+           met2      75549
+           met3      27344
+           met4        329
+--------------------------
+                   1688438
+
+
+[INFO DRT-0195] Start 14th optimization iteration.
+    Completing 10% with 21 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 20% with 21 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 30% with 14 violations.
+    elapsed time = 00:00:07, memory = 17479.09 (MB).
+    Completing 40% with 14 violations.
+    elapsed time = 00:00:07, memory = 17479.09 (MB).
+    Completing 50% with 14 violations.
+    elapsed time = 00:00:07, memory = 17479.09 (MB).
+    Completing 60% with 14 violations.
+    elapsed time = 00:00:07, memory = 17479.09 (MB).
+    Completing 70% with 14 violations.
+    elapsed time = 00:00:07, memory = 17479.09 (MB).
+    Completing 80% with 11 violations.
+    elapsed time = 00:00:17, memory = 17479.09 (MB).
+    Completing 90% with 11 violations.
+    elapsed time = 00:00:17, memory = 17479.09 (MB).
+    Completing 100% with 7 violations.
+    elapsed time = 00:00:27, memory = 17479.09 (MB).
+[INFO DRT-0199]   Number of violations = 7.
+Viol/Layer        met1
+Metal Spacing        3
+Short                4
+[INFO DRT-0267] cpu time = 00:00:42, elapsed time = 00:00:27, memory = 17479.09 (MB), peak = 18861.07 (MB)
+Total wire length = 13698136 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5239184 um.
+Total wire length on LAYER met2 = 6249851 um.
+Total wire length on LAYER met3 = 1205195 um.
+Total wire length on LAYER met4 = 980375 um.
+Total wire length on LAYER met5 = 23529 um.
+Total number of vias = 1688459.
+Up-via summary (total 1688459):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900829
+           met2      75552
+           met3      27351
+           met4        329
+--------------------------
+                   1688459
+
+
+[INFO DRT-0195] Start 15th optimization iteration.
+    Completing 10% with 7 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 20% with 7 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 30% with 7 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 40% with 7 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 50% with 7 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 60% with 7 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 70% with 7 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 80% with 6 violations.
+    elapsed time = 00:00:04, memory = 17479.09 (MB).
+    Completing 90% with 6 violations.
+    elapsed time = 00:00:04, memory = 17479.09 (MB).
+    Completing 100% with 6 violations.
+    elapsed time = 00:00:12, memory = 17479.09 (MB).
+[INFO DRT-0199]   Number of violations = 6.
+Viol/Layer        met1
+Metal Spacing        3
+Short                3
+[INFO DRT-0267] cpu time = 00:00:18, elapsed time = 00:00:12, memory = 17479.09 (MB), peak = 18861.07 (MB)
+Total wire length = 13698112 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5239192 um.
+Total wire length on LAYER met2 = 6249814 um.
+Total wire length on LAYER met3 = 1205146 um.
+Total wire length on LAYER met4 = 980429 um.
+Total wire length on LAYER met5 = 23529 um.
+Total number of vias = 1688461.
+Up-via summary (total 1688461):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900832
+           met2      75552
+           met3      27350
+           met4        329
+--------------------------
+                   1688461
+
+
+[INFO DRT-0195] Start 16th optimization iteration.
+    Completing 10% with 6 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 20% with 6 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 30% with 6 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 40% with 6 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 50% with 6 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 60% with 6 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 70% with 6 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 80% with 6 violations.
+    elapsed time = 00:00:03, memory = 17479.09 (MB).
+    Completing 90% with 6 violations.
+    elapsed time = 00:00:03, memory = 17479.09 (MB).
+    Completing 100% with 6 violations.
+    elapsed time = 00:00:10, memory = 17479.09 (MB).
+[INFO DRT-0199]   Number of violations = 6.
+Viol/Layer        met1
+Metal Spacing        3
+Short                3
+[INFO DRT-0267] cpu time = 00:00:16, elapsed time = 00:00:10, memory = 17479.09 (MB), peak = 18861.07 (MB)
+Total wire length = 13698112 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5239192 um.
+Total wire length on LAYER met2 = 6249814 um.
+Total wire length on LAYER met3 = 1205146 um.
+Total wire length on LAYER met4 = 980429 um.
+Total wire length on LAYER met5 = 23529 um.
+Total number of vias = 1688461.
+Up-via summary (total 1688461):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900832
+           met2      75552
+           met3      27350
+           met4        329
+--------------------------
+                   1688461
+
+
+[INFO DRT-0195] Start 17th optimization iteration.
+    Completing 10% with 6 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 20% with 6 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 30% with 6 violations.
+    elapsed time = 00:00:13, memory = 17479.09 (MB).
+    Completing 40% with 6 violations.
+    elapsed time = 00:00:13, memory = 17479.09 (MB).
+    Completing 50% with 6 violations.
+    elapsed time = 00:00:13, memory = 17479.09 (MB).
+    Completing 60% with 6 violations.
+    elapsed time = 00:00:13, memory = 17479.09 (MB).
+    Completing 70% with 6 violations.
+    elapsed time = 00:00:13, memory = 17479.09 (MB).
+    Completing 80% with 6 violations.
+    elapsed time = 00:00:23, memory = 17479.09 (MB).
+    Completing 90% with 6 violations.
+    elapsed time = 00:00:23, memory = 17479.09 (MB).
+    Completing 100% with 6 violations.
+    elapsed time = 00:00:28, memory = 17479.09 (MB).
+[INFO DRT-0199]   Number of violations = 6.
+Viol/Layer        met1
+Metal Spacing        3
+Short                3
+[INFO DRT-0267] cpu time = 00:00:30, elapsed time = 00:00:29, memory = 17479.09 (MB), peak = 18861.07 (MB)
+Total wire length = 13698112 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5239192 um.
+Total wire length on LAYER met2 = 6249814 um.
+Total wire length on LAYER met3 = 1205146 um.
+Total wire length on LAYER met4 = 980429 um.
+Total wire length on LAYER met5 = 23529 um.
+Total number of vias = 1688461.
+Up-via summary (total 1688461):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900832
+           met2      75552
+           met3      27350
+           met4        329
+--------------------------
+                   1688461
+
+
+[INFO DRT-0195] Start 18th optimization iteration.
+    Completing 10% with 6 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 20% with 6 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 30% with 5 violations.
+    elapsed time = 00:01:03, memory = 17479.09 (MB).
+    Completing 40% with 5 violations.
+    elapsed time = 00:01:03, memory = 17479.09 (MB).
+    Completing 50% with 5 violations.
+    elapsed time = 00:01:03, memory = 17479.09 (MB).
+    Completing 60% with 5 violations.
+    elapsed time = 00:01:09, memory = 17479.09 (MB).
+    Completing 70% with 5 violations.
+    elapsed time = 00:01:09, memory = 17479.09 (MB).
+    Completing 80% with 5 violations.
+    elapsed time = 00:01:09, memory = 17479.09 (MB).
+    Completing 90% with 5 violations.
+    elapsed time = 00:01:09, memory = 17479.09 (MB).
+    Completing 100% with 5 violations.
+    elapsed time = 00:01:09, memory = 17479.09 (MB).
+[INFO DRT-0199]   Number of violations = 5.
+Viol/Layer        met1
+Metal Spacing        2
+Short                3
+[INFO DRT-0267] cpu time = 00:01:18, elapsed time = 00:01:09, memory = 17479.09 (MB), peak = 18861.07 (MB)
+Total wire length = 13698114 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5239207 um.
+Total wire length on LAYER met2 = 6249822 um.
+Total wire length on LAYER met3 = 1205127 um.
+Total wire length on LAYER met4 = 980427 um.
+Total wire length on LAYER met5 = 23529 um.
+Total number of vias = 1688461.
+Up-via summary (total 1688461):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900833
+           met2      75552
+           met3      27349
+           met4        329
+--------------------------
+                   1688461
+
+
+[INFO DRT-0195] Start 19th optimization iteration.
+    Completing 10% with 5 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 20% with 5 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 30% with 3 violations.
+    elapsed time = 00:00:05, memory = 17479.09 (MB).
+    Completing 40% with 3 violations.
+    elapsed time = 00:00:05, memory = 17479.09 (MB).
+    Completing 50% with 3 violations.
+    elapsed time = 00:00:05, memory = 17479.09 (MB).
+    Completing 60% with 3 violations.
+    elapsed time = 00:00:05, memory = 17479.09 (MB).
+    Completing 70% with 3 violations.
+    elapsed time = 00:00:05, memory = 17479.09 (MB).
+    Completing 80% with 3 violations.
+    elapsed time = 00:00:11, memory = 17479.09 (MB).
+    Completing 90% with 3 violations.
+    elapsed time = 00:00:11, memory = 17479.09 (MB).
+    Completing 100% with 3 violations.
+    elapsed time = 00:00:11, memory = 17479.09 (MB).
+[INFO DRT-0199]   Number of violations = 3.
+Viol/Layer        met1
+Short                3
+[INFO DRT-0267] cpu time = 00:00:17, elapsed time = 00:00:11, memory = 17479.09 (MB), peak = 18861.07 (MB)
+Total wire length = 13698115 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5239207 um.
+Total wire length on LAYER met2 = 6249823 um.
+Total wire length on LAYER met3 = 1205127 um.
+Total wire length on LAYER met4 = 980427 um.
+Total wire length on LAYER met5 = 23529 um.
+Total number of vias = 1688463.
+Up-via summary (total 1688463):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900835
+           met2      75552
+           met3      27349
+           met4        329
+--------------------------
+                   1688463
+
+
+[INFO DRT-0195] Start 20th optimization iteration.
+    Completing 10% with 3 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 20% with 3 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 30% with 3 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 40% with 3 violations.
+    elapsed time = 00:00:00, memory = 17479.09 (MB).
+    Completing 50% with 3 violations.
+    elapsed time = 00:00:08, memory = 17479.09 (MB).
+    Completing 60% with 1 violations.
+    elapsed time = 00:00:08, memory = 17479.09 (MB).
+    Completing 70% with 1 violations.
+    elapsed time = 00:00:08, memory = 17479.09 (MB).
+    Completing 80% with 1 violations.
+    elapsed time = 00:00:08, memory = 17479.09 (MB).
+    Completing 90% with 1 violations.
+    elapsed time = 00:00:08, memory = 17479.09 (MB).
+    Completing 100% with 0 violations.
+    elapsed time = 00:00:14, memory = 17479.09 (MB).
+[INFO DRT-0199]   Number of violations = 0.
+[INFO DRT-0267] cpu time = 00:00:15, elapsed time = 00:00:14, memory = 17479.09 (MB), peak = 18861.07 (MB)
+Total wire length = 13698131 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5239191 um.
+Total wire length on LAYER met2 = 6249780 um.
+Total wire length on LAYER met3 = 1205175 um.
+Total wire length on LAYER met4 = 980454 um.
+Total wire length on LAYER met5 = 23529 um.
+Total number of vias = 1688477.
+Up-via summary (total 1688477):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900836
+           met2      75559
+           met3      27355
+           met4        329
+--------------------------
+                   1688477
+
+
+[INFO DRT-0198] Complete detail routing.
+Total wire length = 13698131 um.
+Total wire length on LAYER li1 = 0 um.
+Total wire length on LAYER met1 = 5239191 um.
+Total wire length on LAYER met2 = 6249780 um.
+Total wire length on LAYER met3 = 1205175 um.
+Total wire length on LAYER met4 = 980454 um.
+Total wire length on LAYER met5 = 23529 um.
+Total number of vias = 1688477.
+Up-via summary (total 1688477):.
+
+--------------------------
+ FR_MASTERSLICE          0
+            li1     684398
+           met1     900836
+           met2      75559
+           met3      27355
+           met4        329
+--------------------------
+                   1688477
+
+
+[INFO DRT-0267] cpu time = 11:48:14, elapsed time = 01:14:38, memory = 17479.09 (MB), peak = 18861.07 (MB)
+
+[INFO DRT-0180] Post processing.

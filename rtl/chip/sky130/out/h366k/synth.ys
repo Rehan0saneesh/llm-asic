@@ -1,0 +1,17 @@
+read_liberty -lib /home/rehan/eda/orfs-2024/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+read_liberty -lib /home/rehan/eda/sram/sky130_sram_macros/sky130_sram_2kbyte_1rw1r_32x512_8/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib
+read_verilog -sv -DMOS_SKY130 -I/home/rehan/llm-asic/llm-asic/build/nano/rtl/gen /home/rehan/llm-asic/llm-asic/rtl/chip/mos_lib.sv /home/rehan/llm-asic/llm-asic/rtl/chip/mos_matvec.sv /home/rehan/llm-asic/llm-asic/rtl/chip/mos_vec.sv /home/rehan/llm-asic/llm-asic/rtl/chip/mos_conv.sv /home/rehan/llm-asic/llm-asic/rtl/chip/mos_ssm.sv   /home/rehan/llm-asic/llm-asic/rtl/chip/mos_attn.sv /home/rehan/llm-asic/llm-asic/rtl/chip/mos_router.sv /home/rehan/llm-asic/llm-asic/rtl/chip/mos_chip.sv /home/rehan/llm-asic/llm-asic/build/nano/rtl/gen/mos_chip_rom.sv /home/rehan/llm-asic/llm-asic/rtl/chip/caravel/mos_caravel_core.sv   /home/rehan/llm-asic/llm-asic/rtl/chip/sky130/mos_vmem_sram.sv
+hierarchy -check -top mos_caravel_core
+synth -top mos_caravel_core
+opt -purge
+dfflibmap -liberty /home/rehan/eda/orfs-2024/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib -dont_use *probe* -dont_use *lpflow* -dont_use *clkdly* -dont_use *dlygate* -dont_use *dlymetal*
+abc -liberty /home/rehan/eda/orfs-2024/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib -D 50000 -dont_use *probe* -dont_use *lpflow* -dont_use *clkdly* -dont_use *dlygate* -dont_use *dlymetal*
+flatten
+opt_clean -purge
+setundef -zero
+splitnets
+hilomap -singleton -hicell sky130_fd_sc_hd__conb_1 HI -locell sky130_fd_sc_hd__conb_1 LO
+insbuf -buf sky130_fd_sc_hd__buf_4 A X
+opt_clean -purge
+tee -o /home/rehan/llm-asic/llm-asic/rtl/chip/sky130/out/synth_stat.txt stat -liberty /home/rehan/eda/orfs-2024/flow/platforms/sky130hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+write_verilog -noattr -noexpr -nohex -nodec /home/rehan/llm-asic/llm-asic/rtl/chip/sky130/out/1_synth.v

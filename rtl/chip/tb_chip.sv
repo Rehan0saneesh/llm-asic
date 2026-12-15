@@ -7,7 +7,21 @@ module tb_chip;
     logic busy, done, dbg_ins_done;
     logic [31:0] tok_out;
     logic [15:0] pos, dbg_pc;
+`ifdef TB_VM_SRAM
+    mos_chip #(.VM_SRAM(1'b1)) dut (.*);
+    // VMEM word a, read from the SRAM macro models (byte layout as in sky130/mos_vmem_sram.sv)
+    function automatic logic signed [15:0] vmw(longint a);
+        longint b = (a < R8) ? 2 * a : a + R8;
+        logic [31:0] r = mos_sram_sim::mem[(b >> 2) >> 9][(b >> 2) & 511];
+        if (a < R8) return (b & 2) ? r[31:16] : r[15:0];
+        return 16'($signed(r[8 * (b & 3) +: 8]));
+    endfunction
+`else
     mos_chip dut (.*);
+    function automatic logic signed [15:0] vmw(longint a);
+        return (a < R8) ? $signed(dut.g_vm.vm16[a]) : 16'($signed(dut.g_vm.vm8[a - R8]));
+    endfunction
+`endif
     always #5 clk = ~clk;
 
     logic [31:0] toks [0:4095];
@@ -33,19 +47,21 @@ module tb_chip;
                 if (n < trace_tokens && dbg_ins_done) begin
                     $fwrite(ft, "T %0d PC %0d\n", n, dbg_pc);
                     for (int a = 0; a < VM_WORDS; a++)
-                        $fwrite(ft, "%0d\n", (a < R8) ? $signed(dut.vm16[a]) : $signed(dut.vm8[a - R8]));
+                        $fwrite(ft, "%0d\n", vmw(a));
                 end
                 if (done) break;
             end
             tcyc += cyc;
             csum = 0;
             for (longint a = 0; a < VM_WORDS; a++)
-                csum += 64'((a < R8) ? dut.vm16[a] : {{8{dut.vm8[a - R8][7]}}, dut.vm8[a - R8]}) * 64'(a + 1);
+                csum += 64'($unsigned(vmw(a))) * 64'(a + 1);
             $fwrite(fo, "%0d %0d %0d\n", tok_out, cyc, csum);
+`ifndef TB_VM_SRAM
             if (n == 0 && $test$plusargs("DUMP")) begin
-                $writememh("vm16_t0.hex", dut.vm16);
-                $writememh("vm8_t0.hex", dut.vm8);
+                $writememh("vm16_t0.hex", dut.g_vm.vm16);
+                $writememh("vm8_t0.hex", dut.g_vm.vm8);
             end
+`endif
             $fflush(fo);
         end
         $fclose(fo); $fclose(ft);

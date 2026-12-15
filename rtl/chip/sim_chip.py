@@ -26,13 +26,16 @@ SRC = ["mos_lib.sv", "mos_matvec.sv", "mos_vec.sv", "mos_conv.sv", "mos_ssm.sv",
        "mos_chip.sv"]
 
 
-def build(gen: str, bdir: str, dpi: bool = False) -> str:
+def build(gen: str, bdir: str, dpi: bool = False, sram: bool = False) -> str:
     os.makedirs(bdir, exist_ok=True)
     cmd = ["verilator", "--binary", "--timing", "-j", "4", "-O2", "--x-assign", "0", "--x-initial", "0",
            "-Wno-WIDTH", "-Wno-UNUSEDSIGNAL", "-Wno-UNUSEDPARAM", "-Wno-CASEINCOMPLETE", "-Wno-SYNCASYNCNET",
            "-Wno-ALWCOMBORDER", "-Wno-UNOPTFLAT",
            "--top-module", "tb_chip", "-I" + gen, "--Mdir", bdir, "-o", "Vtb"]
-    cmd += [os.path.join(HERE, s) for s in SRC] + [os.path.join(gen, "mos_chip_rom.sv"), os.path.join(HERE, "tb_chip.sv")]
+    if sram:                                            # VMEM in SKY130 SRAM macros (mos_chip VM_SRAM = 1)
+        cmd += ["+define+TB_VM_SRAM", "-Wno-MULTIDRIVEN", "-Wno-LATCH"]
+    src = SRC + (["sky130/sim/sky130_sram_2kbyte_1rw1r_32x512_8.sv", "sky130/mos_vmem_sram.sv"] if sram else [])
+    cmd += [os.path.join(HERE, s) for s in src] + [os.path.join(gen, "mos_chip_rom.sv"), os.path.join(HERE, "tb_chip.sv")]
     if dpi:
         cmd += [os.path.join(HERE, "dpi", "mos_rom_dpi.cpp"), "-CFLAGS", "-O2"]
     t0 = time.time()
@@ -52,6 +55,7 @@ def main():
     ap.add_argument("--build", default=os.path.join(HERE, "build"))
     ap.add_argument("--no-build", action="store_true")
     ap.add_argument("--dpi", action="store_true", help="behavioral DPI/readmem ROMs (large models)")
+    ap.add_argument("--sram", action="store_true", help="VMEM in SKY130 SRAM macros (the Caravel build)")
     ap.add_argument("--dump", action="store_true", help="write VMEM after token 0 and diff it against the golden")
     a = ap.parse_args()
     a.build = os.path.abspath(a.build)
@@ -65,7 +69,7 @@ def main():
         P = generate_dpi(img, a.build)
     else:
         P = generate(img, gen)
-    exe = os.path.join(a.build, "obj", "Vtb") if a.no_build else build(gen, os.path.join(a.build, "obj"), a.dpi)
+    exe = os.path.join(a.build, "obj", "Vtb") if a.no_build else build(gen, os.path.join(a.build, "obj"), a.dpi, a.sram)
     vocab = img.tensors[img.tid("embed")].shape[0]
     toks = ([int(t) for t in a.tokens.split(",")] if a.tokens else
             list(np.random.default_rng(0).integers(0, vocab, a.ntok)))[: a.ntok]

@@ -11,3 +11,6 @@ obj_dir/
 rtl/chip/sky130/out/synth.log
 # HF cache
 .cache/
+
+# simulation / build scratch
+rtl/chip/build/

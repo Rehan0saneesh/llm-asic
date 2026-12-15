@@ -1,0 +1,104 @@
+
+26. Printing statistics.
+
+=== mos_caravel_core ===
+
+   Number of wires:             241678
+   Number of wire bits:         241887
+   Number of public wires:        6792
+   Number of public wire bits:    7001
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:             241621
+     sky130_fd_sc_hd__a2111o_1      33
+     sky130_fd_sc_hd__a2111oi_0   1267
+     sky130_fd_sc_hd__a211o_1      471
+     sky130_fd_sc_hd__a211oi_1    4248
+     sky130_fd_sc_hd__a21bo_1       92
+     sky130_fd_sc_hd__a21boi_0     526
+     sky130_fd_sc_hd__a21o_1      1899
+     sky130_fd_sc_hd__a21oi_1    22673
+     sky130_fd_sc_hd__a221o_1      377
+     sky130_fd_sc_hd__a221oi_1    2881
+     sky130_fd_sc_hd__a222oi_1     341
+     sky130_fd_sc_hd__a22o_1       573
+     sky130_fd_sc_hd__a22oi_1     1926
+     sky130_fd_sc_hd__a2bb2o_1       4
+     sky130_fd_sc_hd__a2bb2oi_1    181
+     sky130_fd_sc_hd__a311o_1      472
+     sky130_fd_sc_hd__a311oi_1    2025
+     sky130_fd_sc_hd__a31o_1       436
+     sky130_fd_sc_hd__a31oi_1    10162
+     sky130_fd_sc_hd__a32o_1       527
+     sky130_fd_sc_hd__a32oi_1     1294
+     sky130_fd_sc_hd__a41o_1       251
+     sky130_fd_sc_hd__a41oi_1     1730
+     sky130_fd_sc_hd__and2_0      1473
+     sky130_fd_sc_hd__and3_1      1546
+     sky130_fd_sc_hd__and3b_1       95
+     sky130_fd_sc_hd__and4_1       150
+     sky130_fd_sc_hd__and4b_1       42
+     sky130_fd_sc_hd__buf_1         16
+     sky130_fd_sc_hd__buf_4         73
+     sky130_fd_sc_hd__clkinv_1    3610
+     sky130_fd_sc_hd__conb_1         2
+     sky130_fd_sc_hd__dfrtp_1     3661
+     sky130_fd_sc_hd__dfstp_2        1
+     sky130_fd_sc_hd__dlclkp_4       1
+     sky130_fd_sc_hd__maj3_1      6929
+     sky130_fd_sc_hd__mux2_1       666
+     sky130_fd_sc_hd__mux2i_1     1328
+     sky130_fd_sc_hd__mux4_2       298
+     sky130_fd_sc_hd__nand2_1    33948
+     sky130_fd_sc_hd__nand2b_1    2059
+     sky130_fd_sc_hd__nand3_1     8460
+     sky130_fd_sc_hd__nand3b_1     249
+     sky130_fd_sc_hd__nand4_1     5624
+     sky130_fd_sc_hd__nand4b_1      76
+     sky130_fd_sc_hd__nand4bb_1     35
+     sky130_fd_sc_hd__nor2_1     21588
+     sky130_fd_sc_hd__nor2b_1     2319
+     sky130_fd_sc_hd__nor3_1      7243
+     sky130_fd_sc_hd__nor3b_1      263
+     sky130_fd_sc_hd__nor4_1      4495
+     sky130_fd_sc_hd__nor4b_1       96
+     sky130_fd_sc_hd__nor4bb_1      45
+     sky130_fd_sc_hd__o2111a_1      46
+     sky130_fd_sc_hd__o2111ai_1   1364
+     sky130_fd_sc_hd__o211a_1      144
+     sky130_fd_sc_hd__o211ai_1    5259
+     sky130_fd_sc_hd__o21a_1       931
+     sky130_fd_sc_hd__o21ai_0    24517
+     sky130_fd_sc_hd__o21ba_1       89
+     sky130_fd_sc_hd__o21bai_1     333
+     sky130_fd_sc_hd__o221a_1      124
+     sky130_fd_sc_hd__o221ai_1    3385
+     sky130_fd_sc_hd__o22a_1       372
+     sky130_fd_sc_hd__o22ai_1     3519
+     sky130_fd_sc_hd__o2bb2a_1       1
+     sky130_fd_sc_hd__o2bb2ai_1    105
+     sky130_fd_sc_hd__o311a_1      452
+     sky130_fd_sc_hd__o311ai_0    2383
+     sky130_fd_sc_hd__o31a_1       445
+     sky130_fd_sc_hd__o31ai_1     3055
+     sky130_fd_sc_hd__o32a_1       301
+     sky130_fd_sc_hd__o32ai_1     1039
+     sky130_fd_sc_hd__o41a_1        25
+     sky130_fd_sc_hd__o41ai_1     2317
+     sky130_fd_sc_hd__or2_0        769
+     sky130_fd_sc_hd__or3_1       1023
+     sky130_fd_sc_hd__or3b_1       111
+     sky130_fd_sc_hd__or4_1        617
+     sky130_fd_sc_hd__or4b_1        35
+     sky130_fd_sc_hd__xnor2_1    16915
+     sky130_fd_sc_hd__xnor3_1     1126
+     sky130_fd_sc_hd__xor2_1      9304
+     sky130_fd_sc_hd__xor3_1       730
+     sky130_sram_2kbyte_1rw1r_32x512_8      5
+
+   Area for cell type \sky130_sram_2kbyte_1rw1r_32x512_8 is unknown!
+
+   Chip area for module '\mos_caravel_core': 1583955.388802
+     of which used for sequential elements: 91639.139200 (5.79%)
+

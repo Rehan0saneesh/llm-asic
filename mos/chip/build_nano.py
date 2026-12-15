@@ -22,6 +22,7 @@ from mos.chip.fpref import Arch, State, Taps, Weights, step
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 NANO = os.environ.get("MOS_NANO_DIR", os.path.join(ROOT, "experiments", "nano"))
+CORPUS = os.path.join(ROOT, "experiments", "nano")          # corpus + vocab (shared by all model sizes)
 
 
 def load_nano():
@@ -56,9 +57,9 @@ def main():
     a = ap.parse_args()
     os.makedirs(a.out, exist_ok=True)
     A, W = load_nano()
-    tr = np.load(os.path.join(NANO, "corpus.train.npy"))
-    va = np.load(os.path.join(NANO, "corpus.val.npy"))
-    vocab = json.load(open(os.path.join(NANO, "vocab.json")))["vocab"]
+    tr = np.load(os.path.join(CORPUS, "corpus.train.npy"))
+    va = np.load(os.path.join(CORPUS, "corpus.val.npy"))
+    vocab = json.load(open(os.path.join(CORPUS, "vocab.json")))["vocab"]
 
     t0 = time.time()
     taps = Taps()

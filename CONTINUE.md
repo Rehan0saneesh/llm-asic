@@ -1,4 +1,4 @@
-# Continuation notes: full-chip Verilog (stopped 2026-12-06 ~20:05)
+# Continuation notes: full-chip Verilog (last updated 2026-12-14 ~01:15)
 
 ## The request
 "Apply this to Verilog so I can actually fabricate the chip (the 130nm and 2nm processes)."
@@ -58,17 +58,7 @@ Full report so far: `docs/MOS-CHIP.md`. Its §5 (SKY130 P&R) is still to be fill
     memory), consider lower `ROUTING_LAYER_ADJUSTMENT` or global-routing settings. Close other jobs first.
 
 ## Next steps
-1. Finish P&R. Then:
-   - copy the GDS, reports and `final_routing` image into `rtl/chip/sky130/out/`
-   - record timing at 25 MHz, DRC, power and area in `docs/MOS-CHIP.md` §5
-   - fix timing if needed (the clock can relax to 20 MHz)
-2. Update `ARCH.md` with a short section pointing to `docs/MOS-CHIP.md`. Add a line to `docs/NEMOTRON-ON-MOS.md`.
-3. Optional:
-   - longer Nemotron golden eval (`build_nemotron --skip-calib --eval 32`, ~1 min/token)
-   - look at layers 34/44 (17–20% per-layer error)
-   - replace VMEM flops with sky130 OpenRAM macros (`~/eda/orfs-2024/flow/platforms/sky130ram`) to halve the area
-4. Tapeout itself is your step: ChipFoundry `caravel_user_project` + LibreLane + precheck. See
-   `rtl/chip/caravel/README.md`.
+**Superseded:** see "Current state and what to do next (2026-12-14)" at the end of this file.
 
 ## Gotchas
 - **`pgrep -f` / `pkill -f` self-match.** They match their own command line and kill the shell (exit 144). Use
@@ -99,3 +89,282 @@ Run P&R:
 - With a lot more RAM, try `GPL_ROUTABILITY_DRIVEN=1` / `GPL_TIMING_DRIVEN=1` in `config.mk` instead of the respread
   workaround. On 7.6 GB, routability-driven placement ran out of memory.
 - CTS has 81k sinks (the VMEM flops). That is the slow, memory-heavy step that was running when this machine stopped.
+
+## New machine set up (2026-12-13)
+WSL2 Ubuntu 26.04, 31 GB RAM, 12 cores. Repo at `~/llm-asic/llm-asic`. `pnr.sh` / `respread.sh` now locate
+themselves (no more hard-coded `$HOME/llm-asic`).
+- Toolchain under `~/eda`, all user-space (no sudo):
+  - `~/eda/bin/micromamba` with `MAMBA_ROOT_PREFIX=~/eda/mamba`
+  - env `openroad`: litex-hub `openroad=2.0_12381_g01bba3695` + yosys 0.38. Needs channels
+    `litex-hub conda-forge defaults` (old libboost) plus `fmt=8` (libfmt.so.8).
+  - env `klayout`: conda-forge klayout 0.30.14
+  - ORFS cloned at `~/eda/orfs-2024`, commit `19326a2`
+  - `~/eda/orfs-env.sh`: as described above
+- P&R rerun from the floorplan with the unchanged `config.mk` + respread path, via `rtl/chip/sky130/run_pnr_full.sh` (copy at `~/eda/runs/run_pnr.sh`)
+  (= full.sh minus synth, pnr.sh to 3_4, respread, then through GDS). `SKIP_PREP=1 STEPS="..."` resumes.
+  Log: `~/eda/runs/pnr6.log`. The floorplan reproduced 4.51 mm² at 46%.
+
+## P&R result on the new machine (2026-12-13): routing does not close
+- **Timing:** the 25 MHz target is impossible. The SSM state update (`mos_ssm.sv` l.52–63: dt·x·B·Mb, three
+  runtime barrel shifters, s·dA, sat, VMEM write) is one combinational cycle of ~71 ns after placement
+  (WNS −31 ns at 40 ns). `constraint.sdc` is now **100 ns / 10 MHz**: WNS 0, worst slack +28.6 ns after CTS
+  (so f_max ≈ 14 MHz). Pipelining that chain would be needed for 25 MHz.
+- **CTS:** completes (81,370 sinks → 7,015 clusters, 7,717 clock buffers, depth 9–10). ORFS's
+  `report_clock_skew` hung >1.5 h, so `~/eda/orfs-2024/flow/scripts/report_metrics.tcl` is patched to skip it when
+  `SKIP_CLOCK_SKEW_REPORT` is set (set in `~/eda/orfs-env.sh`). Post-CTS power estimate: 62 mW at 10 MHz.
+- **Global routing fails on capacity.** 219k overflowing gcells at iteration 5 and 213.5k at iteration 10
+  (−2.5%), spread **uniformly** across the die (~10k per 0.5 mm tile), so it isn't a hotspot. Placed HPWL is ≈53 m;
+  usable track length after PDN blockages is roughly 55–60 m. Layer adjustment is already only 0.2. The design needs
+  roughly half the wiring. The run was stopped. `4_cts.odb` is kept in `~/eda/orfs-2024/flow/results/.../base/`
+  (resume: `SKIP_PREP=1 STEPS="5_1_grt ..." ./run_pnr_full.sh`).
+- Where the area and wires are: VMEM = 77,680 `edfxtp` flops (2.33 mm², 52% of cells) + ~13k `mux4_2` read mux
+  (0.30 mm²) on a combinational-read 77k-bit array. The rest (~1.9 mm²) is the hardwired weight ROM logic and the
+  engines. The resizer adds 39.5k buffers (192k slew nets), mostly on VMEM broadcast nets.
+- Options (a decision for the user): (a) latch-based VMEM (half the area, no 77k clock sinks, same combinational
+  read, RTL-local change); (b) OpenRAM macros (`sky130_sram_1rw1r_128x256_8` is 1.14×0.63 mm for 32 kbit, so ~3
+  macros ≈ same area as the flops, but no flop wiring or clock tree; needs a synchronous-read change in every unit
+  + re-verification); (c) a smaller model.
+
+## Current state and what to do next (2026-12-14)
+The user chose to put VMEM in **SRAM macros** and asked for a full write-up PDF (`docs.pdf`).
+Both are done, but **SKY130 global routing still does not close**. Nothing has been committed yet: everything below
+is in the working tree.
+
+### Done this session (verified)
+- **VMEM in OpenRAM SRAM (`mos_chip` parameter `VM_SRAM`)**
+  - `VM_SRAM=0` is the default (flop VMEM, unchanged behaviour; Nemotron simulation uses it).
+  - `VM_SRAM=1` is the Caravel build. VMEM is 5 x `sky130_sram_2kbyte_1rw1r_32x512_8`, byte-packed
+    (`rtl/chip/sky130/mos_vmem_sram.sv`).
+  - Sequencer and units run on `gclk` (`mos_icg` clock gate in `mos_lib.sv`), which passes every 2nd clk edge.
+    Cycle A: the SRAM latches the read address. Cycle B: data is valid, the units update and the SRAM latches the
+    write. Unit RTL is unchanged.
+  - start/seq_reset/tok_in are held until the next gclk edge. `done` and `dbg_ins_done` are one clk wide.
+  - `caravel/mos_caravel_core.sv` instantiates `mos_chip #(.VM_SRAM(1))`.
+- **Verification (all pass)**
+  - `sim_chip.py build/nano/image.pkl` (flop): BIT-EXACT, 61,906 clk/token.
+  - `sim_chip.py ... --sram`: BIT-EXACT, 123,813 clk/token. VMEM is read from the SRAM sim model
+    `sky130/sim/sky130_sram_2kbyte_1rw1r_32x512_8.sv` (package `mos_sram_sim`).
+  - `caravel/run_tb_caravel.sh <build dir>`: the Caravel core over Wishbone (random phases) + GPIO matches 64/64
+    tokens. New files: `caravel/tb_caravel.sv`, `run_tb_caravel.sh`.
+  - `tb_chip.sv` now reads VMEM through `vmw()`, with `TB_VM_SRAM` selecting the source.
+- **Synthesis** (`sky130/synth.sh`, ~15 min): 1.58 mm² of standard cells (was 4.51), 241,621 cells, 5 macros, 1 ICG.
+  - `out/1_synth.v` is regenerated (SRAM build).
+  - The macro comes from `sky130/get_sram.sh` (efabless/sky130_sram_macros -> `~/eda/sram`).
+- **P&R setup**
+  - `config.mk`: ADDITIONAL_LEFS/LIBS/GDS, `macro_place.tcl` (column of 5 macros on the left edge), `pdn.tcl`
+    (platform PDN + vccd1/vssd1). The power-grid check reports VDD and VSS fully connected.
+  - `run_pnr_full.sh` does the respread only when `RESPREAD=1`.
+- **Timing / SDC** (`constraint.sdc`, now **10 MHz**)
+  - gclk is a generated clock (`-edges {1 2 5}`), plus a multicycle 2 on the SRAM write-port pins. They are
+    collected by a regexp loop, because `get_pins -hierarchical` missed `csb0`/`wmask0` on these escaped names.
+  - 20 MHz failed by 9.5 ns. OpenRAM drives dout after the **falling** edge, so logic fed by read data gets only
+    **half a period**; the worst such path (vec LUT -> write port) is ~34.5 ns.
+  - At 10 MHz, CTS closed with worst slack +15.5 ns. The clock tree has 77 + 3,596 sinks (was 81k).
+- **Docs**
+  - `docs.pdf` (15 pages) is built by `docs/make_docs_pdf.py`. Its figures are in `docs/fig/`, and P&R numbers come
+    from `docs/pnr_results.json` via `sky130/collect_results.py`.
+  - The current `docs.pdf` and `pnr_results.json` are an **interim** build: the P&R fields show n/a/nan, and §7.3
+    has no final results. Regenerate once P&R gives final numbers.
+  - The text describes the 10 MHz retarget and the half-period read path. It does **not yet** describe the routing
+    failure of the SRAM build, so §1/§7.3/§9 must be updated with the findings below.
+  - `rtl/chip/README.md` and `caravel/README.md` are updated (VM_SRAM, `--sram`, 10 MHz, ~80 tok/s).
+
+### Key finding: routing fails with SRAM VMEM too (the earlier VMEM diagnosis was wrong)
+- Run with PLACE_DENSITY 0.45 + GPL_ROUTABILITY_DRIVEN=1 (reports saved in `~/eda/runs/sram_d045/`):
+  - placement: 56,712 repair buffers on 126k nets; 5.45 mm² placed (55%)
+  - global routing: 290k -> 283k overflowing gcells (iterations 5 -> 10), uniform over the die
+- Per-net analysis of `4_cts.odb` (`~/eda/runs/sram_d045/nets.csv`: name, fanout, HPWL, driver):
+  - total HPWL is **72.6 m** against ~55–60 m of usable tracks
+  - nets driven by repair buffers account for 49.6 m
+  - fanout 5–16 nets average 0.8 mm
+  - so the wire demand comes from the **hardwired weight ROM logic** (random logic with die-wide address/decode
+    nets), made worse by the low density and routability inflation spreading it
+- **Running now / when interrupted:** re-place from the floorplan with PLACE_DENSITY 0.70 and routability-driven off
+  (`config.mk` is already changed). Log: `~/eda/runs/pnr10.log`, steps through `3_place.sdc` only.
+  - Global placement gives 3.15 mm² (32%) -> resize: 31,431 buffers -> 4.65 mm² (47%). That's much better than
+    56.7k buffers.
+  - `3_5_place_dp` had been running 17+ min at 01:15, which suggests DPL trouble. If it fails with DPL-0036, rerun
+    with `RESPREAD=1` (respread.tcl uses density 0.73; it may need ~0.6 here).
+
+### What to do next
+1. **Finish the density-0.70 experiment.**
+   - If 3_5 passes, measure HPWL (the `nets.csv` dump method: `wl.tcl` reading the odb, getNets / ITerms bbox).
+   - Then resume: `SKIP_PREP=1 STEPS="4_1_cts 4_cts 5_1_grt 5_2_fillcell 5_3_route 5_route 5_route.sdc 6_1_fill
+     6_1_fill.sdc 6_final.sdc 6_report gds" ./run_pnr_full.sh`, and watch the `congestion-*.rpt` violation counts
+     (`grep -c ^violation`).
+   - Routing needs HPWL well below ~55 m.
+2. **If routing still fails, take this to the user (their decision).** Options, roughly by effort:
+   - (a) **Smaller model.** Retrain MOS-NanoH with roughly half the weights (~180k); `experiments/nano/`, ~1 h CPU
+     training. Then `build_nano`, `sim_chip --sram`, synth, P&R. This is the most likely fix.
+   - (b) **Banked ROM generation.** Split `mos_wrom` by high address bits so each bank's decode stays local, plus
+     an output mux; possibly hierarchical synthesis with ROM regions. Unknown benefit, and each try costs
+     ~15 min synth + ~30 min placement.
+   - (c) **OpenFrame.** ChipFoundry's larger OpenFrame user area is ~1.5x Caravel's (verify the current size).
+   - (d) **OpenRAM ROM macro.** OpenRAM's newer ROM generator, if usable on SKY130 (unverified, risky).
+3. **When P&R is final**
+   - Run `.venv/bin/python rtl/chip/sky130/collect_results.py`, which copies the GDS/reports to `sky130/out/pnr/`
+     and writes `docs/pnr_results.json` + the floorplan figure data.
+   - Update `docs/make_docs_pdf.py` text (§1 summary, §7.3, §9 issues: add the routing finding or its fix).
+   - Rerun `.venv/bin/python docs/make_docs_pdf.py`, render the pages (pypdfium2) and check the layout.
+   - Update `docs/MOS-CHIP.md` §5 (it still describes the flop run at 10 MHz).
+4. **Commit** once the user agrees (nothing is committed yet). Don't commit `rtl/chip/build/` outputs.
+
+### Environment notes (additions)
+- venv `.venv` (Python 3.14) has numpy, reportlab, pypdf, matplotlib and pypdfium2.
+- ORFS patch in `~/eda` (not in the repo): `scripts/report_metrics.tcl` skips report_clock_skew when
+  `SKIP_CLOCK_SKEW_REPORT` is set (set in `~/eda/orfs-env.sh`).
+- Mid-flow clock change: ORFS re-reads `results/.../<step>.sdc` at each step. Editing `3_place.sdc` and resuming
+  with SKIP_PREP worked for the 20 -> 10 MHz switch.
+- **pgrep/pkill self-match bit again:** `kill $(pgrep -f "[r]un_pnr_full.sh")` in the same command line that
+  later runs `./run_pnr_full.sh` kills your own shell (exit 144). Kill by PID in a separate command.
+
+## Session 2026-12-14 (midday): density 0.70 + respread — routing still fails, decision needed
+- The pnr10 run had died in `3_5_place_dp` (machine restart). Rerun: 3_5 on the unrespread 0.70 placement ran
+  >35 min with no output (the cells were packed at 0.70 by GPL, then resize +48% area -> locally >100%).
+- **Fix that worked:** `respread.tcl` (now `RESPREAD_DENSITY`, default 0.70) on `3_4_place_resized.odb`: legalizes in
+  2 s, max displacement 31 um. Then ORFS 3_5 3 min, CTS clean: **worst slack +16.3 ns, TNS 0 at 10 MHz**.
+  (The ODB swap was done by hand; `RESPREAD=1 ./run_pnr_full.sh` does the same from scratch.)
+- New `sky130/wl.tcl` (ODB=.. OUT=.. openroad wl.tcl): per-net HPWL CSV + total.
+  - d0.45 routability-driven: 72.6 m (buffer-driven nets 50 m)
+  - d0.70, pre-respread: 38.7 m (buffer-driven 22 m); after respread: 48.8 m (DPL legalized)
+- **Global routing (pnr12.log):** 212,956 -> 207,139 violations at iterations 5 -> 10 (-2.7%); stopped.
+  So cutting HPWL by a third did not change the overflow -> the "55-60 m of tracks" estimate was wrong.
+  - GRT derated resources (met1..met5, 6.9 um gcells) sum to 6.5M edges ~ **45 m usable**; Steiner routing of
+    48.8 m HPWL needs well over that. The platform adds a flat 0.2 layer adjustment (worth ~15% at most).
+  - congested gcell edges (~44% of all) average capacity 17.7 vs usage 49.9 (2.8x); ~24k are at capacity 0
+    (macro column / edges).
+  - Reports kept in `~/eda/runs/sram_d070rs/`. Results dir currently holds the respread 3_4 + 3_5..4_cts ODBs.
+- **Root cause:** the 363,520 int4 weights (1.45 Mbit) hardwired as standard-cell case-ROM logic. Its wire demand is
+  ~2x the routable capacity of the Caravel user area no matter how it's placed.
+- **Asked the user** to choose: smaller model (recommended), OpenFrame, or banked-ROM experiments.
+
+## User decision (2026-12-14 ~12:35): archive the 366k model, build a smaller one
+### The 366k model (MOS-NanoH "h366k") is saved for the future
+- weights/config/logs: `experiments/nano/h366k/` (git mv from `experiments/nano/`)
+- chip image + verified RTL run: `build/nano_h366k/` (was `build/nano`). `build/nano_a16`, `nano_a16r`, `nano_chk` are
+  also h366k builds (A16 / per-layer-residual variants), left as they were.
+- SRAM-VMEM synthesis (1.58 mm2, 241,621 cells, 5 macros): `rtl/chip/sky130/out/h366k/1_synth.v.gz`, `synth_stat.txt`,
+  `synth.ys`; d0.70+respread placement/CTS reports (`3_detailed_place.rpt`, `4_cts_final.rpt`).
+- To revive it: `MOS_NANO_DIR=experiments/nano/h366k .venv/bin/python -m mos.chip.build_nano --out build/nano_h366k`.
+  It needs ~2x more routing than Caravel offers; candidates for the future are a larger die (OpenFrame or a bigger
+  shuttle), a ROM macro / via-programmed ROM, or a finer node.
+### Smaller model "s98k" (the new tapeout candidate)
+- `experiments/nano/nano_config.py` now has `PRESETS` (`h366k`, `s98k`; default `s98k`). `train_nano.py --preset --out`.
+  s98k: hidden 64, Mamba 4 heads x 16 (2 groups, state 8), attention 4 heads x 16 (1 KV head), MoE 4 experts x 32
+  (top-2) + shared 64. 98,048 matrix params (27% of h366k); chip image 97,280 weights.
+- `build_nano.py` reads the corpus/vocab from `experiments/nano` (CORPUS) regardless of `MOS_NANO_DIR`.
+- `synth.sh`: `SYNTH_OUT=dir` overrides the output directory.
+- The torch/transformers stack was missing on this machine: installed into `.venv` (torch 2.15.0+cpu, transformers 5.26.0).
+- Smoke test (1-min model, `/tmp/nano_smoke`): build_nano OK; `sim_chip.py` flop + `--sram` both BIT-EXACT,
+  19.1k / 38.2k clk per token; VMEM 3,786 words -> **3 SRAM macros** (was 5). No RTL changes needed.
+- Running: 60-min training (`experiments/nano/train.log`) and an early synthesis of the smoke image
+  (`/tmp/nano_smoke/synth`) for a first routability check.
+### Plan
+1. After training: `.venv/bin/python -m mos.chip.build_nano` (-> `build/nano`), sim_chip flop + `--sram`,
+   `caravel/run_tb_caravel.sh build/nano`.
+2. `./synth.sh` (-> out/1_synth.v), then `RESPREAD=1 ./run_pnr_full.sh` (PLACE_DENSITY 0.70), with the die still at
+   2.90 x 3.50. Watch the `congestion-*.rpt` counts.
+3. collect_results.py, docs (make_docs_pdf.py, MOS-CHIP.md §5, READMEs: model size, tok/s), then commit when the user agrees.
+
+## Session 2026-12-14 afternoon: s98k + QAT + banked weight ROM -> SKY130 global route CLOSES
+### Model
+- s98k float training (60 min, 51k steps): val 0.800. Kept in `experiments/nano/s98k_fp/`. Chip (int4) loss was
+  0.973 (81% top-1 agree): small models lose much more to int4 than h366k did. A16 / per-layer-residual barely helped
+  (0.951), so the loss is from the weights.
+- **QAT** (`train_nano.py --init experiments/nano/s98k_fp --qat --minutes 20 --lr 1e-3 --warmup 100`): FakeQuant is
+  `mos.numerics.quantize_weights_grouped` in torch (STE) on every matrix the compiler quantizes; saves float latent
+  weights -> `experiments/nano/` (the tapeout model). build_nano (`build/nano`): **chip loss 0.790, fp 0.747,
+  chip acc 77.4%, top-1 agree 88.7%** (h366k chip 0.624).
+- RTL verified for the QAT image: flop 16 tok and `--sram` 64 tok BIT-EXACT (`build/nano/rtl`, mean 46.0k clk/token
+  over 64 tokens -> ~217 tok/s at 10 MHz); `caravel/run_tb_caravel.sh` 16/16.
+### Why it didn't route, and the fix
+- Synthesis per module (synth.log) for s98k: mos_wrom 46.8k cells, engines ~130k (ssm 34.6k, attn 29k, matvec 17.6k,
+  vec 17k, router 11k, conv 8.9k). So the h366k "ROM is everything" story was only half right.
+- s98k monolithic ROM @0.70: GRT 50.6k (iter 5), a hotspot at x 1.5-2.5, y 1-3 mm = the weight ROM (located via
+  `u_chip.u_mv.w_addr/w_data` net bboxes). @0.45 + routability: 81k (buffers 5.8k -> 19.3k). Total HPWL is only
+  ~6-7.5 m in every s98k variant: the problem is **local** wire density in the ROM cluster.
+- **Banked ROM** (`gen_chip.py banked_rom`, `--wrom-bank-aw` / `$MOS_WROM_BANK_AW`, default now **8**): separate
+  module per bank -> separate ABC run, no cross-bank sharing, placer can spread the banks. Bit-exact.
+  - bank 10 (12 x 1024 words): @0.70 28.0k -> 26.9k; @0.70 adj 0.1 24.4k; @0.50 adj 0.1 17.9k -> 16.3k (stalls)
+  - **bank 8 (48 x 256 words, 179,053 cells, 1.197 mm2) @0.40, ROUTING_LAYER_ADJUSTMENT 0.10: 502 -> 62 -> 6 ->
+    0 overflow.** Final GRT: 13.6 m wire, 18.6% track usage. CTS before it: clean at 10 MHz.
+- Scripts: `run_pnr_full.sh` takes `FLOW_VARIANT` (parallel runs in separate ORFS dirs), `NETLIST`, `RESPREAD`,
+  `RESPREAD_DENSITY`; config.mk has `PLACE_DENSITY ?=`, `GPL_ROUTABILITY_DRIVEN ?=`, `ROUTING_LAYER_ADJUSTMENT ?=`
+  (own `fastroute.tcl`). **config.mk defaults are still 0.70 / 0.2** -> set them to the winning 0.40 / 0.10 once
+  the run finishes.
+- `rtl/chip/sky130/out/1_synth.v` (+ stat, synth.ys) = the s98k QAT bank-8 netlist (from /tmp/s98k_qat_b8).
+- Running: `FLOW_VARIANT=qb8_d040_a10` (log `~/eda/runs/pnr17_qb8_d040_a10.log`), detailed route -> GDS.
+  Results in `~/eda/orfs-2024/flow/results/sky130hd/mos_nanoh/qb8_d040_a10/`. collect_results.py probably assumes `base`.
+
+### Detailed routing (2026-12-14 evening)
+- pnr17 (`qb8_d040_a10`: bank 8, d0.40, adj 0.10, GRT 0 overflow, GRT slack +16.0 ns): TritonRoute iteration 0
+  668,105 violations (met1 shorts 348k, met2 shorts 126k; met1/met2 carry 8.5 m of 10.5 m wire), iteration 1
+  504,077 (met1 shorts still 337k), ~1 h per iteration at ~17 GB RSS. Not converging -> stopped. Log copy:
+  `~/eda/runs/qb8_d040_a10_dr/`.
+  Diagnosis: pin access. Platform DPL padding is 0 sites (cells abut) and respread.tcl used pad 0; dense ROM banks.
+- pnr18 (`qb8_d030_L`: d0.30, met1 0.45 / met2 0.25 adjustments): GRT 1597 -> 635 -> 380 -> 196 -> 708 -> 313
+  at iteration 30 -> GRT-0119 (small hotspot x 1.5-2.5, y 0.5-1.5 mm).
+- `fastroute.tcl` now takes `ROUTING_LAYER_ADJUSTMENTS="met1:0.3 met2:0.2"`; respread.tcl pads with
+  `CELL_PAD_IN_SITES_GLOBAL_PLACEMENT` (default 0).
+- Running: pnr19 `qb8_d040_pad`: d0.40, CELL_PAD_IN_SITES_GLOBAL/DETAIL_PLACEMENT=2, adj 0.10 + met1 0.30 / met2 0.20,
+  through 5_1_grt (log `~/eda/runs/pnr19_qb8_d040_pad.log`). If GRT closes, continue with
+  `SKIP_PREP=1 FLOW_VARIANT=qb8_d040_pad <same env> STEPS="5_2_fillcell 5_3_route ..." ./run_pnr_full.sh`.
+- **pnr19/pnr20 `qb8_d040_pad` (cell padding 2 sites GPL+DPL, d0.40, adj 0.10 + met1 0.30/met2 0.20):**
+  GRT 34 -> 1 -> 0 overflow, slack +16.1 ns. DR (log `~/eda/runs/pnr20_qb8_d040_pad_route.log`):
+  269,023 / 132,920 / 126,110 / 36,470 / 19,802 / 14,035 / 11,069 / 9,438 / 7,012 / 5,426 / 2,094 / 1,146 / 870 /
+  557 / 463 / 423 / 404 (iterations 0-16), ~5-25 min each. **Padding was the DR fix** (met1 shorts 348k -> 104k at iter 0).
+  The remaining ~400 (met1 shorts) sit in one ~200x120 um spot at x 2.0-2.16, y 1.08-1.20 mm: 30% local util, 226
+  `diode_2` antenna diodes + o21ai/a21oi mux logic -> probably the 48-bank ROM output mux (48x32 long nets converge).
+  If DR stalls: make the bank mux two-level (local per group of banks) in gen_chip.py banked_rom, or pad/blockage there.
+
+## WHERE WE STOPPED (2026-12-15 ~02:40) — start here tomorrow
+### Running overnight (left on purpose)
+- **pnr22**: detailed route -> GDS of variant `qb8_d040_pad3` (s98k QAT, 48-bank ROM, PLACE_DENSITY 0.40,
+  CELL_PAD_IN_SITES_GLOBAL/DETAIL_PLACEMENT=3, ROUTING_LAYER_ADJUSTMENT 0.10 + met1 0.30 / met2 0.20, respread 0.40).
+  GRT 0 overflow, slack +15.4 ns. Log `~/eda/runs/pnr22_qb8_d040_pad3_route.log`; ORFS dirs `.../mos_nanoh/qb8_d040_pad3/`.
+  DR so far: 228,734 / 108,268 / 103,064 / 21,660 / 7,623 (iter 0-4); pnr20 (pad 2) had 19,802 at iter 4 and stalled
+  at ~137-140 from iter ~22 (log + iter-25 DRC report kept in `~/eda/runs/qb8_d040_pad_dr/`).
+  Check: `grep -E "Number of violations|^=== |make: \*\*\*" ~/eda/runs/pnr22_qb8_d040_pad3_route.log | tail`
+  Stop it if needed: `pgrep -f "[r]un_pnr_full.sh"`, then kill that PID and the openroad/make children (separate command!).
+### Next steps
+1. If pnr22 reaches 0 (or a handful of) DRC violations and GDS: 
+   `FLOW_VARIANT=qb8_d040_pad3 .venv/bin/python rtl/chip/sky130/collect_results.py` (copies GDS/reports to
+   `sky130/out/pnr/`, writes `docs/pnr_results.json`), then `.venv/bin/python docs/make_docs_pdf.py`, render pages with
+   pypdfium2 and check them. Replace `PNR_FINAL` in `docs/MOS-CHIP.md` §5.2 with the final DR/timing/power/GDS line, and
+   update §5.2 / docs.pdf §7.3-7.4 text to mention cell padding 3 + per-layer adjustment (docs still say d0.40 + adj
+   0.10 only, and table row E = global route only; add the DR story: pad 0 -> 668k/504k non-converging; pad 2 -> stalls
+   ~140; pad 3 -> result).
+2. Make the winning settings the defaults: in `config.mk` add `CELL_PAD_IN_SITES_GLOBAL_PLACEMENT ?= 3`,
+   `CELL_PAD_IN_SITES_DETAIL_PLACEMENT ?= 3`, `ROUTING_LAYER_ADJUSTMENTS ?= met1:0.30 met2:0.20`, and make
+   RESPREAD on by default in run_pnr_full.sh (or document `RESPREAD=1`). Note: respread.tcl reads the padding env var,
+   which run_pnr_full.sh only gets if exported — export it from config defaults or the script.
+3. If pnr22 also stalls at O(100): the leftover hotspot (pnr20) was ~200x120 um at x 2.0-2.16, y 1.08-1.20 mm: long
+   broadcast nets (buf_16 / nand2_8 drivers, fanout 10-40, 300-730 um; probably ROM address fan-out to the 48 banks)
+   crossing the bank-mux logic, plus 226 antenna diodes. Ideas: a placement blockage / lower max density there; a
+   two-level bank mux (gen_chip.py banked_rom); or per-bank-group address buffering in the RTL.
+4. Commit once the user agrees (nothing committed since a310943). Large files: `rtl/chip/sky130/out/1_synth.v` (24 MB,
+   s98k netlist), `out/h366k/1_synth.v.gz`, `out/pnr/` (GDS etc.; check sizes first). Don't commit `rtl/chip/build/`.
+### State of the docs
+- `docs/make_docs_pdf.py`, `docs/MOS-CHIP.md`, `rtl/chip/README.md`, `rtl/chip/caravel/README.md` are updated for s98k +
+  QAT + banked ROM (throughput 46.0k clk/token -> ~217 tok/s at 10 MHz; 3 SRAM macros). `docs.pdf` is an interim build
+  (P&R table from the unfinished pnr17 variant). `docs/pnr_results.json` is interim too.
+### Final-model artifacts (all verified)
+- `experiments/nano/` = s98k QAT (tapeout); `experiments/nano/s98k_fp/` = float s98k; `experiments/nano/h366k/` = archived.
+- `build/nano/` = s98k QAT image + `rtl/` (gen with 48-bank ROM, run/ from the 64-token --sram bit-exact sim).
+- `rtl/chip/sky130/out/1_synth.v` = s98k QAT bank-8 netlist (same ROM source as build/nano/rtl/gen).
+
+## 2026-12-15 11:04 — resumed
+- pnr22 was killed after DR iter 4 (WSL restarted). Relaunched route→GDS from intact 5_2_fillcell.odb as **pnr23**
+  (`~/eda/runs/pnr23_qb8_d040_pad3_route.log`, variant qb8_d040_pad3, SKIP_PREP=1, same settings).
+- Made the pad-3 / per-layer settings defaults: config.mk (`CELL_PAD_IN_SITES_*=3`, `ROUTING_LAYER_ADJUSTMENTS=met1:0.30 met2:0.20`),
+  run_pnr_full.sh now exports padding + RESPREAD_DENSITY and runs respread by default (`RESPREAD=` disables).
+- Next: when pnr23 reaches GDS → collect_results (FLOW_VARIANT=qb8_d040_pad3), docs.pdf, MOS-CHIP.md PNR_FINAL, ask user to commit.
+- pnr23 DR converged to **0 violations** (per-iteration: 228734/108268/103064/21660/7623/4706/3297/2388/1949/1003/225/147/100/21/7/6/6/6/5/3/0). Flow continues to 5_route/6_*/GDS.
+- **pnr23 finished 12:26: GDS written** (`$FLOW_HOME/results/sky130hd/mos_nanoh/qb8_d040_pad3/6_final.gds`, copied to
+  rtl/chip/sky130/out/pnr/, 366 MB, gitignored via out/pnr/.gitignore with def/spef/v). Setup +16.77 ns, hold +0.19 ns, 3.2 mW,
+  DR wire 13.7 m. collect_results → docs/pnr_results.json (added antenna row); docs.pdf (18 pp, §7.3 runs E/F/G table,
+  §9 new issue) and MOS-CHIP.md §5.2 (PNR_FINAL replaced) updated.
+- **Open signoff items:** 8 antenna nets (ANT-0009: some need >10 diodes), 1,233 max-slew pins (~80 drivers, worst 2.37 ns
+  vs 1.5) and 86 max-cap. Fix = post-route ECO (repair_antennas / repair_design + incremental detailed_route), or leave to
+  LibreLane re-hardening. NOTE: never edit run_pnr_full.sh while it runs (bash reads it incrementally → "line 25" error).
+- Nothing committed yet — ask the user.

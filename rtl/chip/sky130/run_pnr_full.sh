@@ -27,4 +27,9 @@ if [ -z "$SKIP_PREP" ]; then
   fi
 fi
 run ${STEPS:-3_5_place_dp 3_place 3_place.sdc 4_1_cts 4_cts 5_1_grt 5_2_fillcell 5_3_route 5_route 5_route.sdc 6_1_fill 6_1_fill.sdc 6_final.sdc 6_report gds}
+# post-route antenna check on the final layout (ORFS only checks the global routes) -> reports/.../6_antenna_dr.rpt
+if [[ " ${STEPS:-gds} " == *" gds "* ]]; then
+  echo "=== antenna_dr $(date +%T)"
+  (cd $FLOW_HOME && make -f Makefile -f $REPO/eco.mk DESIGN_CONFIG=$CFG FLOW_VARIANT=$V ECO_TCL=$REPO/antenna_dr.tcl do-tcl)
+fi
 echo "=== DONE $(date +%T)"

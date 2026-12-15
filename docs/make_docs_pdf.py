@@ -363,6 +363,8 @@ def build():
         "typical corner exists. Clock the chip conservatively; Caravel's clock is programmable.",
         "The layout here is made with OpenROAD-flow-scripts. The submission itself has to be re-hardened in "
         "ChipFoundry's LibreLane flow and pass their precheck (DRC/LVS); that has not been run.",
+        "<b>Antennas are not clean</b>: 677 nets violate antenna ratios on the routed wires (ORFS only checked the "
+        "global routes, which showed 8). LibreLane's diode insertion and antenna repair must clear them before submission.",
         "Speed: with SRAM VMEM each unit step takes two clocks and logic fed by read data gets half a clock, which "
         f"sets the clock at 10 MHz (~{TPS:.0f} tokens/s). Registering the read data (three clocks per step) would allow "
         "roughly 25–30 MHz, about twice the token rate (estimate).",
@@ -650,6 +652,21 @@ def build():
       "re-spread after resizing) and in <font name='DVM'>gen_chip.py</font> (bank size 256 words). The design uses "
       "about a quarter of the core: for a model-on-silicon chip in standard-cell ROM, wires, not cells, limit how "
       "many weights fit.")
+    P("<b>Post-route repair.</b> The final report extracts the real wire parasitics (OpenRCX). On the routed wires, "
+      "86 drivers of long ROM bank-select and address nets (0.7–0.95 mm, fanout ~20) were over the 1.5 ns slew "
+      "limit (1,233 pins, worst 2.37 ns) and 86 over max capacitance. The flow's own repair works from placement and "
+      "global-route estimates, which put these nets' wire capacitance 2.5–3× below extraction: coupling between "
+      "the densely packed ROM wires is not in the estimate. <font name='DVM'>post_route_eco.tcl</font> repairs only "
+      "the nets that fail after extraction (all other nets marked dont-touch, wire capacitance scaled 3×), then "
+      "re-legalizes and re-routes. Two rounds added 291 buffers on 275 nets and resized 27 cells; detailed routing "
+      "closed again with 0 violations. Slew violations fell from 1,233 to 45 pins, capacitance from 86 to 1, and "
+      "setup slack rose to +23.0 ns.")
+    P("<b>Antennas are not clean.</b> ORFS checks antenna ratios only on the global routes, where 8 nets failed. "
+      "Checking the routed wires (now <font name='DVM'>antenna_dr.tcl</font>, run by the flow) shows 430 failing "
+      "nets in the first routed layout and 677 nets (790 gate pins) in the repaired one, mostly side-area ratios on "
+      "met1 and met3. Diodes added after routing did not help: the router connected them through met3, and a diode "
+      "only protects the wire it is connected to at or below its own layer. Antenna repair is therefore left to the "
+      "submission flow (LibreLane hardening, §10), which inserts diodes before routing; see §9.")
     H2("7.4  Results (98k model, SRAM VMEM, banked ROM)")
     T([["Stage", "Result"]] + [[k, v] for k, v in sr["table"]], [0.22, 0.78])
     FIGURE(f_fp, 115, "Figure 4. Final placement: the three SRAM macros (orange) and standard-cell area density "
@@ -774,11 +791,10 @@ ISSUES = [
              "and temperature is unverified here)",
      "Check ChipFoundry's current recommendation and measured data for SRAM macros. Mitigation in the design: VMEM is behind one "
      "module (mos_vmem_sram), so swapping the macro is local"),
-    ("Medium", "The routed layout still has 8 antenna-violating nets and ~80 drivers over the 1.5 ns max-slew "
-               "limit (worst 2.37 ns; 86 max-cap). Timing is met with +16.8 ns setup slack, so function at 10 MHz "
-               "is not affected",
-     "Post-route repair: diodes / jumpers on the 8 nets and up-sizing the slow drivers, then incremental detailed "
-     "route; the submission flow (LibreLane) repeats these checks"),
+    ("High", "The ORFS layout has 677 antenna-violating nets (790 gate pins) on the routed wires; the flow's "
+             "global-route check reported only 8. Post-route diodes were connected through met3 and did not help",
+     "Antenna damage is a yield risk, so this must be clean before submission: re-harden in LibreLane with its "
+     "diode insertion and antenna repair and check with its sign-off antenna step"),
     ("Medium", "Only the typical standard-cell corner is analysed by this ORFS platform",
      "Run multi-corner (SS/FF, temperature) STA in the submission flow"),
     ("Medium", "Speed: two clocks per unit step (~46k clocks/token), and logic fed by SRAM read data gets only "
@@ -801,6 +817,10 @@ ISSUES = [
      "Acceptable for an architecture demonstrator; a longer QAT run or a wider model on a bigger die would help"),
     ("Medium", "Model quality evidence is small (MOS-NanoH toys; Nemotron 8 tokens golden, 2 tokens RTL)",
      "A real benchmark needs a GPU machine (the golden executor runs ~1 min/token on CPU)"),
+    ("Low", "45 pins remain over the 1.5 ns max-slew limit and 1 over max capacitance after the post-route repair "
+            "(was 1,233 / 86). Setup slack is +23 ns, so function at 10 MHz is not affected",
+     "Another post_route_eco.tcl round, or LibreLane's repair; the slew limit mainly keeps the timing models "
+     "in their characterized range"),
     ("Low", "VMEM is undefined at power-up", "Firmware must issue a sequence reset before the first token"),
     ("Low", "GPIO mode carries 6-bit tokens", "Enough for the 64-symbol vocabulary; Wishbone carries 32 bits"),
     ("Low", "Greedy decoding only", "Sampling (top-k + LFSR) is specified but not built"),

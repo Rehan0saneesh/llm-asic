@@ -43,3 +43,5 @@ export MACRO_PLACEMENT_TCL = $(CHIP)/sky130/macro_place.tcl
 export MACRO_PLACE_HALO    = 10 10
 export MACRO_PLACE_CHANNEL = 20 20
 export PDN_TCL = $(CHIP)/sky130/pdn.tcl
+# post-detailed-route antenna check (ORFS only checks the global routes)
+export POST_DETAIL_ROUTE_TCL = $(CHIP)/sky130/antenna_dr.tcl

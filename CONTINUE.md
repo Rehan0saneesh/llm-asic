@@ -368,3 +368,39 @@ is in the working tree.
   vs 1.5) and 86 max-cap. Fix = post-route ECO (repair_antennas / repair_design + incremental detailed_route), or leave to
   LibreLane re-hardening. NOTE: never edit run_pnr_full.sh while it runs (bash reads it incrementally → "line 25" error).
 - Nothing committed yet — ask the user.
+
+## 2026-12-15 afternoon — committed c7f637c, post-route ECO
+- User agreed: committed everything as **c7f637c** (not pushed). rtl/chip/build/ now in .gitignore.
+- Slew/cap cause: 86 x4 drivers on ~0.7-0.95 mm, fanout ~20 nets (ROM bank-select / address broadcast). Placement/GRT
+  estimates of wire cap are 2.5-3x below RCX (coupling in the dense ROM) so the flow's repair_design missed them.
+- New `rtl/chip/sky130/post_route_eco.tcl` + `eco.mk` (runs a tcl inside the ORFS make env):
+  ECO_PHASE=place: targets = nets of RCX violators (176), dont_touch all others, wire cap x3 (ECO_WIRE_CAP_SCALE),
+  repair_design → 228 buffers/175 nets, 24 resizes; DPL; incremental GRT; repair_antennas -ratio_margin 30 (2 diodes,
+  after renaming flow diodes ANTENNA_* → GRT_ANTENNA_* to avoid ODB-0385); fillers → 7_1_eco_place.odb.
+  Gotchas: repair_design on read_spef alone falls back to wire-load models and resizes 21k cells (don't);
+  remove_fillers must precede global_route -start_incremental (else GRT segfault); global_route drops all
+  detailed wires → ECO_PHASE=route is a full DR (~75 min) → 7_2_eco_route.odb + RCX checks.
+- Log: ~/eda/runs/eco/eco_route.log. If clean: copy 7_2_eco_route.odb over 5_3_route.odb (back up first) and run
+  STEPS="5_route 5_route.sdc 6_1_fill 6_1_fill.sdc 6_final.sdc 6_report gds" SKIP_PREP=1 FLOW_VARIANT=qb8_d040_pad3 run_pnr_full.sh,
+  then collect_results + docs.
+- ECO round 1 (7_2_eco1_route.odb/.spef, eco1_route.log): DR 230,381 → 0 (21 iter). RCX: slew 1233→254 pins (23 drivers,
+  worst 1.88 ns), cap 86→25, setup +16.83, hold +0.22. BUT post-DR check_antennas: 663 nets / 775 pins.
+- **Docs error to fix:** ORFS only checks antennas on GLOBAL routes (antenna.log from 5_1_grt). Post-DR check of the
+  committed GDS (6_final.odb): **430 nets / 487 pins** (reports/.../6_final_antenna_dr.log), not "8 nets" as docs/c7f637c say.
+- ECO round 2 (running, log ~/eda/runs/eco/eco_route.log): place from eco1 + 775 diodes (one per flagged pin, eco2_DIODE_n)
+  + 63 buffers/100 nets; then full route. If antennas still >0, iterate (each round ~95 min).
+- ECO round 2 result (7_2_eco_route.odb/.spef; DR kept the eco1 wires, 11,794 → 0 in 4 iterations): RCX slew 45 pins,
+  cap 1, setup +23.02, hold +0.18. Antenna: 677 nets / 790 pins — diodes did NOT help: all 775 eco2 diodes are connected,
+  but DRT routes the diode pin up through met3, so check_antennas sees the diode only on met3 (required 3194) and not on
+  the met1/met2 segment where the gate violates (required stays 400). Diodes only protect layers they are wired at/below.
+  Layer mix (eco1): met1 230, met2 86, met3 446, met4 22. Original GDS post-DR: 430 nets.
+- Options: leave antenna to LibreLane hardening; or GRT-stage repair_antennas with a large -ratio_margin (more diodes,
+  routed in the net's tree); or DRT/jumper support in a newer OpenROAD. Asked the user.
+- **User chose option 1 (16:15):** round-2 ECO layout is final; antennas left to LibreLane. Original routed db backed up
+  as results/.../5_3_route.pre_eco.odb; 7_2_eco_route.odb copied to 5_3_route.odb; pnr24 regenerated 5_route..GDS
+  (~/eda/runs/pnr24_eco_final.log). Final: 0 DRC, setup +23.02 / hold +0.18 ns, slew/cap/fanout 45/1/0, 2.9 mW,
+  2.97 mm² placed (30%), antenna (routed) 677 nets / 790 pins.
+- Flow now: antenna_dr.tcl as POST_DETAIL_ROUTE_TCL (5_3_antenna_dr.rpt) and run after gds by run_pnr_full.sh
+  (6_antenna_dr.rpt); collect_results prefers it; also fixed "nan" final area (Design area is in 6_report.log).
+- Docs corrected (docs.pdf 19 pp: summary bullet, §7.3 post-route repair + antennas paragraphs, §9 issue #4 High
+  antenna, Low slew; MOS-CHIP §5.2). Not committed yet — ask user.

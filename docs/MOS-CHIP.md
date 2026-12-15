@@ -153,14 +153,27 @@ after resizing (on by default, density 0.40), global-route layer adjustment 0.10
 | CTS | 72 (clk) + 2,694 (gclk) sinks; worst slack +16.3 ns, TNS 0 |
 | Global route | **0 overflow** (iterations 5/10/15: 502 / 62 / 6); 13.6 m of wire, 18.6% track usage; worst slack +16.0 ns |
 | Detailed route | **0 DRC violations** after 21 iterations (228,734 → 21,660 → 1,003 → 100 → 6 → 0, ~75 min); 13.7 m of wire |
-| Timing (TT, 10 MHz) | setup worst slack +16.77 ns, TNS 0; hold +0.19 ns |
-| Power (estimate) | 3.2 mW at 10 MHz (OpenSTA, default activity) |
-| Open items | 8 antenna nets; ~80 drivers over max slew 1.5 ns (worst 2.37 ns), 86 over max cap: need a post-route repair |
+| Post-route repair | `post_route_eco.tcl`, 2 rounds on the RCX-extracted violators: 291 buffers on 275 nets, 27 resizes, 775 diodes; re-routed to 0 DRC |
+| Timing (TT, 10 MHz) | setup worst slack +23.02 ns, TNS 0; hold +0.18 ns |
+| Electrical | max slew / cap / fanout: 45 / 1 / 0 pins (before repair 1,233 / 86 / 0) |
+| Power (estimate) | 2.9 mW at 10 MHz (OpenSTA, default activity) |
+| Antenna (routed wires) | **677 nets / 790 gate pins violate**: not clean, left to LibreLane re-hardening |
 | GDS | `rtl/chip/sky130/out/pnr/6_final.gds` (366 MB, not in git) |
 
 Detailed routing needed cell padding. Without it (run E) the dense ROM banks gave 668k violations, mostly met1
 shorts, still 504k after two one-hour iterations. Padding 2 converged to ~140 and stalled in one 200 × 120 µm spot of
 high-fanout bank-select nets; padding 3 routes clean.
+
+Post-route repair: the flow's pre-route repair estimates wire capacitance from placement / global routes, 2.5–3×
+below the extracted value on the long ROM bank-select and address nets (coupling in the dense ROM), so those drivers
+ended over the slew limit. `post_route_eco.tcl` repairs only the nets that fail after extraction (others dont_touch,
+wire cap ×3). Gotchas in this OpenROAD build: `repair_design` on SPEF alone falls back to wire-load models and resizes
+~21k cells; `global_route` in the same session drops all detailed wires; post-route diodes get connected through met3
+and don't protect met1/met2.
+
+Antennas: ORFS checks only the global routes (8 nets). `antenna_dr.tcl` (now run by the flow) checks the routed
+wires: 430 nets in the first layout, 677 after the repair (mostly met1 / met3 side-area ratios). The submission flow
+(LibreLane, with diode insertion before routing) has to fix these; see `docs.pdf` §9.
 
 Pipelining the SSM update and registering SRAM read data would allow roughly 25–30 MHz (see `docs.pdf` §9).
 

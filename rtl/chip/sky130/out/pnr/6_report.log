@@ -7,27 +7,162 @@ Components of this program may be licensed under more restrictive licenses which
 [INFO RCX-0008] extracting parasitics of mos_caravel_core ...
 [INFO RCX-0435] Reading extraction model file /home/rehan/eda/orfs-2024/flow/platforms/sky130hd/rcx_patterns.rules ...
 [INFO RCX-0436] RC segment generation mos_caravel_core (max_merge_res 50.0) ...
-[INFO RCX-0040] Final 993472 rc segments
+[WARNING RCX-0114] Net 31220 _031219_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 31224 _031223_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 31557 _031556_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 32185 _032184_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 32192 _032191_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 32354 _032353_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 32461 _032460_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 32463 _032462_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 32805 _032804_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 33047 _033046_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 33186 _033185_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 33277 _033276_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 33411 _033410_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 33867 _033866_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 34067 _034066_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 34318 _034317_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 34483 _034482_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 36633 _036632_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 36668 _036667_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 36705 _036704_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 36711 _036710_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 36745 _036744_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 36805 _036804_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 36850 _036849_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 36869 _036868_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 36870 _036869_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 36989 _036988_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 37177 _037176_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 37193 _037192_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 37491 _037490_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 37540 _037539_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 37645 _037644_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 37646 _037645_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 37720 _037719_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 37823 _037822_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 37857 _037856_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 38131 _038130_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 38133 _038132_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 38134 _038133_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 38194 _038193_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 38632 _038631_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 38643 _038642_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 39276 _039275_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 39290 _039289_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 39291 _039290_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 39294 _039293_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 39304 _039303_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 39383 _039382_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 39507 _039506_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 39509 _039508_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 39510 _039509_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 39631 _039630_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 39632 _039631_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 39695 _039694_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 39710 _039709_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 39766 _039765_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 39786 _039785_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 39981 _039980_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 39985 _039984_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 40552 _040551_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 40971 _040970_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 41121 _041120_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 41342 _041341_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 41412 _041411_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 41453 _041452_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 41596 _041595_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 41622 _041621_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 41719 _041718_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 41749 _041748_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 41750 _041749_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 41907 _041906_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 41979 _041978_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 41986 _041985_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 42076 _042075_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 42195 _042194_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 42584 _042583_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 42602 _042601_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 42616 _042615_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 42689 _042688_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 42692 _042691_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 42750 _042749_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 42786 _042785_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 43061 _043060_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 43100 _043099_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 43131 _043130_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 43224 _043223_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 48015 _048014_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 57152 _057151_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 57186 _057185_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 57214 _057213_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 57663 _057662_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 58704 _058703_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 58706 _058705_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 59488 _059487_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 59511 _059510_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 59531 _059530_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 59565 _059564_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 59781 _059780_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 59969 _059968_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 60045 _060044_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 117329 _117328_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 117343 _117342_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 117376 _117375_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 117667 _117666_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 118098 _118097_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 119720 _119719_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 120003 _120002_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 120111 _120110_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 124520 _124519_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 131924 _131923_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 131980 _131979_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 131981 _131980_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 132675 _132674_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 132704 _132703_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 134521 _134520_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 134524 _134523_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 134634 _134633_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 134635 _134634_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 147381 _147380_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 148025 _148024_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 148293 _148292_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 148300 _148299_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 152267 _152266_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 152368 _152367_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 152374 _152373_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 152377 _152376_ does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 177773 u_chip.u_wrom.bd\[13\]\[8\] does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 177989 u_chip.u_wrom.bd\[1\]\[2\] does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 179930 net692 does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 179972 net734 does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 180795 net1557 does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 180995 net1757 does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 181056 net1818 does not start from an iterm or a bterm.
+[WARNING RCX-0114] Net 188172 clknet_3_2_0_wb_clk_i does not start from an iterm or a bterm.
+[INFO RCX-0040] Final 997412 rc segments
 [INFO RCX-0439] Coupling Cap extraction mos_caravel_core ...
 [INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
-[INFO RCX-0043] 2245518 wires to be extracted
-[INFO RCX-0442] 9% completion -- 218684 wires have been extracted
-[INFO RCX-0442] 17% completion -- 389832 wires have been extracted
-[INFO RCX-0442] 25% completion -- 570908 wires have been extracted
-[INFO RCX-0442] 33% completion -- 742724 wires have been extracted
-[INFO RCX-0442] 41% completion -- 923101 wires have been extracted
-[INFO RCX-0442] 53% completion -- 1196862 wires have been extracted
-[INFO RCX-0442] 61% completion -- 1382682 wires have been extracted
-[INFO RCX-0442] 68% completion -- 1536530 wires have been extracted
-[INFO RCX-0442] 77% completion -- 1735050 wires have been extracted
-[INFO RCX-0442] 88% completion -- 1977975 wires have been extracted
-[INFO RCX-0442] 100% completion -- 2245518 wires have been extracted
-[INFO RCX-0045] Extract 189035 nets, 1182343 rsegs, 1182343 caps, 2339398 ccs
+[INFO RCX-0043] 2245899 wires to be extracted
+[INFO RCX-0442] 9% completion -- 218514 wires have been extracted
+[INFO RCX-0442] 17% completion -- 390639 wires have been extracted
+[INFO RCX-0442] 25% completion -- 572355 wires have been extracted
+[INFO RCX-0442] 33% completion -- 743702 wires have been extracted
+[INFO RCX-0442] 41% completion -- 924458 wires have been extracted
+[INFO RCX-0442] 53% completion -- 1197770 wires have been extracted
+[INFO RCX-0442] 61% completion -- 1383184 wires have been extracted
+[INFO RCX-0442] 68% completion -- 1536725 wires have been extracted
+[INFO RCX-0442] 77% completion -- 1734724 wires have been extracted
+[INFO RCX-0442] 88% completion -- 1979214 wires have been extracted
+[INFO RCX-0442] 100% completion -- 2245899 wires have been extracted
+[INFO RCX-0045] Extract 189326 nets, 1186587 rsegs, 1186587 caps, 2346630 ccs
 [INFO RCX-0015] Finished extracting mos_caravel_core.
 [INFO RCX-0016] Writing SPEF ...
 [INFO RCX-0042] 100000 nets finished
-[INFO RCX-0443] 189035 nets finished
+[INFO RCX-0443] 189326 nets finished
 [INFO RCX-0017] Finished writing SPEF ...
+[WARNING STA-1657] ./results/sky130hd/mos_nanoh/qb8_d040_pad3/6_final.spef line 2483851, syntax error.
 [INFO PSM-0022] Using 1.800V for VDD
 [WARNING PSM-0016] Voltage pad location (VSRC) file not specified, defaulting pad location to checkerboard pattern on core area.
 [WARNING PSM-0017] X direction bump pitch is not specified, defaulting to 140um.
@@ -112,8 +247,8 @@ Components of this program may be licensed under more restrictive licenses which
 ########## IR report #################
 Corner: default
 Worstcase voltage: 1.80e+00 V
-Average IR drop  : 9.58e-06 V
-Worstcase IR drop: 2.90e-04 V
+Average IR drop  : 8.74e-06 V
+Worstcase IR drop: 2.74e-04 V
 ######################################
 [INFO PSM-0022] Using 0.000V for VSS
 [WARNING PSM-0016] Voltage pad location (VSRC) file not specified, defaulting pad location to checkerboard pattern on core area.
@@ -192,13 +327,13 @@ Worstcase IR drop: 2.90e-04 V
 [INFO PSM-0040] All PDN stripes on net VSS are connected.
 ########## IR report #################
 Corner: default
-Worstcase voltage: 2.64e-04 V
-Average IR drop  : 9.42e-06 V
-Worstcase IR drop: 2.64e-04 V
+Worstcase voltage: 2.63e-04 V
+Average IR drop  : 8.58e-06 V
+Worstcase IR drop: 2.63e-04 V
 ######################################
 Warning: There are 74 unconstrained endpoints.
 
 ==========================================================================
 finish report_design_area
 --------------------------------------------------------------------------
-Design area 2964234 u^2 30% utilization.
+Design area 2972762 u^2 30% utilization.

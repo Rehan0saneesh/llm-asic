@@ -13,23 +13,23 @@
  },
  "variant": "qb8_d040_pad3",
  "sram": {
-  "status_short": "completes through GDS",
+  "status_short": "completes through GDS (antenna repair still open)",
   "synth_cell_area_mm2": 1.196822848002,
   "macro_area_mm2": 0.8536154220000001,
   "n_macros": 3,
   "n_cells": 179053,
   "n_flops": 2759,
-  "final_cell_area_mm2": NaN,
-  "final_util_pct": NaN,
+  "final_cell_area_mm2": 2.1191465779999996,
+  "final_util_pct": 30.0,
   "clock_mhz": 10.0,
-  "timing_summary": "setup worst slack +16.77 ns, TNS 0.00; hold worst slack +0.19 ns",
-  "power_summary": "3.2 mW at 10 MHz (estimate, TT corner, default switching activity)",
+  "timing_summary": "setup worst slack +23.02 ns, TNS 0.00; hold worst slack +0.18 ns",
+  "power_summary": "2.9 mW at 10 MHz (estimate, TT corner, default switching activity)",
   "route_summary": "routes: 0 DRC violations after detailed routing",
-  "worst_slack_ns": 16.77,
+  "worst_slack_ns": 23.02,
   "tns": 0.0,
   "wns": 0.0,
-  "hold_slack_ns": 0.19,
-  "power_w": 0.00316,
+  "hold_slack_ns": 0.18,
+  "power_w": 0.00288,
   "drc_violations": 0,
   "wirelength_um": 13698131.0,
   "gds": true,
@@ -55,20 +55,28 @@
     "0 DRC violations after the final iteration; total wire 13.7 m"
    ],
    [
+    "Post-route repair",
+    "post_route_eco.tcl, 2 rounds on the extracted (RCX) violators: 291 buffers on 275 nets, 27 resizes, 775 antenna diodes; full re-route to 0 DRC violations"
+   ],
+   [
+    "Final area",
+    "2.97 mm\u00b2 placed (cells + macros), 30% of the core"
+   ],
+   [
     "Timing (TT, 10 MHz)",
-    "setup worst slack +16.77 ns, TNS 0.00; hold worst slack +0.19 ns"
+    "setup worst slack +23.02 ns, TNS 0.00; hold worst slack +0.18 ns"
    ],
    [
     "Electrical",
-    "max slew / cap / fanout violations: 1233 / 86 / 0"
+    "max slew / cap / fanout violations: 45 / 1 / 0"
    ],
    [
-    "Antenna (final check)",
-    "8 nets over the ratio limit"
+    "Antenna (routed wires)",
+    "677 nets / 790 gate pins over the ratio limit"
    ],
    [
     "Power (estimate)",
-    "3.2 mW total at 10 MHz (OpenSTA, default activity, TT corner; SRAM power from the analytical model)"
+    "2.9 mW total at 10 MHz (OpenSTA, default activity, TT corner; SRAM power from the analytical model)"
    ],
    [
     "GDS",

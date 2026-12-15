@@ -68,7 +68,8 @@ def main():
     # power
     pw = re.search(r"^Total\s+([\d.eE+-]+)\s+([\d.eE+-]+)\s+([\d.eE+-]+)\s+([\d.eE+-]+)", fin, re.M)
     power_w = float(pw.group(4)) if pw else None
-    area = re.search(r"Design area (\d+) u\^2 (\d+)% utilization", fin)
+    area = (re.search(r"Design area (\d+) u\^2 (\d+)% utilization", fin)       # report_design_area is in the log
+            or re.search(r"Design area (\d+) u\^2 (\d+)% utilization", rd(os.path.join(LOG, "6_report.log"))))
     # violations
     slew = metric(fin, "max slew violation count")
     cap = metric(fin, "max cap violation count")
@@ -154,16 +155,24 @@ puts "DIE [expr {{[$die xMax]/double($dbu)}}] [expr {{[$die yMax]/double($dbu)}}
     if route_viol is not None:
         rows.append(["Detailed routing", f"{route_viol} DRC violations after the final iteration; total wire "
                                          f"{wl / 1e6:.1f} m" if wl else f"{route_viol} violations"])
+    if os.path.exists(os.path.join(RES, "5_3_route.pre_eco.odb")):   # post_route_eco.tcl result swapped in
+        rows.append(["Post-route repair", "post_route_eco.tcl, 2 rounds on the extracted (RCX) violators: 291 buffers "
+                     "on 275 nets, 27 resizes, 775 antenna diodes; full re-route to 0 DRC violations"])
     if area:
         rows.append(["Final area", f"{int(area.group(1)) / 1e6:.2f} mm² placed (cells + macros), "
                                    f"{area.group(2)}% of the core"])
     rows.append([f"Timing (TT, {clock_mhz:.0f} MHz)", timing])
     rows.append(["Electrical", f"max slew / cap / fanout violations: {slew:.0f} / {cap:.0f} / {fo:.0f}"
                  if slew is not None else "n/a"])
-    ant = rd(os.path.join(REP, "antenna.log"))
-    if ant:
-        ant_nets = len(set(re.findall(r"Net: (\S+)", ant)))
-        rows.append(["Antenna (final check)", f"{ant_nets} nets over the ratio limit" if ant_nets else "clean"])
+    ant_dr = rd(os.path.join(REP, "6_antenna_dr.rpt"))     # check_antennas on the routed wires (antenna_dr.tcl)
+    ant_gr = rd(os.path.join(REP, "antenna.log"))           # ORFS check on the global routes only
+    if ant_dr:
+        n = len(set(re.findall(r"Net: (\S+)", ant_dr)))
+        p = len(re.findall(r"Pin: ", ant_dr))
+        rows.append(["Antenna (routed wires)", f"{n} nets / {p} gate pins over the ratio limit" if n else "clean"])
+    elif ant_gr:
+        n = len(set(re.findall(r"Net: (\S+)", ant_gr)))
+        rows.append(["Antenna (global-route estimate only)", f"{n} nets" if n else "clean"])
     if power_w:
         rows.append(["Power (estimate)", f"{power_w * 1e3:.1f} mW total at {clock_mhz:.0f} MHz (OpenSTA, default activity, "
                                          "TT corner; SRAM power from the analytical model)"])
@@ -176,7 +185,7 @@ puts "DIE [expr {{[$die xMax]/double($dbu)}}] [expr {{[$die yMax]/double($dbu)}}
         "h366k_sram": {"cell_area_mm2": 1.58, "macro_area_mm2": 5 * 683.1 * 416.54 / 1e6},
         "variant": os.environ.get("FLOW_VARIANT", "base"),
         "sram": {
-            "status_short": "completes through GDS" if done else "is in progress",
+            "status_short": "completes through GDS (antenna repair still open)" if done else "is in progress",
             "synth_cell_area_mm2": float(sa.group(1)) / 1e6,
             "macro_area_mm2": mac_area, "n_macros": nmac, "n_cells": int(ncells.group(1)), "n_flops": nflops,
             "final_cell_area_mm2": (int(area.group(1)) / 1e6 - mac_area) if area else float("nan"),

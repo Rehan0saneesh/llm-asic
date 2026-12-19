@@ -10,8 +10,11 @@
 //   address; in cycle B the read data is valid, the units consume it, and the SRAM latches the write at the end of B.
 //   Unit RTL is unchanged and results are bit-identical; clk cycles per token double. start / seq_reset / tok_in
 //   are held until the next unit step, and done / dbg_ins_done are one clk wide.
+// VM_SRAM = 2: as 1, but one unit step = three clk cycles (A, B, C) and the SRAM read data is registered at the end
+//   of B. Logic fed by read data then gets a full clock period (C) instead of the half period after the macro's
+//   falling-edge output, which roughly doubles the usable clock; clk cycles per token are 3x the flop build.
 module mos_chip #(
-    parameter bit VM_SRAM = 1'b0
+    parameter int VM_SRAM = 0
 ) (
     input  logic          clk,
     input  logic          rst_n,
@@ -51,12 +54,28 @@ module mos_chip #(
     logic [TOPK-1:0][NEL-1:0] eidx;
 
     // ---------------- clocking (see VM_SRAM above) ----------------
-    logic ph, gclk;                         // ph: 0 = cycle A, 1 = cycle B of a unit step
+    // ph: last clk cycle of a unit step (the gclk edge ends it); pa: first cycle (A, SRAM read address latched);
+    // pb: cycle B (VM_SRAM = 2: read data registered at its end)
+    logic ph, pa, pb, gclk;
     logic start_e, seqrst_e, done_r;
+    logic pend;                             // a host command is held, waiting for the next gclk edge
     logic [31:0] tok_e;
-    if (VM_SRAM) begin : g_ph
-        always_ff @(posedge clk or negedge rst_n)
-            if (!rst_n) ph <= 1'b0; else ph <= ~ph;
+    if (VM_SRAM != 0) begin : g_ph
+        if (VM_SRAM == 2) begin : g_ph3
+            logic [1:0] st;
+            always_ff @(posedge clk or negedge rst_n)
+                if (!rst_n) st <= 2'd0; else st <= (st == 2'd2) ? 2'd0 : st + 2'd1;
+            assign pa = st == 2'd0;
+            assign pb = st == 2'd1;
+            assign ph = st == 2'd2;
+        end else begin : g_ph2
+            logic p;
+            always_ff @(posedge clk or negedge rst_n)
+                if (!rst_n) p <= 1'b0; else p <= ~p;
+            assign ph = p;
+            assign pa = ~p;
+            assign pb = p;
+        end
         mos_icg u_icg (.clk, .en(ph), .gclk);
         // hold host pulses (1 clk wide) until the next gclk edge
         logic start_q, rst_q;
@@ -71,13 +90,17 @@ module mos_chip #(
         assign start_e = start | start_q;
         assign seqrst_e = seq_reset | rst_q;
         assign tok_e = start ? tok_in : tok_q;
-        assign done = done_r & ~ph;         // done_r lasts one step (A+B): report it in A only
+        assign pend = start_q | rst_q;
+        assign done = done_r & pa;          // done_r lasts one whole step: report it in A only
     end else begin : g_noph
         assign ph = 1'b1;
+        assign pa = 1'b1;
+        assign pb = 1'b1;
         assign gclk = clk;
         assign start_e = start;
         assign seqrst_e = seq_reset;
         assign tok_e = tok_in;
+        assign pend = 1'b0;
         assign done = done_r;
     end
 
@@ -104,9 +127,9 @@ module mos_chip #(
             endcase
         end
     end
-    assign busy = (q != Q_IDLE);
+    assign busy = (q != Q_IDLE) | pend;   // pend: so a host never sees 'idle' between a command and its effect
     assign dbg_pc = 16'(pc);
-    assign dbg_ins_done = u_done & ph;     // ph = 1 without VM_SRAM; in cycle B with it
+    assign dbg_ins_done = u_done & ph;     // ph = 1 without VM_SRAM; in the last cycle of the step with it
 
     // ---------------- VMEM: 16-bit words [0, R8), 8-bit words [R8, VM_WORDS) ----------------
     logic [VA-1:0] vm_raddr, vm_waddr;
@@ -115,9 +138,9 @@ module mos_chip #(
     wire          w_en = (q == Q_CLR) | vm_we;
     wire [VA-1:0] w_a  = (q == Q_CLR) ? clr_a : vm_waddr;
     wire [15:0]   w_d  = (q == Q_CLR) ? 16'd0 : vm_wdata;
-    if (VM_SRAM) begin : g_vm
-        mos_vmem_sram #(.VA(VA), .VM_WORDS(VM_WORDS), .R8(R8)) u_vm (
-            .clk, .ph, .raddr(vm_raddr), .rdata(vm_rdata), .we(w_en), .waddr(w_a), .wdata(w_d));
+    if (VM_SRAM != 0) begin : g_vm
+        mos_vmem_sram #(.VA(VA), .VM_WORDS(VM_WORDS), .R8(R8), .RDREG(VM_SRAM == 2)) u_vm (
+            .clk, .ph, .pa, .pb, .raddr(vm_raddr), .rdata(vm_rdata), .we(w_en), .waddr(w_a), .wdata(w_d));
     end else begin : g_vm
         logic [15:0] vm16 [R8];
         logic [7:0]  vm8  [VM_WORDS - R8];

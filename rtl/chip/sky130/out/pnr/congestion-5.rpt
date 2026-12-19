@@ -1,36 +1,20 @@
-violation type: Horizontal congestion
-	srcs: net:_036715_ net:_036831_ net:_037668_ net:_037875_ net:_037876_ net:_037879_ net:_038026_ net:_038038_ net:_038796_ net:_040511_ net:_040610_ net:_041998_ net:_043042_ net:_043047_ net:_043175_ net:_043196_ net:_043215_ net:net486 net:net695 
-	congestion information: capacity:18 usage:19 overflow:1
-	bbox = ( 2021.7, 1324.8 ) - ( 2028.6, 1331.7) on Layer -
 violation type: Vertical congestion
-	srcs: net:_000056_ net:_000057_ net:_000062_ net:u_chip.g_vm.u_vm.rdata\[13\] net:u_chip.start net:u_chip.u_attn.o16\[12\] net:net40 net:net45 net:net4747 net:net4941 
-	congestion information: capacity:9 usage:10 overflow:1
-	bbox = ( 27.6, 1483.5 ) - ( 34.5, 1490.4) on Layer -
-violation type: Vertical congestion
-	srcs: net:_000056_ net:_000057_ net:u_chip.g_vm.u_vm.rdata\[13\] net:u_chip.start net:u_chip.u_attn.o16\[12\] net:net40 net:net45 net:net46 net:net4747 net:net4941 
-	congestion information: capacity:9 usage:10 overflow:1
-	bbox = ( 27.6, 1497.3 ) - ( 34.5, 1504.2) on Layer -
-violation type: Vertical congestion
-	srcs: net:_000189_ net:u_chip.u_attn.tm_r\[56\] net:net4732 
-	congestion information: capacity:2 usage:3 overflow:1
-	bbox = ( 717.6, 1490.4 ) - ( 724.5, 1497.3) on Layer -
-violation type: Vertical congestion
-	srcs: net:_000189_ net:_000680_ net:u_chip.u_attn.tm_r\[56\] net:net4732 
-	congestion information: capacity:2 usage:4 overflow:2
-	bbox = ( 717.6, 1497.3 ) - ( 724.5, 1504.2) on Layer -
-violation type: Vertical congestion
-	srcs: net:_000189_ net:_000680_ net:u_chip.u_attn.tm_r\[56\] net:net4732 
-	congestion information: capacity:2 usage:4 overflow:2
-	bbox = ( 717.6, 1504.2 ) - ( 724.5, 1511.1) on Layer -
-violation type: Vertical congestion
-	srcs: net:_000599_ net:_000824_ net:u_chip.g_vm.u_vm.rrow\[1\] net:u_chip.u_attn.o16\[10\] net:u_chip.u_attn.o16\[13\] net:net1093 net:net1096 net:net1099 net:net4700 net:net4703 net:net4723 net:net4732 
-	congestion information: capacity:11 usage:12 overflow:1
-	bbox = ( 724.5, 1110.9 ) - ( 731.4, 1117.8) on Layer -
-violation type: Vertical congestion
-	srcs: net:_060712_ net:u_chip.g_vm.u_vm.raddr\[6\] net:u_chip.ra_rt\[9\] net:u_chip.u_attn.o16\[10\] net:u_chip.u_attn.o16\[7\] net:net1102 net:net1106 net:net2486 net:net4700 net:net4703 net:net4723 net:net4729 
-	congestion information: capacity:11 usage:12 overflow:1
-	bbox = ( 724.5, 1497.3 ) - ( 731.4, 1504.2) on Layer -
-violation type: Vertical congestion
-	srcs: net:_036909_ net:_036935_ net:_036994_ net:_037071_ net:_037181_ net:_037925_ net:_038046_ net:_038105_ net:_038532_ net:_041455_ net:_041854_ net:_126277_ net:_126596_ net:net576 net:net4172 net:net4278 net:net4425 net:net4509 
+	srcs: net:_038637_ net:_038796_ net:_039565_ net:_039788_ net:_040143_ net:_040203_ net:_040211_ net:_040672_ net:_040889_ net:_042496_ net:_042733_ net:_042806_ net:_043437_ net:_043690_ net:net354 net:net410 net:net685 net:net1696 
 	congestion information: capacity:17 usage:18 overflow:1
-	bbox = ( 2235.6, 1304.1 ) - ( 2242.5, 1311) on Layer -
+	bbox = ( 1559.4, 1483.5 ) - ( 1566.3, 1490.4) on Layer -
+violation type: Vertical congestion
+	srcs: net:_037053_ net:_037378_ net:_038249_ net:_038595_ net:_038748_ net:_039438_ net:_039439_ net:_040158_ net:_042740_ net:_042819_ net:_043223_ net:net348 net:net399 net:net431 net:net450 net:net550 
+	congestion information: capacity:15 usage:16 overflow:1
+	bbox = ( 1580.1, 1497.3 ) - ( 1587, 1504.2) on Layer -
+violation type: Vertical congestion
+	srcs: net:_037127_ net:_037221_ net:_037665_ net:_037839_ net:_037862_ net:_038563_ net:_038969_ net:_039224_ net:_039902_ net:_040245_ net:_040689_ net:_040831_ net:_042139_ net:_042144_ net:_043060_ net:_043610_ net:_043661_ 
+	congestion information: capacity:16 usage:17 overflow:1
+	bbox = ( 1621.5, 1483.5 ) - ( 1628.4, 1490.4) on Layer -
+violation type: Vertical congestion
+	srcs: net:_037086_ net:_037332_ net:_037646_ net:_037647_ net:_037913_ net:_040014_ net:_040912_ net:_041175_ net:_041570_ net:_041952_ net:_043457_ net:net306 net:net331 net:net368 net:net453 net:net498 net:net612 net:net1404 
+	congestion information: capacity:17 usage:18 overflow:1
+	bbox = ( 1704.3, 1497.3 ) - ( 1711.2, 1504.2) on Layer -
+violation type: Vertical congestion
+	srcs: net:_037147_ net:_037239_ net:_037719_ net:_039826_ net:_040932_ net:_040938_ net:_040975_ net:_041209_ net:_043407_ net:_043556_ net:net318 net:net653 
+	congestion information: capacity:11 usage:12 overflow:1
+	bbox = ( 1738.8, 1483.5 ) - ( 1745.7, 1490.4) on Layer -

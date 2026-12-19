@@ -404,3 +404,40 @@ is in the working tree.
   (6_antenna_dr.rpt); collect_results prefers it; also fixed "nan" final area (Design area is in 6_report.log).
 - Docs corrected (docs.pdf 19 pp: summary bullet, §7.3 post-route repair + antennas paragraphs, §9 issue #4 High
   antenna, Low slew; MOS-CHIP §5.2). Not committed yet — ask user.
+
+## 2026-12-17/18 — registered SRAM read data: 10 → 25 MHz (docs issue "Speed")
+State at start: everything up to 70ec804 committed, nothing running. Picked the top actionable open issue.
+- **RTL:** `mos_chip` `VM_SRAM` is now an int: 0 flop, 1 the 2-clock step of the first layout, **2 = 3-clock step
+  (A, B, C) with the SRAM read data registered at the end of B** (`mos_vmem_sram` `RDREG`, ports `pa`/`pb`).
+  Logic fed by read data gets a full clock (C) instead of half (OpenRAM drives dout after the falling edge).
+  `mos_caravel_core` has a `VM_SRAM` parameter, default 2.
+- **Bug found by the 3-clock sim (a host-interface race, also latent in VM_SRAM=1):** `busy` only rose at the next
+  gclk edge, so a host polling busy right after a 1-clk seq_reset/start pulse saw "idle", sent the next command,
+  and the start was dropped (sim hung). Fix: `busy = (q != Q_IDLE) | pend` (pend = held start/reset).
+- **Verified:** sim_chip flop 16 tok, `--sram2` (VM_SRAM=1) 16 tok, `--sram` (VM_SRAM=2) 64 tok all BIT-EXACT;
+  `--sram` mean **68,984 clk/token**; `caravel/run_tb_caravel.sh` 64/64. (`--sram` now means VM_SRAM=2.)
+- **SDC:** `constraint.sdc` rewritten for the 3-clock step (gclk edges {1 2 7}, multicycle 3/2 to the write port),
+  period from `$CLK_PERIOD_NS` (default 40 = 25 MHz). Old one kept as `constraint_vm2.sdc`.
+- **Synthesis** (scratch, then copied to `out/`): 1.1975 mm², same as before.
+- **P&R variant `vm3_40`** (logs `~/eda/runs/pnr25_vm3_40.log` to CTS, `pnr26_vm3_40_route.log` route→GDS):
+  placement worst slack +3.48 ns @40 ns (critical: read register → vec LUT → SRAM din0, 35 ns ⇒ f_max ≈ 28 MHz);
+  CTS +2.50 ns, TNS 0. → ~362 tok/s at 25 MHz (was ~217 at 10 MHz).
+- **Power numbers were wrong:** OpenSTA default activity gives ~0 logic activity on the old layout (2.9 mW, the
+  docs number) and ~0.5 W on the new one (activity explodes through the ROM XOR logic). New `sky130/power.tcl`
+  sets uniform activity 5/10/20%: old layout @10 MHz 5.0 / 7.1 / 11.3 mW; collect_results now uses it.
+- Docs (make_docs_pdf.py: data, summary, §4 + new Figure 2, §6, §7.2, §8, §9 issues; rtl/chip/README.md) updated;
+  final layout numbers come from collect_results.
+- **Result (2026-12-18, variant `vm3_40`):** DR 230,428 → … → 15 → 14 → **0** (23 iter). The container restart killed
+  6_report; resumed with `SKIP_PREP=1 FLOW_VARIANT=vm3_40 CLK_PERIOD_NS=40 STEPS="6_report gds" ./run_pnr_full.sh`
+  (log `~/eda/runs/pnr27_vm3_40_report.log`). **Final at 25 MHz, extracted: setup +4.14 ns, TNS 0, hold +0.20 ns**;
+  slew/cap/fanout 1,209 / 51 / 0 (no post-route ECO run on this layout); antenna (routed) 452 nets / 491 pins;
+  power 12.9 / 19.1 / 31.6 mW at 5/10/20% activity; 2.97 mm² placed (30%). GDS in results/.../vm3_40/ and copied to
+  `rtl/chip/sky130/out/pnr/` (gitignored). `out/1_synth.v` re-synthesized = byte-identical to the routed netlist.
+- collect_results (FLOW_VARIANT=vm3_40) → docs/pnr_results.json; docs.pdf rebuilt (19 pp; §7.3 run H paragraph,
+  §9: slew now Medium, antenna 452); MOS-CHIP.md §5.3 added. Old run-G ECO logs (7_eco*) in out/pnr are run G's.
+- Committed (not pushed).
+### Next options
+1. post_route_eco.tcl rounds on vm3_40 (slew 1,209 → ~45 expected; ~95 min/round). Keep the result only if setup stays ≥ 0 at 40 ns.
+2. Pipeline the vec LUT (f_max is now set by read-register → LUT ROM → write port, ~35 ns).
+3. Gate-level sim with SDF; activity-based power (VCD/SAIF) instead of uniform activity.
+4. LibreLane/caravel_user_project packaging (needs network + their toolchain): antennas, DRC/LVS precheck.

@@ -66,9 +66,10 @@ Results:
 - MOS-NanoH A8 and A16 + per-layer residual: **bit-exact** over 64–96 tokens. That covers 2–3 wraps of the
   32-slot KV window and every unit and flag.
 - `--dpi`: the same check with the large-model ROM macros (`dpi/mos_rom_dpi.cpp`).
-- `--sram`: the same check with VMEM in SKY130 SRAM macros (`VM_SRAM = 1`, the Caravel build): **bit-exact**,
-  2× the clocks of the flop build (s98k: 46.0k vs 23.0k clocks/token over 64 tokens). `caravel/run_tb_caravel.sh`
-  then drives the Caravel core over Wishbone and GPIO and matches every token.
+- `--sram`: the same check with VMEM in SKY130 SRAM macros and registered read data (`VM_SRAM = 2`, the Caravel
+  build): **bit-exact**, 3× the clocks of the flop build (s98k: 69.0k vs 23.0k clocks/token over 64 tokens).
+  `--sram2` checks the 2-clock-step variant of the first routed layout (`VM_SRAM = 1`, 46.0k clocks/token).
+  `caravel/run_tb_caravel.sh` then drives the Caravel core over Wishbone and GPIO and matches every token.
 
 ## Weight-ROM banking (`gen_chip.py --wrom-bank-aw`, `$MOS_WROM_BANK_AW`, default 8)
 `mos_wrom` is split by its high address bits into 2^N-word banks, one module each, plus an output mux. Same
@@ -82,4 +83,9 @@ A monolithic weight ROM synthesizes into one tightly shared random-logic cluster
   `sky130_sram_2kbyte_1rw1r_32x512_8` for MOS-NanoH s98k; the count follows VM_WORDS). SRAM reads are synchronous, so the sequencer and units run on
   `gclk` (clock gate `mos_icg`), which passes every second clock edge. In cycle A the SRAM latches the read address;
   in cycle B the data is valid, the units consume it, and the SRAM latches the write. Unit RTL is unchanged.
-  Host pulses are held until the next `gclk` edge and `done` is one clock wide.
+  Host pulses are held until the next `gclk` edge (and `busy` is high while one is held), and `done` is one clock
+  wide. OpenRAM drives read data after the *falling* clock edge, so logic fed by it gets half a period: that path
+  set the first layout's clock at 10 MHz.
+- `VM_SRAM = 2` (current SKY130/Caravel build): as 1, but a unit step is three clocks A, B, C. The read data is
+  registered at the end of B, so logic fed by it gets the whole of C (a full period), and unit-to-unit paths get
+  three periods. 1.5× the clocks per token, but the clock can be ~2.5× faster (see `sky130/constraint.sdc`).

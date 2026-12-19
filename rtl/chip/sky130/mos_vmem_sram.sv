@@ -11,13 +11,20 @@
 //   write: port 0 latches waddr/wdata/we at the end of B (csb0 = ~(we & ph)), and the macro writes the array at the
 //          falling edge in A of the next step, i.e. before that step's read is latched. No forwarding is needed, and
 //          the two ports never access the array on the same edge.
+// RDREG = 1 (mos_chip VM_SRAM = 2): one unit step = three clk cycles A, B, C. Port 1 latches raddr at the end of A,
+//   the macro drives dout1 after the falling edge in B, and rdata is a register loaded at the end of B, so the units
+//   get all of C (a full period) to use it. Port 0 latches the write at the end of C; the array is written at the
+//   falling edge in the next step's A, again before that step's read.
 module mos_vmem_sram #(
     parameter int VA = 13,
     parameter int VM_WORDS = 7214,
-    parameter int R8 = 2496
+    parameter int R8 = 2496,
+    parameter bit RDREG = 1'b0
 ) (
     input  logic                 clk,
-    input  logic                 ph,
+    input  logic                 ph,       // last cycle of the unit step (B, or C with RDREG): write latched
+    input  logic                 pa,       // first cycle (A): read address latched
+    input  logic                 pb,       // cycle B: with RDREG, read data registered at its end
     input  logic [VA-1:0]        raddr,
     output logic signed [15:0]   rdata,
     input  logic                 we,
@@ -52,14 +59,22 @@ module mos_vmem_sram #(
         u_ram (
             .clk0(clk), .csb0(~(we & ph & (wmac == 32'(m)))), .web0(1'b0), .wmask0(wmask), .addr0(wrow[8:0]),
             .din0(wdin), .dout0(),
-            .clk1(clk), .csb1(ph | (rmac != 32'(m))), .addr1(rrow[8:0]), .dout1(dout[m]));
+            .clk1(clk), .csb1(~pa | (rmac != 32'(m))), .addr1(rrow[8:0]), .dout1(dout[m]));
     end
 
     wire [31:0] rw = dout[rmac];
     wire [1:0]  rl = rb[1:0];
     wire [7:0]  rbyte = rw[8 * rl +: 8];
+    logic signed [15:0] rd;
     always_comb begin
-        if (r16) rdata = rl[1] ? rw[31:16] : rw[15:0];
-        else     rdata = {{8{rbyte[7]}}, rbyte};
+        if (r16) rd = rl[1] ? rw[31:16] : rw[15:0];
+        else     rd = {{8{rbyte[7]}}, rbyte};
+    end
+    if (RDREG) begin : g_rq
+        logic signed [15:0] rq;
+        always_ff @(posedge clk) if (pb) rq <= rd;
+        assign rdata = rq;
+    end else begin : g_rc
+        assign rdata = rd;
     end
 endmodule

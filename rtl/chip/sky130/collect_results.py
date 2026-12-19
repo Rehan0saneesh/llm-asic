@@ -65,9 +65,17 @@ def main():
     # hold: report_checks -path_delay min first slack
     hold = re.search(r"report_checks -path_delay min\n-+\n.*?(-?[\d.]+)\s+slack", fin, re.S)
     hold = float(hold.group(1)) if hold else None
-    # power
-    pw = re.search(r"^Total\s+([\d.eE+-]+)\s+([\d.eE+-]+)\s+([\d.eE+-]+)\s+([\d.eE+-]+)", fin, re.M)
-    power_w = float(pw.group(4)) if pw else None
+    # power: explicit uniform activity on the final layout (power.tcl); the flow's default-activity number is not used
+    power = {}
+    fodb, fsdc = os.path.join(RES, "6_final.odb"), os.path.join(RES, "6_final.sdc")
+    if os.path.exists(fodb):
+        env = dict(os.environ, ODB=fodb, SDC=fsdc, SPEF=os.path.join(RES, "6_final.spef"))
+        env.setdefault("FLOW_HOME", FLOW)
+        r = subprocess.run([os.path.expanduser("~/eda/mamba/envs/openroad/bin/openroad"), "-no_init", "-exit",
+                            os.path.join(HERE, "power.tcl")], capture_output=True, text=True, env=env)
+        for a, t in re.findall(r"^POWER ([\d.]+) ([\d.eE+-]+)", r.stdout, re.M):
+            power[float(a)] = float(t)
+    power_w = power.get(0.1)
     area = (re.search(r"Design area (\d+) u\^2 (\d+)% utilization", fin)       # report_design_area is in the log
             or re.search(r"Design area (\d+) u\^2 (\d+)% utilization", rd(os.path.join(LOG, "6_report.log"))))
     # violations
@@ -92,9 +100,9 @@ def main():
     gds = os.path.join(RES, "6_final.gds")
     done = os.path.exists(gds)
 
-    # clock period from the SDC
-    sdc = rd(os.path.join(HERE, "constraint.sdc"))
-    per = float(re.search(r"-period ([\d.]+)", sdc).group(1))
+    # clock period: from the flow's own SDC (constraint.sdc takes it from $CLK_PERIOD_NS)
+    sdc = rd(os.path.join(RES, "6_final.sdc")) or rd(os.path.join(RES, "4_cts.sdc"))
+    per = float(re.search(r"create_clock .*?-period ([\d.]+)", sdc).group(1))
 
     # floorplan dump
     tcl = os.path.join(FIG, "dump.tcl")
@@ -173,9 +181,11 @@ puts "DIE [expr {{[$die xMax]/double($dbu)}}] [expr {{[$die yMax]/double($dbu)}}
     elif ant_gr:
         n = len(set(re.findall(r"Net: (\S+)", ant_gr)))
         rows.append(["Antenna (global-route estimate only)", f"{n} nets" if n else "clean"])
-    if power_w:
-        rows.append(["Power (estimate)", f"{power_w * 1e3:.1f} mW total at {clock_mhz:.0f} MHz (OpenSTA, default activity, "
-                                         "TT corner; SRAM power from the analytical model)"])
+    psum = (f"~{power[0.1] * 1e3:.0f} mW at {clock_mhz:.0f} MHz with every net toggling in 10% of cycles "
+            f"({power[0.05] * 1e3:.0f}–{power[0.2] * 1e3:.0f} mW for 5–20%); TT corner, extracted parasitics, "
+            "SRAM power from the analytical model" if power else "n/a")
+    if power:
+        rows.append(["Power (estimate)", psum])
     rows.append(["GDS", "rtl/chip/sky130/out/pnr/6_final.gds" if done else "not produced"])
 
     res = {
@@ -192,8 +202,7 @@ puts "DIE [expr {{[$die xMax]/double($dbu)}}] [expr {{[$die yMax]/double($dbu)}}
             "final_util_pct": float(area.group(2)) if area else float("nan"),
             "clock_mhz": clock_mhz,
             "timing_summary": timing,
-            "power_summary": (f"{power_w * 1e3:.1f} mW at {clock_mhz:.0f} MHz (estimate, TT corner, default switching activity)"
-                              if power_w else "n/a"),
+            "power_summary": psum, "power_by_activity_w": {str(k): v for k, v in power.items()},
             "route_summary": (f"routes: {route_viol} DRC violations after detailed routing" if route_viol is not None
                               else "see §7.3"),
             "worst_slack_ns": ws, "tns": tns, "wns": wns, "hold_slack_ns": hold, "power_w": power_w,

@@ -8,7 +8,7 @@ module tb_chip;
     logic [31:0] tok_out;
     logic [15:0] pos, dbg_pc;
 `ifdef TB_VM_SRAM
-    mos_chip #(.VM_SRAM(1'b1)) dut (.*);
+    mos_chip #(.VM_SRAM(`TB_VM_SRAM)) dut (.*);
     // VMEM word a, read from the SRAM macro models (byte layout as in sky130/mos_vmem_sram.sv)
     function automatic logic signed [15:0] vmw(longint a);
         longint b = (a < R8) ? 2 * a : a + R8;

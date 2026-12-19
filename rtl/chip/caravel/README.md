@@ -8,7 +8,7 @@ the SkyWater 130 nm harness used by ChipFoundry's chipIgnite / shuttle runs and 
 |---|---|
 | `mos_caravel_core.sv` | the user-project core: `mos_chip` + Wishbone registers + a standalone GPIO interface |
 | `user_project_wrapper.v` | Caravel's fixed wrapper, instantiating the core (port list as in `caravel_user_project`) |
-| `../sky130/config.mk`, `constraint.sdc` | OpenROAD-flow-scripts hardening of the core on `sky130hd` (10 MHz), with VMEM in 3 OpenRAM SRAM macros (`../sky130/mos_vmem_sram.sv`, `macro_place.tcl`) |
+| `../sky130/config.mk`, `constraint.sdc` | OpenROAD-flow-scripts hardening of the core on `sky130hd` (25 MHz), with VMEM in 3 OpenRAM SRAM macros (`../sky130/mos_vmem_sram.sv`, `macro_place.tcl`) |
 | `tb_caravel.sv`, `run_tb_caravel.sh` | core test: tokens over Wishbone (random clock phases) and GPIO, compared with the golden-checked run |
 | `../sky130/out/` | hardened macro: GDS, LEF, netlist, reports (filled by the flow) |
 
@@ -21,9 +21,10 @@ the SkyWater 130 nm harness used by ChipFoundry's chipIgnite / shuttle runs and 
 - **GPIO**, when `io[25]=1`:
   - inputs: token on `io[13:8]`, start pulse on `io[14]`, sequence-reset pulse on `io[15]`
   - outputs: next token on `io[21:16]`, `busy` on `io[22]`, and `io[23]`, which toggles once per token
-- VMEM is in SRAM macros, so each unit step takes two clocks (see `../README.md`). A token takes about 46k clocks
-  (64-token mean), roughly **217 tokens/s at 10 MHz** (logic fed by SRAM read data gets half a
-  clock period, which sets the clock; see `../sky130/constraint.sdc`). MOS-NanoH has a 64-symbol character vocabulary
+- VMEM is in SRAM macros with registered read data, so each unit step takes three clocks (see `../README.md`).
+  A token takes about 69k clocks (64-token mean), roughly **362 tokens/s at 25 MHz** (f_max ≈ 28 MHz, set by the
+  vec-LUT path; see `../sky130/constraint.sdc`). `busy` is high from the clock after a command until it is done, so
+  poll it before the next command. MOS-NanoH has a 64-symbol character vocabulary
   (`experiments/nano/vocab.json`).
 
 Minimal firmware loop (Caravel C):

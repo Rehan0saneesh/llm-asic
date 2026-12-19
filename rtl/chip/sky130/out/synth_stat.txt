@@ -3,102 +3,103 @@
 
 === mos_caravel_core ===
 
-   Number of wires:             179048
-   Number of wire bits:         179257
-   Number of public wires:        7334
-   Number of public wire bits:    7543
+   Number of wires:             179721
+   Number of wire bits:         179930
+   Number of public wires:        7339
+   Number of public wire bits:    7548
    Number of memories:               0
    Number of memory bits:            0
    Number of processes:              0
-   Number of cells:             179053
-     sky130_fd_sc_hd__a2111o_1      19
-     sky130_fd_sc_hd__a2111oi_0    222
-     sky130_fd_sc_hd__a211o_1      457
-     sky130_fd_sc_hd__a211oi_1    2025
-     sky130_fd_sc_hd__a21bo_1      186
-     sky130_fd_sc_hd__a21boi_0     641
-     sky130_fd_sc_hd__a21o_1      1723
-     sky130_fd_sc_hd__a21oi_1    16881
-     sky130_fd_sc_hd__a221o_1      339
-     sky130_fd_sc_hd__a221oi_1    1256
-     sky130_fd_sc_hd__a222oi_1     511
-     sky130_fd_sc_hd__a22o_1       547
-     sky130_fd_sc_hd__a22oi_1     1597
-     sky130_fd_sc_hd__a2bb2o_1       3
-     sky130_fd_sc_hd__a2bb2oi_1    336
-     sky130_fd_sc_hd__a311o_1      258
-     sky130_fd_sc_hd__a311oi_1     976
-     sky130_fd_sc_hd__a31o_1       451
-     sky130_fd_sc_hd__a31oi_1     4064
-     sky130_fd_sc_hd__a32o_1       579
-     sky130_fd_sc_hd__a32oi_1     1040
-     sky130_fd_sc_hd__a41o_1        92
-     sky130_fd_sc_hd__a41oi_1      296
+   Number of cells:             179726
+     sky130_fd_sc_hd__a2111o_1      18
+     sky130_fd_sc_hd__a2111oi_0    223
+     sky130_fd_sc_hd__a211o_1      462
+     sky130_fd_sc_hd__a211oi_1    2064
+     sky130_fd_sc_hd__a21bo_1      195
+     sky130_fd_sc_hd__a21boi_0     647
+     sky130_fd_sc_hd__a21o_1      1742
+     sky130_fd_sc_hd__a21oi_1    17080
+     sky130_fd_sc_hd__a221o_1      323
+     sky130_fd_sc_hd__a221oi_1    1241
+     sky130_fd_sc_hd__a222oi_1     506
+     sky130_fd_sc_hd__a22o_1       633
+     sky130_fd_sc_hd__a22oi_1     1741
+     sky130_fd_sc_hd__a2bb2o_1       5
+     sky130_fd_sc_hd__a2bb2oi_1    338
+     sky130_fd_sc_hd__a311o_1      259
+     sky130_fd_sc_hd__a311oi_1     984
+     sky130_fd_sc_hd__a31o_1       435
+     sky130_fd_sc_hd__a31oi_1     4094
+     sky130_fd_sc_hd__a32o_1       487
+     sky130_fd_sc_hd__a32oi_1      901
+     sky130_fd_sc_hd__a41o_1        89
+     sky130_fd_sc_hd__a41oi_1      290
      sky130_fd_sc_hd__and2_0      1681
-     sky130_fd_sc_hd__and3_1      1509
+     sky130_fd_sc_hd__and3_1      1578
      sky130_fd_sc_hd__and3b_1      180
-     sky130_fd_sc_hd__and4_1       113
-     sky130_fd_sc_hd__and4b_1       21
+     sky130_fd_sc_hd__and4_1       117
+     sky130_fd_sc_hd__and4b_1       25
      sky130_fd_sc_hd__buf_1         16
      sky130_fd_sc_hd__buf_4         73
-     sky130_fd_sc_hd__clkinv_1    3885
+     sky130_fd_sc_hd__clkinv_1    3930
      sky130_fd_sc_hd__conb_1         2
-     sky130_fd_sc_hd__dfrtp_1     2758
+     sky130_fd_sc_hd__dfrtp_1     2759
      sky130_fd_sc_hd__dfstp_2        1
+     sky130_fd_sc_hd__dfxtp_1       16
      sky130_fd_sc_hd__dlclkp_4       1
-     sky130_fd_sc_hd__maj3_1      7085
-     sky130_fd_sc_hd__mux2_1       606
-     sky130_fd_sc_hd__mux2i_1     1333
-     sky130_fd_sc_hd__mux4_2       474
-     sky130_fd_sc_hd__nand2_1    26786
-     sky130_fd_sc_hd__nand2b_1    2726
-     sky130_fd_sc_hd__nand3_1     5150
-     sky130_fd_sc_hd__nand3b_1     412
-     sky130_fd_sc_hd__nand4_1     1472
-     sky130_fd_sc_hd__nand4b_1      39
-     sky130_fd_sc_hd__nand4bb_1     13
-     sky130_fd_sc_hd__nor2_1     16890
-     sky130_fd_sc_hd__nor2b_1     2764
-     sky130_fd_sc_hd__nor3_1      4146
+     sky130_fd_sc_hd__maj3_1      6963
+     sky130_fd_sc_hd__mux2_1       572
+     sky130_fd_sc_hd__mux2i_1     1337
+     sky130_fd_sc_hd__mux4_2       480
+     sky130_fd_sc_hd__nand2_1    27028
+     sky130_fd_sc_hd__nand2b_1    2707
+     sky130_fd_sc_hd__nand3_1     5262
+     sky130_fd_sc_hd__nand3b_1     419
+     sky130_fd_sc_hd__nand4_1     1541
+     sky130_fd_sc_hd__nand4b_1      34
+     sky130_fd_sc_hd__nand4bb_1     14
+     sky130_fd_sc_hd__nor2_1     16858
+     sky130_fd_sc_hd__nor2b_1     2823
+     sky130_fd_sc_hd__nor3_1      4361
      sky130_fd_sc_hd__nor3b_1      488
-     sky130_fd_sc_hd__nor4_1       964
-     sky130_fd_sc_hd__nor4b_1       69
-     sky130_fd_sc_hd__nor4bb_1      30
-     sky130_fd_sc_hd__o2111a_1      13
-     sky130_fd_sc_hd__o2111ai_1    230
-     sky130_fd_sc_hd__o211a_1      171
-     sky130_fd_sc_hd__o211ai_1    2369
-     sky130_fd_sc_hd__o21a_1      1262
-     sky130_fd_sc_hd__o21ai_0    17739
-     sky130_fd_sc_hd__o21ba_1      193
-     sky130_fd_sc_hd__o21bai_1     477
-     sky130_fd_sc_hd__o221a_1      152
-     sky130_fd_sc_hd__o221ai_1    1463
-     sky130_fd_sc_hd__o22a_1       503
-     sky130_fd_sc_hd__o22ai_1     2130
+     sky130_fd_sc_hd__nor4_1      1065
+     sky130_fd_sc_hd__nor4b_1       71
+     sky130_fd_sc_hd__nor4bb_1      26
+     sky130_fd_sc_hd__o2111a_1      15
+     sky130_fd_sc_hd__o2111ai_1    226
+     sky130_fd_sc_hd__o211a_1      152
+     sky130_fd_sc_hd__o211ai_1    2299
+     sky130_fd_sc_hd__o21a_1      1242
+     sky130_fd_sc_hd__o21ai_0    17762
+     sky130_fd_sc_hd__o21ba_1      192
+     sky130_fd_sc_hd__o21bai_1     444
+     sky130_fd_sc_hd__o221a_1      154
+     sky130_fd_sc_hd__o221ai_1    1456
+     sky130_fd_sc_hd__o22a_1       467
+     sky130_fd_sc_hd__o22ai_1     2144
      sky130_fd_sc_hd__o2bb2a_1       1
-     sky130_fd_sc_hd__o2bb2ai_1    195
-     sky130_fd_sc_hd__o311a_1      353
-     sky130_fd_sc_hd__o311ai_0    1137
-     sky130_fd_sc_hd__o31a_1       400
-     sky130_fd_sc_hd__o31ai_1     2012
-     sky130_fd_sc_hd__o32a_1       376
-     sky130_fd_sc_hd__o32ai_1      901
-     sky130_fd_sc_hd__o41a_1        19
-     sky130_fd_sc_hd__o41ai_1      374
-     sky130_fd_sc_hd__or2_0        954
-     sky130_fd_sc_hd__or3_1        912
-     sky130_fd_sc_hd__or3b_1       183
-     sky130_fd_sc_hd__or4_1        192
+     sky130_fd_sc_hd__o2bb2ai_1    199
+     sky130_fd_sc_hd__o311a_1      350
+     sky130_fd_sc_hd__o311ai_0    1144
+     sky130_fd_sc_hd__o31a_1       382
+     sky130_fd_sc_hd__o31ai_1     1956
+     sky130_fd_sc_hd__o32a_1       370
+     sky130_fd_sc_hd__o32ai_1      891
+     sky130_fd_sc_hd__o41a_1        20
+     sky130_fd_sc_hd__o41ai_1      378
+     sky130_fd_sc_hd__or2_0        975
+     sky130_fd_sc_hd__or3_1        945
+     sky130_fd_sc_hd__or3b_1       189
+     sky130_fd_sc_hd__or4_1        183
      sky130_fd_sc_hd__or4b_1        27
-     sky130_fd_sc_hd__xnor2_1    16991
-     sky130_fd_sc_hd__xnor3_1     1213
-     sky130_fd_sc_hd__xor2_1      9152
-     sky130_fd_sc_hd__xor3_1       770
+     sky130_fd_sc_hd__xnor2_1    16834
+     sky130_fd_sc_hd__xnor3_1     1210
+     sky130_fd_sc_hd__xor2_1      9208
+     sky130_fd_sc_hd__xor3_1       723
      sky130_sram_2kbyte_1rw1r_32x512_8      3
 
    Area for cell type \sky130_sram_2kbyte_1rw1r_32x512_8 is unknown!
 
-   Chip area for module '\mos_caravel_core': 1196822.848002
-     of which used for sequential elements: 69042.467200 (5.77%)
+   Chip area for module '\mos_caravel_core': 1197548.544002
+     of which used for sequential elements: 69387.798400 (5.79%)
 

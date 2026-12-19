@@ -5,87 +5,87 @@ Components of this program may be licensed under more restrictive licenses which
 [INFO GPL-0003] SiteSize: 460 2720
 [INFO GPL-0004] CoreAreaLxLy: 20240 21760
 [INFO GPL-0005] CoreAreaUxUy: 2879600 3478880
-[INFO GPL-0006] NumInstances: 301577
-[INFO GPL-0007] NumPlaceInstances: 179029
+[INFO GPL-0006] NumInstances: 302250
+[INFO GPL-0007] NumPlaceInstances: 179702
 [INFO GPL-0008] NumFixedInstances: 120757
 [INFO GPL-0009] NumDummyInstances: 1791
-[INFO GPL-0010] NumNets: 179236
-[INFO GPL-0011] NumPins: 673878
+[INFO GPL-0010] NumNets: 179909
+[INFO GPL-0011] NumPins: 676019
 [INFO GPL-0012] DieAreaLxLy: 0 0
 [INFO GPL-0013] DieAreaUxUy: 2900000 3500000
 [INFO GPL-0014] CoreAreaLxLy: 20240 21760
 [INFO GPL-0015] CoreAreaUxUy: 2879600 3478880
 [INFO GPL-0016] CoreArea: 9885150643200
 [INFO GPL-0017] NonPlaceInstsArea: 1074048848000
-[INFO GPL-0018] PlaceInstsArea: 2540731763200
-[INFO GPL-0019] Util(%): 28.84
-[INFO GPL-0020] StdInstsArea: 2540731763200
+[INFO GPL-0018] PlaceInstsArea: 2546509804800
+[INFO GPL-0019] Util(%): 28.90
+[INFO GPL-0020] StdInstsArea: 2546509804800
 [INFO GPL-0021] MacroInstsArea: 0
-[INFO GPL-0031] FillerInit: NumGCells: 250786
-[INFO GPL-0032] FillerInit: NumGNets: 179236
-[INFO GPL-0033] FillerInit: NumGPins: 673878
+[INFO GPL-0031] FillerInit: NumGCells: 251137
+[INFO GPL-0032] FillerInit: NumGNets: 179909
+[INFO GPL-0033] FillerInit: NumGPins: 676019
 [INFO GPL-0023] TargetDensity: 0.40
-[INFO GPL-0024] AveragePlaceInstArea: 14191732
-[INFO GPL-0025] IdealBinArea: 35479328
-[INFO GPL-0026] IdealBinCnt: 278617
+[INFO GPL-0024] AveragePlaceInstArea: 14170737
+[INFO GPL-0025] IdealBinArea: 35426840
+[INFO GPL-0026] IdealBinCnt: 279029
 [INFO GPL-0027] TotalBinArea: 9885150643200
 [INFO GPL-0028] BinCnt: 512 512
 [INFO GPL-0029] BinSize: 5585 6753
 [INFO GPL-0030] NumBins: 262144
-[NesterovSolve] Iter: 1 overflow: 0.999568 HPWL: 584517009
-[NesterovSolve] Iter: 10 overflow: 0.998167 HPWL: 551245305
-[NesterovSolve] Iter: 20 overflow: 0.997737 HPWL: 552177785
-[NesterovSolve] Iter: 30 overflow: 0.997455 HPWL: 586031128
-[NesterovSolve] Iter: 40 overflow: 0.997342 HPWL: 609024055
-[NesterovSolve] Iter: 50 overflow: 0.997229 HPWL: 629819729
-[NesterovSolve] Iter: 60 overflow: 0.997165 HPWL: 649277086
-[NesterovSolve] Iter: 70 overflow: 0.997131 HPWL: 667467840
-[NesterovSolve] Iter: 80 overflow: 0.996988 HPWL: 685323026
-[NesterovSolve] Iter: 90 overflow: 0.996881 HPWL: 702564290
-[NesterovSolve] Iter: 100 overflow: 0.996747 HPWL: 717825178
-[NesterovSolve] Iter: 110 overflow: 0.996611 HPWL: 730709114
-[NesterovSolve] Iter: 120 overflow: 0.996461 HPWL: 741490683
-[NesterovSolve] Iter: 130 overflow: 0.996293 HPWL: 751422966
-[NesterovSolve] Iter: 140 overflow: 0.996058 HPWL: 763138088
-[NesterovSolve] Iter: 150 overflow: 0.995734 HPWL: 779785501
-[NesterovSolve] Iter: 160 overflow: 0.995169 HPWL: 804354640
-[NesterovSolve] Iter: 170 overflow: 0.994319 HPWL: 838830802
-[NesterovSolve] Iter: 180 overflow: 0.992881 HPWL: 885670343
-[NesterovSolve] Iter: 190 overflow: 0.990615 HPWL: 951151603
-[NesterovSolve] Iter: 200 overflow: 0.987184 HPWL: 1046635792
-[NesterovSolve] Iter: 210 overflow: 0.982537 HPWL: 1183739738
-[NesterovSolve] Iter: 220 overflow: 0.975598 HPWL: 1374194020
-[NesterovSolve] Iter: 230 overflow: 0.966308 HPWL: 1628700141
-[NesterovSolve] Iter: 240 overflow: 0.954079 HPWL: 1980611957
-[NesterovSolve] Iter: 250 overflow: 0.938426 HPWL: 2475451706
-[NesterovSolve] Iter: 260 overflow: 0.922547 HPWL: 3013774679
-[NesterovSolve] Iter: 270 overflow: 0.906312 HPWL: 3575171413
-[NesterovSolve] Iter: 280 overflow: 0.887712 HPWL: 4140014475
-[NesterovSolve] Iter: 290 overflow: 0.863247 HPWL: 4707398024
-[NesterovSolve] Iter: 300 overflow: 0.83467 HPWL: 5253604791
-[NesterovSolve] Iter: 310 overflow: 0.809226 HPWL: 5833344962
-[NesterovSolve] Iter: 320 overflow: 0.783192 HPWL: 6328882655
-[NesterovSolve] Iter: 330 overflow: 0.753644 HPWL: 6737594494
-[NesterovSolve] Iter: 340 overflow: 0.722144 HPWL: 7098924989
-[NesterovSolve] Iter: 350 overflow: 0.690662 HPWL: 7209065598
-[NesterovSolve] Iter: 360 overflow: 0.655291 HPWL: 7118820809
-[NesterovSolve] Iter: 370 overflow: 0.617986 HPWL: 7134533588
-[NesterovSolve] Iter: 380 overflow: 0.58254 HPWL: 7298926246
-[NesterovSolve] Iter: 390 overflow: 0.545555 HPWL: 7384595696
-[NesterovSolve] Iter: 400 overflow: 0.504271 HPWL: 7521877964
-[NesterovSolve] Iter: 410 overflow: 0.455325 HPWL: 7721846587
-[NesterovSolve] Iter: 420 overflow: 0.401036 HPWL: 7965799390
-[NesterovSolve] Iter: 430 overflow: 0.345087 HPWL: 8243693346
-[NesterovSolve] Iter: 440 overflow: 0.307401 HPWL: 8332672368
-[NesterovSolve] Iter: 450 overflow: 0.27637 HPWL: 8370037104
-[NesterovSolve] Iter: 460 overflow: 0.250329 HPWL: 8391855687
-[NesterovSolve] Iter: 470 overflow: 0.227575 HPWL: 8397927374
-[NesterovSolve] Iter: 480 overflow: 0.206365 HPWL: 8402563852
-[NesterovSolve] Iter: 490 overflow: 0.186784 HPWL: 8414835915
-[NesterovSolve] Iter: 500 overflow: 0.169247 HPWL: 8422412994
-[NesterovSolve] Iter: 510 overflow: 0.154181 HPWL: 8379641738
-[NesterovSolve] Iter: 520 overflow: 0.138583 HPWL: 8398663918
-[NesterovSolve] Iter: 530 overflow: 0.123777 HPWL: 8426788154
-[NesterovSolve] Iter: 540 overflow: 0.110422 HPWL: 8455787568
-[NesterovSolve] Iter: 550 overflow: 0.0996821 HPWL: 8488872503
-[NesterovSolve] Finished with Overflow: 0.099682
+[NesterovSolve] Iter: 1 overflow: 0.999545 HPWL: 588100332
+[NesterovSolve] Iter: 10 overflow: 0.997685 HPWL: 589990000
+[NesterovSolve] Iter: 20 overflow: 0.997739 HPWL: 552817536
+[NesterovSolve] Iter: 30 overflow: 0.997222 HPWL: 588951015
+[NesterovSolve] Iter: 40 overflow: 0.997232 HPWL: 611074423
+[NesterovSolve] Iter: 50 overflow: 0.997126 HPWL: 630546255
+[NesterovSolve] Iter: 60 overflow: 0.996982 HPWL: 650513756
+[NesterovSolve] Iter: 70 overflow: 0.99701 HPWL: 668166151
+[NesterovSolve] Iter: 80 overflow: 0.996944 HPWL: 685071498
+[NesterovSolve] Iter: 90 overflow: 0.996849 HPWL: 701260494
+[NesterovSolve] Iter: 100 overflow: 0.996717 HPWL: 715820324
+[NesterovSolve] Iter: 110 overflow: 0.996636 HPWL: 728127866
+[NesterovSolve] Iter: 120 overflow: 0.996501 HPWL: 738354747
+[NesterovSolve] Iter: 130 overflow: 0.996418 HPWL: 748003667
+[NesterovSolve] Iter: 140 overflow: 0.996258 HPWL: 759618114
+[NesterovSolve] Iter: 150 overflow: 0.995938 HPWL: 776106057
+[NesterovSolve] Iter: 160 overflow: 0.995443 HPWL: 800341656
+[NesterovSolve] Iter: 170 overflow: 0.994568 HPWL: 835205717
+[NesterovSolve] Iter: 180 overflow: 0.993144 HPWL: 884078007
+[NesterovSolve] Iter: 190 overflow: 0.990864 HPWL: 952816652
+[NesterovSolve] Iter: 200 overflow: 0.987476 HPWL: 1051200862
+[NesterovSolve] Iter: 210 overflow: 0.982462 HPWL: 1192741785
+[NesterovSolve] Iter: 220 overflow: 0.975377 HPWL: 1389554068
+[NesterovSolve] Iter: 230 overflow: 0.96561 HPWL: 1649904877
+[NesterovSolve] Iter: 240 overflow: 0.952307 HPWL: 2015333928
+[NesterovSolve] Iter: 250 overflow: 0.93698 HPWL: 2493941128
+[NesterovSolve] Iter: 260 overflow: 0.921991 HPWL: 3035009841
+[NesterovSolve] Iter: 270 overflow: 0.905849 HPWL: 3593312853
+[NesterovSolve] Iter: 280 overflow: 0.887006 HPWL: 4152895506
+[NesterovSolve] Iter: 290 overflow: 0.863112 HPWL: 4733816396
+[NesterovSolve] Iter: 300 overflow: 0.836027 HPWL: 5303728831
+[NesterovSolve] Iter: 310 overflow: 0.807672 HPWL: 5893807615
+[NesterovSolve] Iter: 320 overflow: 0.782784 HPWL: 6388768259
+[NesterovSolve] Iter: 330 overflow: 0.754331 HPWL: 6819737800
+[NesterovSolve] Iter: 340 overflow: 0.722538 HPWL: 7186273966
+[NesterovSolve] Iter: 350 overflow: 0.692253 HPWL: 7309421880
+[NesterovSolve] Iter: 360 overflow: 0.659813 HPWL: 7144327003
+[NesterovSolve] Iter: 370 overflow: 0.620649 HPWL: 7254705766
+[NesterovSolve] Iter: 380 overflow: 0.584661 HPWL: 7357441896
+[NesterovSolve] Iter: 390 overflow: 0.545817 HPWL: 7419397578
+[NesterovSolve] Iter: 400 overflow: 0.506331 HPWL: 7603812430
+[NesterovSolve] Iter: 410 overflow: 0.458035 HPWL: 7777184322
+[NesterovSolve] Iter: 420 overflow: 0.403535 HPWL: 8008727457
+[NesterovSolve] Iter: 430 overflow: 0.348442 HPWL: 8275330102
+[NesterovSolve] Iter: 440 overflow: 0.310349 HPWL: 8391486128
+[NesterovSolve] Iter: 450 overflow: 0.278812 HPWL: 8446481556
+[NesterovSolve] Iter: 460 overflow: 0.251745 HPWL: 8477118973
+[NesterovSolve] Iter: 470 overflow: 0.228622 HPWL: 8492212453
+[NesterovSolve] Iter: 480 overflow: 0.207396 HPWL: 8500731491
+[NesterovSolve] Iter: 490 overflow: 0.187796 HPWL: 8512921936
+[NesterovSolve] Iter: 500 overflow: 0.169979 HPWL: 8515901922
+[NesterovSolve] Iter: 510 overflow: 0.154828 HPWL: 8463430716
+[NesterovSolve] Iter: 520 overflow: 0.138839 HPWL: 8479034793
+[NesterovSolve] Iter: 530 overflow: 0.124169 HPWL: 8506326251
+[NesterovSolve] Iter: 540 overflow: 0.110782 HPWL: 8536931259
+[NesterovSolve] Iter: 550 overflow: 0.099916 HPWL: 8570815657
+[NesterovSolve] Finished with Overflow: 0.099916

@@ -135,9 +135,12 @@ R = json.load(open(os.path.join(HERE, "pnr_results.json")))
 SR = R["sram"]
 OLD = R["flop"]
 H366 = R["h366k_sram"]
-CLK_TOK = 45989          # s98k, SRAM VMEM, mean over 64 tokens (sim_chip.py --sram --ntok 64)
+CLK_TOK = 68984          # s98k, SRAM VMEM, 3-clock step (VM_SRAM = 2), mean over 64 tokens (sim_chip.py --sram)
+CLK_TOK_2 = 45989        # s98k, SRAM VMEM, 2-clock step (VM_SRAM = 1, the first layout), mean over 64 tokens
 CLK_TOK_FLOP = 22994     # s98k, flop VMEM, mean over 64 tokens
-TPS = 10e6 / CLK_TOK
+MHZ = SR["clock_mhz"]
+TPS = MHZ * 1e6 / CLK_TOK
+TPS_2 = 10e6 / CLK_TOK_2  # the first layout: 2-clock step at 10 MHz
 
 # chart palette (dataviz reference palette, light mode, validated): slot 1 blue, slot 2 orange; ink colors
 C_BLUE, C_ORANGE = "#257de0", "#f47230"
@@ -209,41 +212,34 @@ def fig_floorplan():
 
 
 def fig_timing():
-    """Two-clock unit step: clk, ph, gclk, SRAM read/write events."""
-    fig, ax = plt.subplots(figsize=(6.8, 2.9), dpi=200)
+    """Three-clock unit step (VM_SRAM = 2): clk, gclk, SRAM read/write events."""
+    fig, ax = plt.subplots(figsize=(6.8, 2.6), dpi=200)
     T = 1.0
-    t0, n = 0.0, 4
-    rows = {"clk": 3.0, "ph": 2.0, "gclk": 1.0}
+    n = 4
+    rows = {"clk": 2.0, "gclk": 1.0}
     for name, yb in rows.items():
         xs, ys = [], []
         for k in range(n):
-            t = t0 + k * T
-            if name == "clk":
-                v = [1, 0]
-                seg = [(t, t + T / 2), (t + T / 2, t + T)]
-            elif name == "ph":
-                v = [k % 2, k % 2]
-                seg = [(t, t + T / 2), (t + T / 2, t + T)]
-            else:
-                v = [k % 2 == 0, 0]          # gclk high only in the first half of cycles that start a step
-                seg = [(t, t + T / 2), (t + T / 2, t + T)]
-            for (a, b), vv in zip(seg, v):
+            t = k * T
+            v = [1, 0] if name == "clk" else [k % 3 == 0, 0]   # gclk: first half of the cycle that starts a step
+            for (a, b), vv in zip([(t, t + T / 2), (t + T / 2, t + T)], v):
                 xs += [a, b]; ys += [yb + 0.6 * vv, yb + 0.6 * vv]
-        ax.plot(xs, ys, color=C_INK, linewidth=1.4, drawstyle="steps-post" if False else "default")
+        ax.plot(xs, ys, color=C_INK, linewidth=1.4)
         ax.text(-0.12, yb + 0.3, name, ha="right", va="center", color=C_INK, fontsize=9)
     for k in range(n):
-        ax.text(k + 0.5, 3.85, "A" if k % 2 == 0 else "B", ha="center", color=C_INK2, fontsize=9, fontweight="bold")
+        ax.text(k + 0.5, 2.85, "ABCA"[k], ha="center", color=C_INK2, fontsize=9, fontweight="bold")
         ax.axvline(k, color=C_GRID, linewidth=0.8, zorder=0)
     ax.axvline(n, color=C_GRID, linewidth=0.8, zorder=0)
     ev = [(1, -0.55, "SRAM latches\nread address", C_BLUE), (1.5, 0.1, "read data\nvalid", C_BLUE),
-          (2, -0.55, "units update;\nSRAM latches write", C_ORANGE), (2.5, 0.1, "array\nwritten", C_ORANGE)]
+          (2, -0.55, "read data\nregistered", C_BLUE),
+          (3, 0.1, "units update;\nSRAM latches write", C_ORANGE), (3.5, -0.55, "array\nwritten", C_ORANGE)]
     for x, ty, lab, c in ev:
         ax.annotate(lab, xy=(x, 0.97), xytext=(x, ty), ha="center", va="bottom", fontsize=7, color=C_INK,
                     bbox=dict(boxstyle="square,pad=0.15", fc="white", ec="none"),
                     arrowprops=dict(arrowstyle="->", color=c, linewidth=1.2))
-    ax.annotate("", xy=(0, -0.95), xytext=(2, -0.95), arrowprops=dict(arrowstyle="<->", color=C_INK2, linewidth=0.8))
-    ax.text(1.0, -1.25, "one unit step (2 clk cycles)", ha="center", color=C_INK2, fontsize=8)
-    ax.set_xlim(-0.6, n + 0.05); ax.set_ylim(-1.4, 4.1)
+    ax.annotate("", xy=(0, -0.95), xytext=(3, -0.95), arrowprops=dict(arrowstyle="<->", color=C_INK2, linewidth=0.8))
+    ax.text(1.5, -1.25, "one unit step (3 clk cycles)", ha="center", color=C_INK2, fontsize=8)
+    ax.set_xlim(-0.6, n + 0.05); ax.set_ylim(-1.4, 3.1)
     ax.axis("off")
     fig.tight_layout()
     p = os.path.join(FIG, "timing.png")
@@ -340,7 +336,9 @@ def build():
         "fine-tuning (§5). The 366k model is archived for a larger die.",
         f"<b>SKY130 layout (new in this revision)</b>: VMEM in 3 OpenRAM SRAM macros instead of flip-flops, and the "
         f"weight ROM split into 48 separately synthesized banks, which is what made global routing close (§7.3). "
-        f"The RTL stays bit-exact, the Caravel host interface is tested, and place-and-route {sr['status_short']}.",
+        f"The RTL stays bit-exact, the Caravel host interface is tested, and place-and-route {sr['status_short']}. "
+        f"Newest: the SRAM read data is registered (a 3-clock unit step), which lifts the clock from 10 to "
+        f"{MHZ:.0f} MHz; the layout was redone and closes timing at {MHZ:.0f} MHz (§4, §7.3).",
     ])
     H3("Headline numbers, MOS-NanoH on SKY130")
     T([["Metric", "Value"],
@@ -351,7 +349,8 @@ def build():
        ["Standard-cell area", f"{sr['synth_cell_area_mm2']:.2f} mm² after synthesis; {sr['final_cell_area_mm2']:.2f} mm² "
                               f"after P&R ({sr['final_util_pct']:.0f}% of the core incl. macros; spread out for routing)"],
        ["Clock", f"{sr['clock_mhz']:.0f} MHz target ({sr['timing_summary']})"],
-       ["Throughput", f"~{CLK_TOK / 1000:.1f}k clocks/token (64-token mean) → <b>~{TPS:.0f} tokens/s at 10 MHz</b>"],
+       ["Throughput", f"~{CLK_TOK / 1000:.1f}k clocks/token (64-token mean) → <b>~{TPS:.0f} tokens/s at {MHZ:.0f} MHz</b> "
+                      f"(first layout: ~{TPS_2:.0f} tokens/s at 10 MHz)"],
        ["Power (estimate)", sr["power_summary"]],
        ["Routing", sr["route_summary"]],
        ["Quality", "chip loss 0.790 nats/char vs 0.747 for its float weights; 88.7% top-1 agreement with float "
@@ -363,11 +362,14 @@ def build():
         "typical corner exists. Clock the chip conservatively; Caravel's clock is programmable.",
         "The layout here is made with OpenROAD-flow-scripts. The submission itself has to be re-hardened in "
         "ChipFoundry's LibreLane flow and pass their precheck (DRC/LVS); that has not been run.",
-        "<b>Antennas are not clean</b>: 677 nets violate antenna ratios on the routed wires (ORFS only checked the "
-        "global routes, which showed 8). LibreLane's diode insertion and antenna repair must clear them before submission.",
-        "Speed: with SRAM VMEM each unit step takes two clocks and logic fed by read data gets half a clock, which "
-        f"sets the clock at 10 MHz (~{TPS:.0f} tokens/s). Registering the read data (three clocks per step) would allow "
-        "roughly 25–30 MHz, about twice the token rate (estimate).",
+        "<b>Antennas are not clean</b>: 452 nets violate antenna ratios on the routed wires of the current layout "
+        "(ORFS only checks the global routes). LibreLane's diode insertion and antenna repair must clear them before "
+        "submission.",
+        f"Speed (improved in this revision): the SRAM read data is now registered, so a unit step takes three "
+        f"clocks but logic fed by read data gets a full clock instead of half. The clock went from 10 to {MHZ:.0f} MHz "
+        f"(f_max ≈ 28 MHz, set by the vec-LUT path), {TPS_2:.0f} → <b>{TPS:.0f} tokens/s</b>.",
+        "Power numbers are estimates with an assumed switching activity; the earlier write-up's 2.9 mW came from "
+        "OpenSTA's default activity, which left the logic almost idle, and understated power by ~2.5× (§9).",
         "Model quality evidence is small: MOS-NanoH is a toy (and the 98k version is weaker than the 366k one); "
         "Nemotron on the integer chip was checked on 8 tokens.",
         "2 nm needs a foundry partner and NDA PDK; this repository can only deliver the RTL hand-off package.",
@@ -461,16 +463,20 @@ def build():
     B([
         "<b>VM_SRAM = 0</b> (generic, Nemotron simulation): flip-flop arrays with a combinational read. One unit step "
         "per clock.",
-        "<b>VM_SRAM = 1</b> (SKY130/Caravel): synchronous OpenRAM macros, which only return data one clock edge after "
-        "the address is latched. Instead of rewriting six units for a read latency, the sequencer and units run on a "
-        "gated clock <font name='DVM'>gclk</font> that passes every second clock edge, so one unit step spans two "
-        "clocks (Figure 2). The unit RTL is unchanged and the results are bit-identical; the clock count per token "
-        "doubles.",
+        "<b>VM_SRAM = 1</b> (the first SKY130 layout): synchronous OpenRAM macros, which only return data one clock "
+        "edge after the address is latched. Instead of rewriting six units for a read latency, the sequencer and "
+        "units run on a gated clock <font name='DVM'>gclk</font> that passes every second clock edge, so one unit "
+        "step spans two clocks. The unit RTL is unchanged and the results are bit-identical; the clock count per "
+        "token doubles. But OpenRAM drives read data after the falling edge, so logic fed by it gets half a clock.",
+        "<b>VM_SRAM = 2</b> (current SKY130/Caravel build): the same with a third cycle. The read data is registered "
+        "at the end of cycle B and the units use it in cycle C, a full clock (Figure 2). 1.5× the clocks of "
+        "VM_SRAM = 1 per token, but a 2.5× faster clock.",
     ])
-    FIGURE(f_tim, 165, "Figure 2. One unit step in VM_SRAM mode. Cycle A: the read address (from unit registers) "
-           "settles and the SRAM read port latches it at the end of A. Cycle B: read data is valid; the units "
-           "update at the end of B, and the SRAM write port latches the write in the same edge. The array is written "
-           "at the falling edge in the next A, before the next read is latched, so no forwarding is needed.")
+    FIGURE(f_tim, 165, "Figure 2. One unit step with VM_SRAM = 2. Cycle A: the read address (from unit registers) "
+           "settles and the SRAM read port latches it at the end of A. Cycle B: the macro drives the read data after "
+           "the falling edge, and a register captures it at the end of B. Cycle C: the units compute from the "
+           "registered data and update at the end of C, where the SRAM write port also latches the write. The array "
+           "is written at the falling edge in the next A, before the next read is latched, so no forwarding is needed.")
     P("Details that make the scheme work:")
     B([
         "<b>Byte-packed layout:</b> 16-bit word a < R8 lives at byte 2a, 8-bit word a ≥ R8 at byte a + R8; row = byte "
@@ -480,14 +486,17 @@ def build():
         "<b>Port use:</b> port 1 (read-only) serves reads, port 0 serves writes. The two never touch the array on the "
         "same edge.",
         "<b>Host interface:</b> start / sequence-reset pulses and the token are held in full-rate registers until the "
-        "next gclk edge; <font name='DVM'>done</font> is reported for one clock. The Caravel wrapper is unchanged.",
+        "next gclk edge, and <font name='DVM'>busy</font> is high while one is held (without that, a host polling "
+        "busy right after a command could see 'idle' and send the next command too early: the 3-clock step exposed "
+        "this as a lost token in simulation); <font name='DVM'>done</font> is reported for one clock.",
         "<b>Clock gate:</b> <font name='DVM'>mos_icg</font> is the SKY130 integrated clock-gating cell "
         "(<font name='DVM'>sky130_fd_sc_hd__dlclkp_4</font>) in synthesis and a latch + AND in simulation.",
-        "<b>Timing constraints:</b> gclk is declared as a generated clock (edges 1, 2, 5 of the clock), so "
-        "unit-to-unit paths get two periods and the read address one period. Read data gets only <b>half a period</b>: "
-        "OpenRAM drives dout after the falling edge in cycle B, and it must reach the units and the write port by "
-        "the end of B. Write-port paths launched by gclk get two periods via a multicycle constraint (the write "
-        "port is held off in cycle A).",
+        "<b>Timing constraints</b> (<font name='DVM'>constraint.sdc</font>): gclk is a generated clock (edges 1, 2, 7 "
+        "of the clock), so unit-to-unit paths get three periods and the read address one period. The macro output "
+        "gets half a period, but only to the read register (macro select and byte multiplexer); from the register "
+        "to the units and the write port is a full period. Write-port paths launched by gclk get three periods via "
+        "a multicycle constraint (the write port is held off in A and B). With VM_SRAM = 1 the read data itself "
+        "had only half a period to reach the units and the write port, which set the first layout's clock.",
     ])
 
     # ---- 5 models
@@ -502,7 +511,7 @@ def build():
        ["VMEM", "3,786 words (5,066 bytes)", "25.26 M words (50.5 MB)"],
        ["Activations", "int8 (A8)", "int16 everywhere (A16), per-layer residual scale"],
        ["MAC lanes", "8", "64"],
-       ["Clocks per token (64-token mean)", f"~{CLK_TOK_FLOP / 1000:.1f}k (flop VMEM) / ~{CLK_TOK / 1000:.1f}k (SRAM VMEM)",
+       ["Clocks per token (64-token mean)", f"~{CLK_TOK_FLOP / 1000:.1f}k (flop VMEM) / ~{CLK_TOK / 1000:.1f}k (SRAM VMEM, 3-clock step)",
         "~92 M with one engine"],
        ["ROM implementation", "case statements in 48 banks of 256 words → standard cells",
         "behavioral DPI macro reading the ROM image"]],
@@ -548,11 +557,13 @@ def build():
        ["Float reference vs Hugging Face NemotronH (random MOS-NanoH)", "max relative error 7.8e-7"],
        ["<b>RTL vs golden, s98k (QAT), flop VMEM, 64 tokens</b>", "<b>bit-exact</b> (120 VMEM snapshots, 64/64 "
                                                        f"checksums, 0 token mismatches); {CLK_TOK_FLOP:,} clocks/token"],
-       ["<b>RTL vs golden, s98k (QAT), SRAM VMEM, 48-bank weight ROM, 64 tokens</b>",
+       ["<b>RTL vs golden, s98k (QAT), SRAM VMEM with registered read (3-clock step), 48-bank weight ROM, 64 tokens</b>",
         f"<b>bit-exact</b> (same checks; VMEM read out of the SRAM models); {CLK_TOK:,} clocks/token. The ROM "
         "source is byte-identical to the synthesized one"],
-       ["<b>Caravel core (Wishbone at random clock phases + GPIO), s98k, SRAM VMEM</b>",
-        "<b>16/16 tokens</b> identical to the golden-checked run (<font name='DVM'>caravel/run_tb_caravel.sh</font>)"],
+       ["RTL vs golden, s98k, SRAM VMEM with the 2-clock step of the first layout (16 tokens)",
+        f"bit-exact; {CLK_TOK_2:,} clocks/token (64-token mean)"],
+       ["<b>Caravel core (Wishbone at random clock phases + GPIO), s98k, 3-clock step</b>",
+        "<b>64/64 tokens</b> identical to the golden-checked run (<font name='DVM'>caravel/run_tb_caravel.sh</font>)"],
        ["Banked vs monolithic weight ROM (12 and 48 banks)", "bit-exact"],
        ["h366k: flop and SRAM VMEM 64 tokens, Caravel 64/64, A16 + per-layer residual, DPI ROMs",
         "bit-exact (earlier revision)"],
@@ -605,7 +616,9 @@ def build():
         "<b>RTL:</b> §4 (two-clock step). <b>Clock:</b> first targeted at 20 MHz, which failed after placement by "
         "9.5 ns: logic fed by SRAM read data only gets half a period (25 ns), and the worst such path (vec unit, "
         "through the LUT ROM to the write port) needs ~34.5 ns. Retargeted to <b>10 MHz</b>: half a period is 50 ns, "
-        "leaving ~15 ns for the SRAM's real access time, which the analytical model does not capture.",
+        "leaving ~15 ns for the SRAM's real access time, which the analytical model does not capture. That was "
+        f"the first routed layout (§7.3, run G). The current build registers the read data (§4, VM_SRAM = 2) and "
+        f"runs at <b>{MHZ:.0f} MHz</b> (§7.4).",
     ])
     FIGURE(f_area, 160, "Figure 3. Silicon area after synthesis (before placement buffering). Moving VMEM into SRAM "
            "removes 2.9 mm² of flip-flops and multiplexers; the 98k model takes the standard cells from 1.58 to "
@@ -652,7 +665,7 @@ def build():
       "re-spread after resizing) and in <font name='DVM'>gen_chip.py</font> (bank size 256 words). The design uses "
       "about a quarter of the core: for a model-on-silicon chip in standard-cell ROM, wires, not cells, limit how "
       "many weights fit.")
-    P("<b>Post-route repair.</b> The final report extracts the real wire parasitics (OpenRCX). On the routed wires, "
+    P("<b>Post-route repair (run G, the first layout).</b> The final report extracts the real wire parasitics (OpenRCX). On the routed wires, "
       "86 drivers of long ROM bank-select and address nets (0.7–0.95 mm, fanout ~20) were over the 1.5 ns slew "
       "limit (1,233 pins, worst 2.37 ns) and 86 over max capacitance. The flow's own repair works from placement and "
       "global-route estimates, which put these nets' wire capacitance 2.5–3× below extraction: coupling between "
@@ -667,7 +680,14 @@ def build():
       "met1 and met3. Diodes added after routing did not help: the router connected them through met3, and a diode "
       "only protects the wire it is connected to at or below its own layer. Antenna repair is therefore left to the "
       "submission flow (LibreLane hardening, §10), which inserts diodes before routing; see §9.")
-    H2("7.4  Results (98k model, SRAM VMEM, banked ROM)")
+    P(f"<b>Run H: registered read data, {MHZ:.0f} MHz (the current layout).</b> The same settings with the "
+      "three-clock step (§4, VM_SRAM = 2) and a 40 ns clock. Synthesis is unchanged in size (1.20 mm²). Placement "
+      "met timing with +3.5 ns and clock-tree synthesis with +2.5 ns; the critical path is now the SRAM read "
+      "register through the vec unit's LUT ROM to the SRAM write port (~35 ns in one clock), so f_max is about "
+      "28 MHz. Detailed routing converged like run G (230,428 → 21,373 → 1,487 → 97 → 15 → 0 in 23 iterations). "
+      "No post-route repair was run on this layout, so its slew and antenna counts are the flow's own "
+      "(table below); the post_route_eco.tcl rounds of run G would apply unchanged.")
+    H2("7.4  Results (98k model, SRAM VMEM with registered read, banked ROM; run H)")
     T([["Stage", "Result"]] + [[k, v] for k, v in sr["table"]], [0.22, 0.78])
     FIGURE(f_fp, 115, "Figure 4. Final placement: the three SRAM macros (orange) and standard-cell area density "
            "(blue: fraction of each 40 × 40 µm bin covered by cells).")
@@ -687,8 +707,8 @@ def build():
        ["Host interface 2", "standalone GPIO mode (io[25] = 1): token in on io[13:8], start io[14], reset io[15]; "
                             "next token on io[21:16], busy io[22], done toggles on io[23]"],
        ["Interrupt", "irq[0] = done"],
-       ["Throughput", f"~{CLK_TOK / 1000:.1f}k clocks/token: ~{TPS:.0f} tokens/s at 10 MHz (Caravel's clock is "
-                      "programmable; slower always works)"],
+       ["Throughput", f"~{CLK_TOK / 1000:.1f}k clocks/token: ~{TPS:.0f} tokens/s at {MHZ:.0f} MHz (Caravel's clock "
+                      "is programmable; slower always works)"],
        ["Power", sr["power_summary"]],
        ["State reset", "sequence reset clears all of VMEM (3,786 steps) and the position counter; the SRAM is "
                        "undefined at power-up, so firmware must issue a sequence reset first"]],
@@ -791,18 +811,23 @@ ISSUES = [
              "and temperature is unverified here)",
      "Check ChipFoundry's current recommendation and measured data for SRAM macros. Mitigation in the design: VMEM is behind one "
      "module (mos_vmem_sram), so swapping the macro is local"),
-    ("High", "The ORFS layout has 677 antenna-violating nets (790 gate pins) on the routed wires; the flow's "
-             "global-route check reported only 8. Post-route diodes were connected through met3 and did not help",
+    ("High", "The ORFS layout has 452 antenna-violating nets (491 gate pins) on the routed wires (the first "
+             "layout: 430, and 677 after its post-route repair); the flow checks only the global routes. "
+             "Post-route diodes were connected through met3 and did not help",
      "Antenna damage is a yield risk, so this must be clean before submission: re-harden in LibreLane with its "
      "diode insertion and antenna repair and check with its sign-off antenna step"),
     ("Medium", "Only the typical standard-cell corner is analysed by this ORFS platform",
      "Run multi-corner (SS/FF, temperature) STA in the submission flow"),
-    ("Medium", "Speed: two clocks per unit step (~46k clocks/token), and logic fed by SRAM read data gets only "
-               "half a clock (OpenRAM drives data after the falling edge), so the clock is 10 MHz: ~217 tokens/s",
-     "Register the read data (a third cycle per step, but full-period paths), then pipeline the vec-LUT and SSM "
-     "paths. Estimate: ~25–30 MHz, about 2× the token rate"),
-    ("Medium", "The SSM state update is a ~71 ns single-cycle chain (4 multipliers + 3 barrel shifters)",
-     "Limits unit-step rate to ~14 MHz; a pipeline register would raise it"),
+    ("Low", "Speed: the clock is now limited by the vec-LUT path (SRAM read register → LUT ROM → write port, ~35 ns "
+            "in one clock), f_max ≈ 28 MHz. (The first layout's half-clock read path, which held it at 10 MHz, "
+            "is fixed by the registered read data.)",
+     "Pipelining the vec LUT (a fourth cycle per step only for LUT ops) would be next; the SSM chain (~71 ns) "
+     "now has three clocks and is not critical below ~40 MHz"),
+    ("Medium", "Power is an estimate with an assumed uniform switching activity (5–20% of nets toggle per clock). "
+               "The earlier write-up's 2.9 mW used OpenSTA's default activity, which barely propagates through the "
+               "gated clock and left the logic at ~0; recomputed for that layout at 10% activity it is ~7 mW",
+     "Measure activity from a gate-level simulation (VCD/SAIF of the sim_chip.py vectors) in the submission flow; "
+     "power.tcl reports the 5/10/20% points meanwhile"),
     ("Medium", "No gate-level or post-layout simulation yet; simulation uses a delay-free SRAM model",
      "Run the sim_chip.py vectors on the netlist with SDF in the submission flow"),
     ("Medium", "The Caravel user_project_wrapper has not been hardened; the macro is the core only",
@@ -817,10 +842,11 @@ ISSUES = [
      "Acceptable for an architecture demonstrator; a longer QAT run or a wider model on a bigger die would help"),
     ("Medium", "Model quality evidence is small (MOS-NanoH toys; Nemotron 8 tokens golden, 2 tokens RTL)",
      "A real benchmark needs a GPU machine (the golden executor runs ~1 min/token on CPU)"),
-    ("Low", "45 pins remain over the 1.5 ns max-slew limit and 1 over max capacitance after the post-route repair "
-            "(was 1,233 / 86). Setup slack is +23 ns, so function at 10 MHz is not affected",
-     "Another post_route_eco.tcl round, or LibreLane's repair; the slew limit mainly keeps the timing models "
-     "in their characterized range"),
+    ("Medium", "1,209 pins over the 1.5 ns max-slew limit and 51 over max capacitance on the extracted wires of "
+               "the current layout (long ROM bank-select / address nets). Setup slack is +4.1 ns at 25 MHz with "
+               "these slews included, but they are outside the cells' characterized range",
+     "post_route_eco.tcl took the first layout from 1,233 / 86 to 45 / 1 in two rounds (~95 min each); run it "
+     "on this layout, or leave it to LibreLane's repair"),
     ("Low", "VMEM is undefined at power-up", "Firmware must issue a sequence reset before the first token"),
     ("Low", "GPIO mode carries 6-bit tokens", "Enough for the 64-symbol vocabulary; Wishbone carries 32 bits"),
     ("Low", "Greedy decoding only", "Sampling (top-k + LFSR) is specified but not built"),

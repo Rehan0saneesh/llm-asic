@@ -5,9 +5,9 @@ current_design mos_caravel_core
 ###############################################################################
 # Timing Constraints
 ###############################################################################
-create_clock -name clk -period 100.0000 [get_ports {wb_clk_i}]
+create_clock -name clk -period 40.0000 [get_ports {wb_clk_i}]
 set_propagated_clock [get_clocks {clk}]
-create_generated_clock -name gclk -source [get_ports {wb_clk_i}] -edges {1 2 5} [get_pins {u_chip.g_ph.u_icg.u_cg/GCLK}]
+create_generated_clock -name gclk -source [get_ports {wb_clk_i}] -edges {1 2 7} [get_pins {u_chip.g_ph.u_icg.u_cg/GCLK}]
 set_propagated_clock [get_clocks {gclk}]
 set_input_delay 8.0000 -clock [get_clocks {clk}] -add_delay [get_ports {io_in[0]}]
 set_input_delay 8.0000 -clock [get_clocks {clk}] -add_delay [get_ports {io_in[10]}]
@@ -370,7 +370,7 @@ set_multicycle_path -hold\
            [get_pins {u_chip.g_vm.u_vm.g_m[2].u_ram/wmask0[0]}]\
            [get_pins {u_chip.g_vm.u_vm.g_m[2].u_ram/wmask0[1]}]\
            [get_pins {u_chip.g_vm.u_vm.g_m[2].u_ram/wmask0[2]}]\
-           [get_pins {u_chip.g_vm.u_vm.g_m[2].u_ram/wmask0[3]}]] 1
+           [get_pins {u_chip.g_vm.u_vm.g_m[2].u_ram/wmask0[3]}]] 2
 set_multicycle_path -setup\
     -from [get_clocks {gclk}]\
     -to [list [get_pins {u_chip.g_vm.u_vm.g_m[0].u_ram/addr0[0]}]\
@@ -510,7 +510,7 @@ set_multicycle_path -setup\
            [get_pins {u_chip.g_vm.u_vm.g_m[2].u_ram/wmask0[0]}]\
            [get_pins {u_chip.g_vm.u_vm.g_m[2].u_ram/wmask0[1]}]\
            [get_pins {u_chip.g_vm.u_vm.g_m[2].u_ram/wmask0[2]}]\
-           [get_pins {u_chip.g_vm.u_vm.g_m[2].u_ram/wmask0[3]}]] 2
+           [get_pins {u_chip.g_vm.u_vm.g_m[2].u_ram/wmask0[3]}]] 3
 ###############################################################################
 # Environment
 ###############################################################################

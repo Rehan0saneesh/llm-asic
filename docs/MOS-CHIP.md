@@ -36,7 +36,7 @@ scales from calibration with `mos/chip/fpref.py`, the float reference, which mat
 | VMEM | 3,786 words (5,066 bytes) | 25.26 M words (50.5 MB: SSM states, conv history, 4k-slot KV) |
 | Activations | int8 (A8) | int16 everywhere (A16), per-layer residual scale |
 | MAC lanes | 8 | 64 |
-| Cycles per token (64-token mean) | 23.0k flop VMEM / 46.0k SRAM VMEM (≈ 217 tokens/s at 10 MHz) | ~92 M with one engine (a real chip replicates engines; see §4) |
+| Cycles per token (64-token mean) | 23.0k flop VMEM / 69.0k SRAM VMEM, 3-clock step (≈ 362 tokens/s at 25 MHz; the first layout: 46.0k, 2-clock step, ≈ 217 tokens/s at 10 MHz) | ~92 M with one engine (a real chip replicates engines; see §4) |
 | ROM implementation | case statements, weight ROM in 48 banks of 256 words → standard cells | behavioral DPI macro reading the ROM image (`dpi/mos_rom_dpi.cpp`) |
 
 ## 2. Verification
@@ -44,7 +44,7 @@ scales from calibration with `mos/chip/fpref.py`, the float reference, which mat
 |---|---|
 | float reference vs HF NemotronH (random MOS-NanoH) | max rel. error 7.8e-7 |
 | RTL vs golden, MOS-NanoH A8 (64–96 tokens, 2–3 KV wraps) | **bit-exact**: whole VMEM after every instruction of the first tokens, VMEM checksum every token, every output |
-| RTL vs golden, s98k QAT, flop and SRAM VMEM, 48-bank weight ROM (64 tokens); Caravel core 16/16 | **bit-exact** |
+| RTL vs golden, s98k QAT, flop and SRAM VMEM (2- and 3-clock step), 48-bank weight ROM (64 tokens); Caravel core 64/64 | **bit-exact** |
 | RTL vs golden, MOS-NanoH A16 + per-layer residual (all units and flags) | **bit-exact** |
 | RTL with the large-model DPI ROMs, MOS-NanoH | **bit-exact** |
 | **RTL vs golden, Nemotron 3 Nano, real weights from the SD card**, 2 tokens × 92 M cycles | **bit-exact**: the 25.3 M-word VMEM is identical after token 0, and both checksums and tokens match |
@@ -125,7 +125,8 @@ laptop.
 - This repo can't do any of that without the PDK. ASAP7 remains the open predictive stand-in.
 
 ## 5. SKY130 place and route
-ORFS `19326a2`, OpenROAD 2.0-12381, sky130_fd_sc_hd, die 2.90 × 3.50 mm (Caravel user area), 10 MHz.
+ORFS `19326a2`, OpenROAD 2.0-12381, sky130_fd_sc_hd, die 2.90 × 3.50 mm (Caravel user area). The first routed
+layout (run G, §5.2) ran at 10 MHz; the current one (run H, §5.3) at 25 MHz.
 Driver: `rtl/chip/sky130/run_pnr_full.sh` from the committed netlist `rtl/chip/sky130/out/1_synth.v`.
 
 ### 5.1 History: what did not route
@@ -141,7 +142,7 @@ cluster whose local wire density SKY130's five metal layers cannot carry. The fi
 and **banking the ROM** (`gen_chip.py banked_rom`, default 256-word banks, bit-exact). Total HPWL is only
 ~6–7.5 m in every s98k run, so the problem was local.
 
-### 5.2 The routed build: s98k, SRAM VMEM, 48 ROM banks
+### 5.2 The first routed build (run G): s98k, SRAM VMEM with a 2-clock step, 48 ROM banks
 Settings (now the `config.mk` / script defaults): PLACE_DENSITY 0.40, routability-driven off, incremental re-spread
 after resizing (on by default, density 0.40), global-route layer adjustment 0.10 with met1 0.30 / met2 0.20
 (`fastroute.tcl`), cell padding 3 sites per side (global and detailed placement).
@@ -156,7 +157,7 @@ after resizing (on by default, density 0.40), global-route layer adjustment 0.10
 | Post-route repair | `post_route_eco.tcl`, 2 rounds on the RCX-extracted violators: 291 buffers on 275 nets, 27 resizes, 775 diodes; re-routed to 0 DRC |
 | Timing (TT, 10 MHz) | setup worst slack +23.02 ns, TNS 0; hold +0.18 ns |
 | Electrical | max slew / cap / fanout: 45 / 1 / 0 pins (before repair 1,233 / 86 / 0) |
-| Power (estimate) | 2.9 mW at 10 MHz (OpenSTA, default activity) |
+| Power (estimate) | ~7 mW at 10 MHz at 10% switching activity (5.0–11.3 mW for 5–20%, `power.tcl`). The 2.9 mW reported earlier used OpenSTA's default activity, which left the logic nearly idle |
 | Antenna (routed wires) | **677 nets / 790 gate pins violate**: not clean, left to LibreLane re-hardening |
 | GDS | `rtl/chip/sky130/out/pnr/6_final.gds` (366 MB, not in git) |
 
@@ -175,7 +176,28 @@ Antennas: ORFS checks only the global routes (8 nets). `antenna_dr.tcl` (now run
 wires: 430 nets in the first layout, 677 after the repair (mostly met1 / met3 side-area ratios). The submission flow
 (LibreLane, with diode insertion before routing) has to fix these; see `docs.pdf` §9.
 
-Pipelining the SSM update and registering SRAM read data would allow roughly 25–30 MHz (see `docs.pdf` §9).
+### 5.3 The current build (run H): registered SRAM read data, 25 MHz
+`mos_chip` `VM_SRAM = 2`: a unit step is three clocks and the SRAM read data is registered at the end of the second,
+so logic fed by it gets a full clock instead of half (OpenRAM drives read data after the falling edge). Same flow
+settings as run G, `constraint.sdc` at 40 ns. ORFS variant `vm3_40`.
+
+| Stage | Result |
+|---|---|
+| RTL | bit-exact vs golden over 64 tokens, 68,984 clk/token; Caravel core 64/64 |
+| Synthesis | 1.20 mm² cells, 179,726 cells, 2,776 flip-flops, 3 SRAM macros |
+| Placement / CTS | worst slack +3.48 / +2.50 ns at 40 ns; critical path SRAM read register → vec LUT → SRAM write port (~35 ns), f_max ≈ 28 MHz |
+| Global route | 0 overflow |
+| Detailed route | **0 DRC violations** after 23 iterations (230,428 → 21,373 → 1,487 → 97 → 15 → 0) |
+| Timing (TT, 25 MHz, extracted) | setup worst slack **+4.14 ns**, TNS 0; hold +0.20 ns |
+| Electrical | max slew / cap / fanout: 1,209 / 51 / 0 pins (no post-route repair run; see run G) |
+| Power (estimate) | ~19 mW at 25 MHz at 10% activity (13–32 mW for 5–20%) |
+| Antenna (routed wires) | 452 nets / 491 gate pins: left to LibreLane |
+| Throughput | **~362 tokens/s** (run G: ~217) |
+| GDS | `rtl/chip/sky130/out/pnr/6_final.gds` (not in git) |
+
+The new mode also exposed a host-interface race (present but latent in the 2-clock mode): `busy` rose only at the
+next gated-clock edge, so a host polling it right after a command could send the next command too early and lose a
+token. `busy` now also covers a held command.
 
 ## Files
 - `mos/chip/`:

@@ -1,5 +1,6 @@
 // Caravel (ChipFoundry SKY130 shuttle) user-project core for the MoS chip. VMEM is in 5 OpenRAM SRAM macros
-// (mos_chip VM_SRAM = 1): one unit step = 2 clocks, ~124k clocks per token.
+// (mos_chip VM_SRAM = 2): one unit step = 3 clocks with registered SRAM read data, ~69k clocks per token.
+// (VM_SRAM = 1, the first routed layout: 2 clocks per step, ~46k clocks per token, but read data gets half a clock.)
 // Two ways to drive it:
 //  * Wishbone (from the Caravel management RISC-V, base 0x3000_0000):
 //      0x00 W  TOK_IN[15:0]     write = feed one token (ignored while busy)
@@ -9,7 +10,9 @@
 //  * GPIO (standalone, e.g. from a microcontroller), enabled when io[25] = 1:
 //      in : io[13:8] token, io[14] start (rising edge), io[15] seq reset (rising edge)
 //      out: io[21:16] next token, io[22] busy, io[23] done (toggles once per token)
-module mos_caravel_core (
+module mos_caravel_core #(
+    parameter int VM_SRAM = 2
+) (
     input  logic        wb_clk_i,
     input  logic        wb_rst_i,
     input  logic        wbs_stb_i,
@@ -61,7 +64,7 @@ module mos_caravel_core (
         else begin start = w_tok; seq_reset = w_ctl; tok_in = wbs_dat_i; end
     end
 
-    mos_chip #(.VM_SRAM(1'b1)) u_chip (.clk, .rst_n, .start(start & ~busy), .seq_reset(seq_reset & ~busy), .tok_in, .busy, .done,
+    mos_chip #(.VM_SRAM(VM_SRAM)) u_chip (.clk, .rst_n, .start(start & ~busy), .seq_reset(seq_reset & ~busy), .tok_in, .busy, .done,
                      .tok_out, .pos, .dbg_pc(), .dbg_ins_done());
 
     always_ff @(posedge clk or negedge rst_n) begin

@@ -8,132 +8,132 @@ clock_tree_synthesis -sink_clustering_enable -balance_levels
                     sky130_fd_sc_hd__clkbuf_16
 [INFO CTS-0049] Characterization buffer is sky130_fd_sc_hd__clkbuf_16.
 [INFO CTS-0007] Net "wb_clk_i" found for clock "clk".
-[INFO CTS-0010]  Clock net "wb_clk_i" has 72 sinks.
+[INFO CTS-0010]  Clock net "wb_clk_i" has 89 sinks.
 [INFO CTS-0007] Net "u_chip.g_ph.u_icg.gclk" found for clock "gclk".
 [INFO CTS-0010]  Clock net "u_chip.g_ph.u_icg.gclk" has 2694 sinks.
 [INFO CTS-0008] TritonCTS found 2 clock nets.
 [INFO CTS-0097] Characterization used 1 buffer(s) types.
 [INFO CTS-0200] 3 placement blockages have been identified.
 [INFO CTS-0027] Generating H-Tree topology for net wb_clk_i.
-[INFO CTS-0028]  Total number of sinks: 72.
+[INFO CTS-0028]  Total number of sinks: 89.
 [INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
 [INFO CTS-0030]  Number of static layers: 0.
 [INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
-[INFO CTS-0023]  Original sink region: [(22345, 82470), (694370, 1736660)].
-[INFO CTS-0024]  Normalized sink region: [(1.64301, 6.06397), (51.0566, 127.696)].
+[INFO CTS-0023]  Original sink region: [(22345, 82470), (694370, 2226260)].
+[INFO CTS-0024]  Normalized sink region: [(1.64301, 6.06397), (51.0566, 163.696)].
 [INFO CTS-0025]     Width:  49.4136.
-[INFO CTS-0026]     Height: 121.6316.
+[INFO CTS-0026]     Height: 157.6316.
  Level 1
     Direction: Vertical
-    Sinks per sub-region: 36
-    Sub-region size: 49.4136 X 60.8158
-[INFO CTS-0034]     Segment length (rounded): 30.
+    Sinks per sub-region: 45
+    Sub-region size: 49.4136 X 78.8158
+[INFO CTS-0034]     Segment length (rounded): 40.
  Level 2
     Direction: Horizontal
-    Sinks per sub-region: 18
-    Sub-region size: 24.7068 X 60.8158
+    Sinks per sub-region: 23
+    Sub-region size: 24.7068 X 78.8158
 [INFO CTS-0034]     Segment length (rounded): 12.
  Level 3
     Direction: Vertical
-    Sinks per sub-region: 9
-    Sub-region size: 24.7068 X 30.4079
-[INFO CTS-0034]     Segment length (rounded): 16.
+    Sinks per sub-region: 12
+    Sub-region size: 24.7068 X 39.4079
+[INFO CTS-0034]     Segment length (rounded): 20.
 [INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
-[INFO CTS-0035]  Number of sinks covered: 72.
+[INFO CTS-0035]  Number of sinks covered: 89.
 [INFO CTS-0200] 3 placement blockages have been identified.
 [INFO CTS-0027] Generating H-Tree topology for net u_chip.g_ph.u_icg.gclk.
 [INFO CTS-0028]  Total number of sinks: 2694.
 [INFO CTS-0090]  Sinks will be clustered based on buffer max cap.
 [INFO CTS-0030]  Number of static layers: 0.
 [INFO CTS-0020]  Wire segment unit: 13600  dbu (13 um).
-[INFO CTS-0206] Best clustering solution was found from clustering size of 20 and clustering diameter of 50.
-[INFO CTS-0019]  Total number of sinks after clustering: 377.
-[INFO CTS-0024]  Normalized sink region: [(2.45797, 8.54779), (151.367, 249.981)].
-[INFO CTS-0025]     Width:  148.9088.
-[INFO CTS-0026]     Height: 241.4331.
+[INFO CTS-0206] Best clustering solution was found from clustering size of 30 and clustering diameter of 50.
+[INFO CTS-0019]  Total number of sinks after clustering: 355.
+[INFO CTS-0024]  Normalized sink region: [(17.217, 7.80949), (132.697, 247.798)].
+[INFO CTS-0025]     Width:  115.4799.
+[INFO CTS-0026]     Height: 239.9888.
  Level 1
     Direction: Vertical
-    Sinks per sub-region: 189
-    Sub-region size: 148.9088 X 120.7165
+    Sinks per sub-region: 178
+    Sub-region size: 115.4799 X 119.9944
 [INFO CTS-0034]     Segment length (rounded): 60.
  Level 2
     Direction: Horizontal
-    Sinks per sub-region: 95
-    Sub-region size: 74.4544 X 120.7165
-[INFO CTS-0034]     Segment length (rounded): 38.
+    Sinks per sub-region: 89
+    Sub-region size: 57.7400 X 119.9944
+[INFO CTS-0034]     Segment length (rounded): 28.
  Level 3
     Direction: Vertical
-    Sinks per sub-region: 48
-    Sub-region size: 74.4544 X 60.3583
+    Sinks per sub-region: 45
+    Sub-region size: 57.7400 X 59.9972
 [INFO CTS-0034]     Segment length (rounded): 30.
  Level 4
     Direction: Horizontal
-    Sinks per sub-region: 24
-    Sub-region size: 37.2272 X 60.3583
-[INFO CTS-0034]     Segment length (rounded): 18.
+    Sinks per sub-region: 23
+    Sub-region size: 28.8700 X 59.9972
+[INFO CTS-0034]     Segment length (rounded): 14.
  Level 5
     Direction: Vertical
     Sinks per sub-region: 12
-    Sub-region size: 37.2272 X 30.1791
-[INFO CTS-0034]     Segment length (rounded): 16.
+    Sub-region size: 28.8700 X 29.9986
+[INFO CTS-0034]     Segment length (rounded): 14.
 [INFO CTS-0032]  Stop criterion found. Max number of sinks is 15.
-[INFO CTS-0035]  Number of sinks covered: 377.
+[INFO CTS-0035]  Number of sinks covered: 355.
 [INFO CTS-0018]     Created 11 clock buffers.
 [INFO CTS-0012]     Minimum number of buffers in the clock path: 3.
 [INFO CTS-0013]     Maximum number of buffers in the clock path: 3.
 [INFO CTS-0015]     Created 11 clock nets.
-[INFO CTS-0016]     Fanout distribution for the current clock = 5:1, 6:1, 8:2, 9:1, 10:2, 16:1..
+[INFO CTS-0016]     Fanout distribution for the current clock = 7:1, 8:1, 9:1, 10:1, 11:1, 13:2, 18:1..
 [INFO CTS-0017]     Max level of the clock tree: 3.
-[INFO CTS-0018]     Created 439 clock buffers.
+[INFO CTS-0018]     Created 404 clock buffers.
 [INFO CTS-0012]     Minimum number of buffers in the clock path: 7.
-[INFO CTS-0013]     Maximum number of buffers in the clock path: 8.
-[INFO CTS-0015]     Created 439 clock nets.
-[INFO CTS-0016]     Fanout distribution for the current clock = 2:4, 3:18, 4:23, 5:39, 6:43, 7:73, 8:77, 9:63, 10:35, 11:11, 12:8, 13:4, 14:1, 15:1, 17:3, 19:1, 21:1, 28:1..
+[INFO CTS-0013]     Maximum number of buffers in the clock path: 7.
+[INFO CTS-0015]     Created 404 clock nets.
+[INFO CTS-0016]     Fanout distribution for the current clock = 2:6, 3:12, 4:22, 5:29, 6:48, 7:53, 8:56, 9:58, 10:54, 11:32, 12:6, 13:4, 15:1, 16:3, 18:2, 24:1..
 [INFO CTS-0017]     Max level of the clock tree: 5.
 [INFO CTS-0098] Clock net "wb_clk_i"
-[INFO CTS-0099]  Sinks 72
+[INFO CTS-0099]  Sinks 89
 [INFO CTS-0100]  Leaf buffers 0
-[INFO CTS-0101]  Average sink wire length 2039.36 um
+[INFO CTS-0101]  Average sink wire length 2090.45 um
 [INFO CTS-0102]  Path depth 3 - 3
 [INFO CTS-0098] Clock net "u_chip.g_ph.u_icg.gclk"
 [INFO CTS-0099]  Sinks 2694
-[INFO CTS-0100]  Leaf buffers 374
-[INFO CTS-0101]  Average sink wire length 3851.68 um
-[INFO CTS-0102]  Path depth 7 - 8
+[INFO CTS-0100]  Leaf buffers 355
+[INFO CTS-0101]  Average sink wire length 3472.83 um
+[INFO CTS-0102]  Path depth 7 - 7
 Warning: There are 74 unconstrained endpoints.
 
 ==========================================================================
 cts pre-repair report_design_area
 --------------------------------------------------------------------------
-Design area 2811473 u^2 28% utilization.
+Design area 2813783 u^2 28% utilization.
 [INFO RSZ-0058] Using max wire length 2141um.
 Warning: There are 74 unconstrained endpoints.
 
 ==========================================================================
 cts post-repair report_design_area
 --------------------------------------------------------------------------
-Design area 2811473 u^2 28% utilization.
+Design area 2813783 u^2 28% utilization.
 Placement Analysis
 ---------------------------------
-total displacement       5347.2 u
+total displacement       4479.2 u
 average displacement        0.0 u
-max displacement          211.6 u
-original HPWL        10256350.5 u
-legalized HPWL       10382398.3 u
+max displacement          166.0 u
+original HPWL        10334950.5 u
+legalized HPWL       10461662.9 u
 delta HPWL                    1 %
 
 Repair setup and hold violations...
 TNS end percent 100
 Skipping gate cloning during optimization
-[INFO RSZ-0046] Found 1675 endpoints with hold violations.
-[INFO RSZ-0032] Inserted 87 hold buffers.
+[INFO RSZ-0046] Found 1578 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 224 hold buffers.
 Placement Analysis
 ---------------------------------
-total displacement        542.8 u
+total displacement       2670.7 u
 average displacement        0.0 u
-max displacement           11.4 u
-original HPWL        10383453.3 u
-legalized HPWL       10383940.4 u
+max displacement           93.4 u
+original HPWL        10480408.8 u
+legalized HPWL       10481763.9 u
 delta HPWL                    0 %
 
 Warning: There are 74 unconstrained endpoints.
@@ -141,4 +141,4 @@ Warning: There are 74 unconstrained endpoints.
 ==========================================================================
 cts final report_design_area
 --------------------------------------------------------------------------
-Design area 2812362 u^2 28% utilization.
+Design area 2816408 u^2 28% utilization.

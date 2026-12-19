@@ -1,4 +1,4 @@
-read_db /home/rehan/eda/orfs-2024/flow/results/sky130hd/mos_nanoh/qb8_d040_pad3/6_final.odb
+read_db /home/rehan/eda/orfs-2024/flow/results/sky130hd/mos_nanoh/vm3_40/6_final.odb
 set b [ord::get_db_block]
 set dbu [$b getDbUnitsPerMicron]
 set fc [open /home/rehan/llm-asic/llm-asic/docs/fig/floorplan_cells.csv w]

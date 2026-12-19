@@ -1,5 +1,5 @@
 {
- "date": "2026-12-15",
+ "date": "2026-12-18",
  "die_um": [
   2900.0,
   3500.0
@@ -11,72 +11,73 @@
   "cell_area_mm2": 1.58,
   "macro_area_mm2": 1.42269237
  },
- "variant": "qb8_d040_pad3",
+ "variant": "vm3_40",
  "sram": {
   "status_short": "completes through GDS (antenna repair still open)",
-  "synth_cell_area_mm2": 1.196822848002,
+  "synth_cell_area_mm2": 1.197548544002,
   "macro_area_mm2": 0.8536154220000001,
   "n_macros": 3,
-  "n_cells": 179053,
-  "n_flops": 2759,
-  "final_cell_area_mm2": 2.1191465779999996,
+  "n_cells": 179726,
+  "n_flops": 2776,
+  "final_cell_area_mm2": 2.1175965779999997,
   "final_util_pct": 30.0,
-  "clock_mhz": 10.0,
-  "timing_summary": "setup worst slack +23.02 ns, TNS 0.00; hold worst slack +0.18 ns",
-  "power_summary": "2.9 mW at 10 MHz (estimate, TT corner, default switching activity)",
+  "clock_mhz": 25.0,
+  "timing_summary": "setup worst slack +4.14 ns, TNS 0.00; hold worst slack +0.20 ns",
+  "power_summary": "~19 mW at 25 MHz with every net toggling in 10% of cycles (13\u201332 mW for 5\u201320%); TT corner, extracted parasitics, SRAM power from the analytical model",
+  "power_by_activity_w": {
+   "0.05": 0.012881318107247353,
+   "0.1": 0.019129369407892227,
+   "0.2": 0.03162039816379547
+  },
   "route_summary": "routes: 0 DRC violations after detailed routing",
-  "worst_slack_ns": 23.02,
+  "worst_slack_ns": 4.14,
   "tns": 0.0,
   "wns": 0.0,
-  "hold_slack_ns": 0.18,
-  "power_w": 0.00288,
+  "hold_slack_ns": 0.2,
+  "power_w": 0.019129369407892227,
   "drc_violations": 0,
-  "wirelength_um": 13698131.0,
+  "wirelength_um": 13737606.0,
   "gds": true,
   "table": [
    [
     "Synthesis",
-    "1.20 mm\u00b2 standard cells, 179,053 cells (+ 3 SRAM macros, 0.85 mm\u00b2); 2,759 flip-flops"
+    "1.20 mm\u00b2 standard cells, 179,726 cells (+ 3 SRAM macros, 0.85 mm\u00b2); 2,776 flip-flops"
    ],
    [
     "Placement",
-    "resizer inserted 4,881 buffers in 68,935 nets, then an incremental re-spread (respread.tcl) before detailed placement"
+    "resizer inserted 4,843 buffers in 69,298 nets, then an incremental re-spread (respread.tcl) before detailed placement"
    ],
    [
     "Clock tree",
-    "72 (wb_clk_i) + 2,694 (gclk) sinks, 450 clock buffers (clk to the macros and the clock gate, gclk to the units)"
+    "89 (wb_clk_i) + 2,694 (gclk) sinks, 415 clock buffers (clk to the macros and the clock gate, gclk to the units)"
    ],
    [
     "Global routing",
-    "0 overflow; 17.6 m of wire"
+    "0 overflow; 17.7 m of wire"
    ],
    [
     "Detailed routing",
     "0 DRC violations after the final iteration; total wire 13.7 m"
    ],
    [
-    "Post-route repair",
-    "post_route_eco.tcl, 2 rounds on the extracted (RCX) violators: 291 buffers on 275 nets, 27 resizes, 775 antenna diodes; full re-route to 0 DRC violations"
-   ],
-   [
     "Final area",
     "2.97 mm\u00b2 placed (cells + macros), 30% of the core"
    ],
    [
-    "Timing (TT, 10 MHz)",
-    "setup worst slack +23.02 ns, TNS 0.00; hold worst slack +0.18 ns"
+    "Timing (TT, 25 MHz)",
+    "setup worst slack +4.14 ns, TNS 0.00; hold worst slack +0.20 ns"
    ],
    [
     "Electrical",
-    "max slew / cap / fanout violations: 45 / 1 / 0"
+    "max slew / cap / fanout violations: 1209 / 51 / 0"
    ],
    [
     "Antenna (routed wires)",
-    "677 nets / 790 gate pins over the ratio limit"
+    "452 nets / 491 gate pins over the ratio limit"
    ],
    [
     "Power (estimate)",
-    "2.9 mW total at 10 MHz (OpenSTA, default activity, TT corner; SRAM power from the analytical model)"
+    "~19 mW at 25 MHz with every net toggling in 10% of cycles (13\u201332 mW for 5\u201320%); TT corner, extracted parasitics, SRAM power from the analytical model"
    ],
    [
     "GDS",

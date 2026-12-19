@@ -16,7 +16,7 @@ Components of this program may be licensed under more restrictive licenses which
 Floorplan check_setup
 --------------------------------------------------------------------------
 Warning: There are 74 unconstrained endpoints.
-number instances in verilog is 179053
+number instances in verilog is 179726
 [WARNING IFP-0028] Core area lower left (20.000, 20.000) snapped to (20.240, 21.760).
 [INFO IFP-0001] Added 1271 rows of 6216 site unithd.
 [INFO RSZ-0026] Removed 21 buffers.
@@ -33,4 +33,4 @@ Warning: There are 74 unconstrained endpoints.
 ==========================================================================
 floorplan final report_design_area
 --------------------------------------------------------------------------
-Design area 2050341 u^2 21% utilization.
+Design area 2051066 u^2 21% utilization.

@@ -1,7 +1,7 @@
 OpenROAD 2.0-12381-g01bba3695 
 This program is licensed under the BSD-3 license. See the LICENSE file for details.
 Components of this program may be licensed under more restrictive licenses which must be honored.
-global_route -guide_file ./results/sky130hd/mos_nanoh/qb8_d040_pad3/route.guide -congestion_report_file ./reports/sky130hd/mos_nanoh/qb8_d040_pad3/congestion.rpt -congestion_iterations 30 -congestion_report_iter_step 5 -verbose
+global_route -guide_file ./results/sky130hd/mos_nanoh/vm3_40/route.guide -congestion_report_file ./reports/sky130hd/mos_nanoh/vm3_40/congestion.rpt -congestion_iterations 30 -congestion_report_iter_step 5 -verbose
 [INFO GRT-0020] Min routing layer: met1
 [INFO GRT-0021] Max routing layer: met5
 [INFO GRT-0022] Global adjustment: 0%
@@ -13,188 +13,255 @@ global_route -guide_file ./results/sky130hd/mos_nanoh/qb8_d040_pad3/route.guide 
 [INFO GRT-0088] Layer met3    Track-Pitch = 0.6800  line-2-Via Pitch: 0.6150
 [INFO GRT-0088] Layer met4    Track-Pitch = 0.9200  line-2-Via Pitch: 1.0400
 [INFO GRT-0088] Layer met5    Track-Pitch = 3.4000  line-2-Via Pitch: 3.1100
-[INFO GRT-0019] Found 452 clock nets.
+[INFO GRT-0019] Found 417 clock nets.
 [INFO GRT-0001] Minimum degree: 2
-[INFO GRT-0002] Maximum degree: 177
+[INFO GRT-0002] Maximum degree: 163
 [INFO GRT-0003] Macros: 3
-[INFO GRT-0004] Blockages: 131326
+[INFO GRT-0004] Blockages: 131118
 
 [INFO GRT-0053] Routing resources analysis:
           Routing      Original      Derated      Resource
 Layer     Direction    Resources     Resources    Reduction (%)
 ---------------------------------------------------------------
 li1        Vertical            0             0          0.00%
-met1       Horizontal    4259160       1924818          54.81%
-met2       Vertical      3197433       2307388          27.84%
-met3       Horizontal    2129370       1719256          19.26%
-met4       Vertical      1279683        760879          40.54%
+met1       Horizontal    4259160       1924637          54.81%
+met2       Vertical      3197433       2307398          27.84%
+met3       Horizontal    2129370       1719246          19.26%
+met4       Vertical      1279683        760867          40.54%
 met5       Horizontal     425706        194317          54.35%
 ---------------------------------------------------------------
 
 [INFO GRT-0101] Running extra iterations to remove overflow.
-[INFO GRT-0197] Via related to pin nodes: 1286927
-[INFO GRT-0198] Via related Steiner nodes: 53039
+[INFO GRT-0197] Via related to pin nodes: 1291941
+[INFO GRT-0198] Via related Steiner nodes: 53074
 [INFO GRT-0199] Via filling finished.
-[INFO GRT-0111] Final number of vias: 1701081
-[INFO GRT-0112] Final usage 3D: 7017796
+[INFO GRT-0111] Final number of vias: 1707736
+[INFO GRT-0112] Final usage 3D: 7037714
 
 [INFO GRT-0096] Final congestion report:
 Layer         Resource        Demand        Usage (%)    Max H / Max V / Total Overflow
 ---------------------------------------------------------------------------------------
 li1                  0             0            0.00%             0 /  0 /  0
-met1           1924818        729763           37.91%             0 /  0 /  0
-met2           2307388        902737           39.12%             0 /  0 /  0
-met3           1719256        150399            8.75%             0 /  0 /  0
-met4            760879        127639           16.78%             0 /  0 /  0
-met5            194317          4015            2.07%             0 /  0 /  0
+met1           1924637        736288           38.26%             0 /  0 /  0
+met2           2307398        906083           39.27%             0 /  0 /  0
+met3           1719246        130418            7.59%             0 /  0 /  0
+met4            760867        137891           18.12%             0 /  0 /  0
+met5            194317          3826            1.97%             0 /  0 /  0
 ---------------------------------------------------------------------------------------
-Total          6906658       1914553           27.72%             0 /  0 /  0
+Total          6906465       1914506           27.72%             0 /  0 /  0
 
-[INFO GRT-0018] Total wirelength: 17637855 um
-[INFO GRT-0014] Routed nets: 188624
+[INFO GRT-0018] Total wirelength: 17650586 um
+[INFO GRT-0014] Routed nets: 189342
 Warning: There are 74 unconstrained endpoints.
 
 ==========================================================================
 global route pre repair design report_design_area
 --------------------------------------------------------------------------
-Design area 2812362 u^2 28% utilization.
+Design area 2816408 u^2 28% utilization.
 Perform buffer insertion...
 [INFO RSZ-0058] Using max wire length 2141um.
-[WARNING GRT-0026] Missing route to pin load_slew65/A.
-[INFO RSZ-0034] Found 280 slew violations.
-[INFO RSZ-0036] Found 170 capacitance violations.
-[INFO RSZ-0037] Found 3 long wires.
-[INFO RSZ-0038] Inserted 251 buffers in 296 nets.
-[INFO RSZ-0039] Resized 40389 instances.
+[WARNING GRT-0026] Missing route to pin wire50/A.
+[WARNING GRT-0026] Missing route to pin wire51/A.
+[INFO RSZ-0034] Found 225 slew violations.
+[INFO RSZ-0036] Found 140 capacitance violations.
+[INFO RSZ-0037] Found 4 long wires.
+[INFO RSZ-0038] Inserted 244 buffers in 244 nets.
+[INFO RSZ-0039] Resized 40412 instances.
 Warning: There are 74 unconstrained endpoints.
 
 ==========================================================================
 global route post repair design report_design_area
 --------------------------------------------------------------------------
-Design area 2954376 u^2 30% utilization.
+Design area 2958516 u^2 30% utilization.
 Placement Analysis
 ---------------------------------
-total displacement      78432.8 u
-average displacement        0.3 u
-max displacement           24.2 u
-original HPWL        10424037.4 u
-legalized HPWL       10486860.4 u
+total displacement      76672.4 u
+average displacement        0.2 u
+max displacement           17.9 u
+original HPWL        10521828.4 u
+legalized HPWL       10584867.8 u
 delta HPWL                    1 %
 
 Repair setup and hold violations...
-[INFO RSZ-0046] Found 158 endpoints with hold violations.
-[INFO RSZ-0032] Inserted 83 hold buffers.
+[WARNING GRT-0026] Missing route to pin wire50/A.
+[INFO RSZ-0046] Found 304 endpoints with hold violations.
+[INFO RSZ-0032] Inserted 104 hold buffers.
 Warning: There are 74 unconstrained endpoints.
 
 ==========================================================================
 global route post repair timing report_design_area
 --------------------------------------------------------------------------
-Design area 2955207 u^2 30% utilization.
+Design area 2959558 u^2 30% utilization.
 Placement Analysis
 ---------------------------------
-total displacement        611.0 u
+total displacement        778.1 u
 average displacement        0.0 u
-max displacement           16.1 u
-original HPWL        10487522.4 u
-legalized HPWL       10488023.3 u
+max displacement           14.2 u
+original HPWL        10585863.4 u
+legalized HPWL       10586411.4 u
 delta HPWL                    0 %
 
 
 ==========================================================================
 check_antennas
 --------------------------------------------------------------------------
-[WARNING ANT-0009] Net _117430_ requires more than 10 diodes per gate to repair violations.
-[WARNING ANT-0009] Net _117542_ requires more than 10 diodes per gate to repair violations.
-[WARNING ANT-0009] Net _117980_ requires more than 10 diodes per gate to repair violations.
-[WARNING ANT-0009] Net _118090_ requires more than 10 diodes per gate to repair violations.
-[WARNING ANT-0009] Net _118200_ requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net _118098_ requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net _118538_ requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net _118868_ requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net u_chip.u_conv.vm_wdata\[7\] requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net u_chip.u_mv.w_data\[5\] requires more than 10 diodes per gate to repair violations.
 [WARNING ANT-0009] Net u_chip.u_wrom.bd\[11\]\[0\] requires more than 10 diodes per gate to repair violations.
-[WARNING ANT-0009] Net net1942 requires more than 10 diodes per gate to repair violations.
-[WARNING ANT-0009] Net net2047 requires more than 10 diodes per gate to repair violations.
-[WARNING ANT-0009] Net net2055 requires more than 10 diodes per gate to repair violations.
-[WARNING ANT-0009] Net net2124 requires more than 10 diodes per gate to repair violations.
-[WARNING ANT-0009] Net net2136 requires more than 10 diodes per gate to repair violations.
-[WARNING ANT-0009] Net net2221 requires more than 10 diodes per gate to repair violations.
-[WARNING ANT-0009] Net net2268 requires more than 10 diodes per gate to repair violations.
-[INFO GRT-0012] Found 1221 antenna violations.
-[INFO GRT-0015] Inserted 2619 diodes.
-[INFO GRT-0054] Using detailed placer to place 416 diodes.
-[INFO GRT-0012] Found 217 antenna violations.
-[INFO GRT-0015] Inserted 706 diodes.
-[INFO GRT-0054] Using detailed placer to place 144 diodes.
-[INFO GRT-0012] Found 52 antenna violations.
-[INFO GRT-0015] Inserted 185 diodes.
-[INFO GRT-0054] Using detailed placer to place 31 diodes.
-[INFO GRT-0012] Found 22 antenna violations.
-[INFO GRT-0015] Inserted 47 diodes.
-[INFO GRT-0054] Using detailed placer to place 1 diodes.
-[INFO GRT-0012] Found 12 antenna violations.
-[INFO GRT-0015] Inserted 50 diodes.
-[INFO GRT-0054] Using detailed placer to place 19 diodes.
+[WARNING ANT-0009] Net net629 requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net net630 requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net net634 requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net net1834 requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net net1858 requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net net1892 requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net net1906 requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net net1958 requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net net1964 requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net net1992 requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net net2011 requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net net2031 requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net net2064 requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net net2083 requires more than 10 diodes per gate to repair violations.
+[WARNING ANT-0009] Net net2098 requires more than 10 diodes per gate to repair violations.
+[INFO GRT-0012] Found 1173 antenna violations.
+[INFO GRT-0015] Inserted 2849 diodes.
+[INFO GRT-0054] Using detailed placer to place 571 diodes.
+[INFO GRT-0012] Found 215 antenna violations.
+[INFO GRT-0015] Inserted 975 diodes.
+[INFO GRT-0054] Using detailed placer to place 263 diodes.
+[WARNING ANT-0009] Net u_chip.u_mv.w_data\[11\] requires more than 10 diodes per gate to repair violations.
+[INFO GRT-0012] Found 68 antenna violations.
+[INFO GRT-0015] Inserted 469 diodes.
+[INFO GRT-0054] Using detailed placer to place 131 diodes.
+[INFO GRT-0012] Found 32 antenna violations.
+[INFO GRT-0015] Inserted 226 diodes.
+[INFO GRT-0054] Using detailed placer to place 57 diodes.
+[INFO GRT-0012] Found 16 antenna violations.
+[INFO GRT-0015] Inserted 138 diodes.
+[INFO GRT-0054] Using detailed placer to place 27 diodes.
 [WARNING ANT-0011] -report_violating_nets is deprecated.
-Net: _037425_
-  Pin: _213786_/A2 (sky130_fd_sc_hd__o21ai_1)
-    Layer: met4
-      Partial area ratio:  565.33
-      Required ratio:  400.00 (Side area) (VIOLATED)
-
-
-Net: _039657_
+Net: _037291_
     Via: M4M5_PR
       Partial area ratio:    8.05
       Required ratio:    6.00 (Gate area) (VIOLATED)
 
 
-Net: _043176_
-  Pin: _214676_/A2 (sky130_fd_sc_hd__o21ai_1)
-    Layer: met3
-      Partial area ratio:  855.27
-      Required ratio:  400.00 (Side area) (VIOLATED)
+Net: _037350_
+    Via: M4M5_PR
+      Partial area ratio:    8.05
+      Required ratio:    6.00 (Gate area) (VIOLATED)
 
 
-Net: _056172_
-  Pin: _230736_/C (sky130_fd_sc_hd__and3_1)
+Net: _101054_
+  Pin: _278311_/B (sky130_fd_sc_hd__or4b_1)
     Layer: met1
-      Partial area ratio:  697.78
+      Partial area ratio:  424.78
       Required ratio:  400.00 (Side area) (VIOLATED)
 
 
-Net: net2136
-  Pin: _295620_/D (sky130_fd_sc_hd__and4_1)
+Net: _118319_
+  Pin: _296486_/A (sky130_fd_sc_hd__nand3_1)
     Layer: met4
-      Partial area ratio: 12194.29
-      Required ratio: 8885.60 (Side area) (VIOLATED)
+      Partial area ratio: 6828.61
+      Required ratio: 5555.96 (Side area) (VIOLATED)
 
 
-Net: net4407
-  Pin: _312736_/B1 (sky130_fd_sc_hd__a21oi_1)
+Net: _118538_
+  Pin: _296734_/A (sky130_fd_sc_hd__and4_1)
+    Layer: met4
+      Partial area ratio: 9916.19
+      Required ratio: 9746.36 (Side area) (VIOLATED)
+
+
+Net: _118555_
+  Pin: _296734_/B (sky130_fd_sc_hd__and4_1)
+    Layer: met4
+      Partial area ratio: 3161.90
+      Required ratio: 2947.76 (Side area) (VIOLATED)
+
+
+Net: u_chip.u_conv.vm_wdata\[12\]
+  Pin: _173154_/A1 (sky130_fd_sc_hd__a21oi_2)
+    Layer: met4
+      Partial area ratio: 5198.55
+      Required ratio: 3604.40 (Side area) (VIOLATED)
+
+
+Net: u_chip.u_conv.vm_wdata\[15\]
+  Pin: _173178_/A1 (sky130_fd_sc_hd__a21oi_1)
+    Layer: met4
+      Partial area ratio: 10218.67
+      Required ratio: 4647.68 (Side area) (VIOLATED)
+
+
+Net: u_chip.u_conv.vm_wdata\[8\]
+  Pin: _173122_/A1 (sky130_fd_sc_hd__a21oi_2)
+    Layer: met4
+      Partial area ratio: 5222.79
+      Required ratio: 4647.68 (Side area) (VIOLATED)
+
+
+Net: u_chip.u_conv.vm_wdata\[9\]
+  Pin: _173130_/A1 (sky130_fd_sc_hd__a21oi_1)
+    Layer: met4
+      Partial area ratio: 10263.27
+      Required ratio: 6425.36 (Side area) (VIOLATED)
+
+
+Net: u_chip.u_wrom.bd\[2\]\[20\]
+  Pin: _296787_/C1 (sky130_fd_sc_hd__a222oi_1)
+    Layer: met4
+      Partial area ratio: 5209.76
+      Required ratio: 4347.44 (Side area) (VIOLATED)
+
+
+Net: net1834
+  Pin: _296962_/A (sky130_fd_sc_hd__and4_1)
+    Layer: met4
+      Partial area ratio: 15531.43
+      Required ratio: 13580.36 (Side area) (VIOLATED)
+
+
+Net: net2011
+  Pin: _296619_/A (sky130_fd_sc_hd__and4_1)
+    Layer: met4
+      Partial area ratio: 15260.95
+      Required ratio: 11667.68 (Side area) (VIOLATED)
+
+
+Net: net2164
+  Pin: _296375_/C1 (sky130_fd_sc_hd__a222oi_1)
+    Layer: met4
+      Partial area ratio: 5972.68
+      Required ratio: 5938.28 (Side area) (VIOLATED)
+
+
+Net: net4846
+  Pin: _243608_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
     Layer: met1
-      Partial area ratio:  454.39
+      Partial area ratio:  529.50
       Required ratio:  400.00 (Side area) (VIOLATED)
 
 
-Net: net4895
-  Pin: _271759_/RESET_B (sky130_fd_sc_hd__dfrtp_4)
+Net: net4864
+  Pin: _195257_/RESET_B (sky130_fd_sc_hd__dfrtp_4)
     Layer: met1
-      Partial area ratio:  991.00
+      Partial area ratio:  647.17
       Required ratio:  400.00 (Side area) (VIOLATED)
 
 
-Net: net4926
-  Pin: _271675_/RESET_B (sky130_fd_sc_hd__dfrtp_4)
-    Layer: met1
-      Partial area ratio:  553.74
-      Required ratio:  400.00 (Side area) (VIOLATED)
-
-
-[INFO ANT-0002] Found 8 net violations.
-[INFO ANT-0001] Found 8 pin violations.
+[INFO ANT-0002] Found 16 net violations.
+[INFO ANT-0001] Found 16 pin violations.
+[WARNING GRT-0026] Missing route to pin wire50/A.
 Warning: There are 74 unconstrained endpoints.
 
 ==========================================================================
 global route report_design_area
 --------------------------------------------------------------------------
-Design area 2964234 u^2 30% utilization.
-[INFO FLW-0007] clock clk period 100.000000
+Design area 2971212 u^2 30% utilization.
+[INFO FLW-0007] clock clk period 40.000000
 [WARNING FLW-0010] more than one clock found. Skipping sdc update.
-[INFO FLW-0011] Path endpoint count 13167
+[INFO FLW-0011] Path endpoint count 14195

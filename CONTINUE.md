@@ -548,6 +548,8 @@ Order = the order to work through them (tapeout-blocking first, long jobs starte
   512+ rise is not just Mamba-state distribution shift. Not swapped in (would need re-synthesis and re-route for
   a 2.5% short-context gain). Next options: longer run with --seq 1024 and lower LR, or a state-decay
   regulariser; low priority versus tapeout tasks.
-- D2 (partial, grid still running): summarize policy on Qwen2.5-0.5B at L=2k: needle found only at 90% depth (2/2),
-  0/4 at 10% and 50%; the "summary" never contains the key (the 0.5B model copies recent notes). Matches the
-  eviction results: the summarize policy needs a stronger model (>= 1.5B) to be worth hardware.
+- D2 (summarize done; hybrid not run): summarize policy on Qwen2.5-0.5B, L = 2k/4k, budget 512/1024, needle at
+  10/50/90% depth (experiments/compaction_summarize.py, results_compaction_summarize.jsonl): 3/12 found, all at 90%
+  depth (2k: both budgets; 4k: B=1024 only); 0/8 at 10% and 50%. The "summary" never contains the key (the 0.5B
+  model copies recent notes). Matches the eviction results: summarize needs a stronger model (>= 1.5B) to be worth
+  hardware; the hybrid policy is deferred until a >= 1.5B run is affordable (CPU-only, ~10 min per 4k trial at 0.5B).

@@ -18,8 +18,11 @@ the SkyWater 130 nm harness used by ChipFoundry's chipIgnite / shuttle runs and 
   - `0x04` W bit0: sequence reset
   - `0x08` R: `{pos, ..., gpio_mode, done, busy}`
   - `0x0C` R: next token
+  - `0x10` RW: sampling temperature tq = T × 16 (0 = greedy). Present only if the image has the sampler
+    (`isa.add_sampler`; the routed layout does not have it)
 - **GPIO**, when `io[25]=1`:
-  - inputs: token on `io[13:8]`, start pulse on `io[14]`, sequence-reset pulse on `io[15]`
+  - inputs: token on `io[13:8]`, start pulse on `io[14]`, sequence-reset pulse on `io[15]`, and (sampler builds
+    only) temperature tq / 4 on `io[29:26]`, which are pulled down, so the default is greedy
   - outputs: next token on `io[21:16]`, `busy` on `io[22]`, and `io[23]`, which toggles once per token
 - VMEM is in SRAM macros with registered read data, so each unit step takes three clocks (see `../README.md`).
   A token takes about 69k clocks (64-token mean), roughly **362 tokens/s at 25 MHz** (f_max ≈ 28 MHz, set by the

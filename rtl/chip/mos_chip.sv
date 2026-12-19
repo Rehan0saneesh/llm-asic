@@ -13,14 +13,19 @@
 // VM_SRAM = 2: as 1, but one unit step = three clk cycles (A, B, C) and the SRAM read data is registered at the end
 //   of B. Logic fed by read data then gets a full clock period (C) instead of the half period after the macro's
 //   falling-edge output, which roughly doubles the usable clock; clk cycles per token are 3x the flop build.
+// PIPE = 1: extra pipeline registers on the longest unit paths (NORM output, LUT write, router score, sampled
+//   ARGMAX; interpolated-LUT logic dropped unless the image is int16/act16). ~+5% clocks per token for a shorter
+//   clock period; see mos_vec.sv / mos_router.sv.
 module mos_chip #(
-    parameter int VM_SRAM = 0
+    parameter int VM_SRAM = 0,
+    parameter int PIPE = 0
 ) (
     input  logic          clk,
     input  logic          rst_n,
     input  logic          start,        // pulse: process tok_in
     input  logic          seq_reset,    // pulse: clear state (new sequence)
     input  logic [31:0]   tok_in,
+    input  logic [7:0]    temp,         // sampling temperature tq = T * 16 (0 = greedy); used if the image has a sampler
     output logic          busy,
     output logic          done,         // pulse: tok_out valid
     output logic [31:0]   tok_out,
@@ -195,10 +200,12 @@ module mos_chip #(
         .t_wbase, .t_kbase, .t_rqbase, .t_rows, .t_cols, .w_addr, .w_data, .k_addr, .k_data, .rq_addr, .rq_data,
         .vm_raddr(ra_mv), .vm_rdata, .vm_we(we_mv), .vm_waddr(wa_mv), .vm_wdata(wd_mv));
 
-    mos_vec #(.VA(VA), .LIDW(LIDW), .CAW(CAW), .TW(32)) u_vec (
+    mos_vec #(.VA(VA), .LIDW(LIDW), .CAW(CAW), .TW(32), .SAMPLE(SAMPLE), .PIPE(PIPE),
+              .INTERP(PIPE == 0 || XW == 16)) u_vec (
         .clk(gclk), .rst_n, .go(go & is_vec), .op, .done(d_vec), .f0, .f1, .f2, .f3, .f4, .f5, .f6, .f7, .f8, .f10, .f11,
         .lid, .lrom_addr(la_vec), .lrom_data, .crom_addr(ca_vec), .crom_data,
-        .vm_raddr(ra_vec), .vm_rdata, .vm_we(we_vec), .vm_waddr(wa_vec), .vm_wdata(wd_vec), .tokout(tokout_w));
+        .vm_raddr(ra_vec), .vm_rdata, .vm_we(we_vec), .vm_waddr(wa_vec), .vm_wdata(wd_vec), .tokout(tokout_w),
+        .temp, .lfsr_clr(q == Q_CLR));
 
     mos_conv #(.VA(VA), .CAW(CAW)) u_conv (
         .clk(gclk), .rst_n, .go(go & is_conv), .done(d_conv), .f0, .f1, .f2, .f3, .f4, .f6,
@@ -215,7 +222,8 @@ module mos_chip #(
         .f12, .f13, .f14, .f15, .pos, .lrom_addr(la_attn), .lrom_data,
         .vm_raddr(ra_attn), .vm_rdata, .vm_we(we_attn), .vm_waddr(wa_attn), .vm_wdata(wd_attn));
 
-    mos_router #(.VA(VA), .LIDW(LIDW), .CAW(CAW), .NEMAX(NEMAX), .NEL(NEL), .TOPK(TOPK), .TKL(TKL)) u_rt (
+    mos_router #(.VA(VA), .LIDW(LIDW), .CAW(CAW), .NEMAX(NEMAX), .NEL(NEL), .TOPK(TOPK), .TKL(TKL),
+                 .PIPE(PIPE), .INTERP(PIPE == 0 || XW == 16)) u_rt (
         .clk(gclk), .rst_n, .go(go & is_rt), .done(d_rt), .f0, .f1, .f2, .f3, .f4, .f5, .f6, .f7, .f8,
         .lrom_addr(la_rt), .lrom_data, .crom_addr(ca_rt), .crom_data,
         .vm_raddr(ra_rt), .vm_rdata, .vm_we(we_rt), .vm_waddr(wa_rt), .vm_wdata(wd_rt), .eidx);

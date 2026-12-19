@@ -441,3 +441,113 @@ State at start: everything up to 70ec804 committed, nothing running. Picked the 
 2. Pipeline the vec LUT (f_max is now set by read-register → LUT ROM → write port, ~35 ns).
 3. Gate-level sim with SDF; activity-based power (VCD/SAIF) instead of uniform activity.
 4. LibreLane/caravel_user_project packaging (needs network + their toolchain): antennas, DRC/LVS precheck.
+
+## MASTER TODO LIST (2026-12-19) — everything still open
+Status: [ ] open · [~] in progress · [x] done · [ext] needs money / accounts / hardware / a foundry: cannot be done here.
+Order = the order to work through them (tapeout-blocking first, long jobs started early so they run in parallel).
+
+### A. SKY130 / Caravel tapeout readiness (current layout = ORFS variant `vm3_40`, 25 MHz)
+- [x] A1. Put the local ORFS patch (report_metrics.tcl, SKIP_CLOCK_SKEW_REPORT) in the repo so the flow is reproducible.
+- [ ] A2. Post-route slew/cap repair on vm3_40 (`post_route_eco.tcl`, 1–2 rounds): 1,209 slew / 51 cap pins → ~0.
+      Keep only if 0 DRC and setup ≥ 0 at 40 ns. Then regenerate 5_route..GDS, collect_results.
+- [x] A3. Fetch the open SKY130 PDK pieces missing here: sky130_fd_sc_hd Verilog cell models and the SS/FF corner libs.
+- [ ] A4. Gate-level simulation of the routed netlist (6_final.v) on the sim_chip vectors: tokens must match the golden.
+- [ ] A5. Activity-based power from the gate-level sim (VCD/SAIF) instead of the uniform 5/10/20% assumption.
+- [ ] A6. Multi-corner STA of the final layout (SS 100C 1.60V, FF -40C 1.95V; SRAM lib exists for TT only → note).
+- [ ] A7. Antennas (452 nets on routed wires): try GRT-stage diode repair with margin before detailed routing; else leave to
+      LibreLane and say so.
+- [ ] A8. LibreLane hardening + caravel_user_project wrapper + `make precheck` (DRC/LVS/XOR). Install attempt; large.
+- [ext] A9. Shuttle submission (ChipFoundry account, ~$15k), fabrication, packaged parts.
+
+### B. Using the chip (host side)
+- [x] B1. Caravel management-core firmware (C) for the Wishbone interface: prompt in over UART, generated text out.
+- [x] B2. Host tool (Python): talk to the chip (UART via Caravel, or GPIO via a bridge MCU), encode/decode the 64-char
+      vocab; plus a simulation backend so it can be run today against the RTL/golden model.
+- [x] B3. USB-C bridge (the user's eGPU-style idea, scoped to this chip): RP2040 firmware that exposes USB CDC to the
+      host and drives the chip's GPIO mode (io[8..25]); wiring table. Compile-check if a toolchain installs.
+- [ext] B4. Bring-up board (PCB), lab test of real silicon.
+
+### C. Chip improvements (each changes the RTL → re-verify, re-synth, re-layout; only after A is settled)
+- [x] C1. Sampling unit (Gumbel-max + LFSR temperature sampling): golden (isa.py) + RTL + bit-exact check.
+- [~] C2. Pipeline the longest unit paths (`mos_chip` PIPE = 1): RTL done + bit-exact; f_max gain to be measured by a
+      synthesis + layout with PIPE = 1.
+
+### D. Models and research
+- [ ] D1. Longer / better QAT for s98k (chip loss 0.790 vs 0.624 for the archived h366k).
+- [ ] D2. Compaction research (PLAN stage 1): implement and test the summarize and hybrid policies + pinning on CPU (Qwen 0.5B).
+- [ ] D3. Compaction Engine RTL (slot table, pin bits, policy microcode) on the toy model (PLAN stage 3).
+- [ext] D4. Nemotron benchmark on the integer golden (needs a GPU machine; ~1 min/token on CPU).
+- [ext] D5. FPGA prototype of MOS-C (needs an FPGA board), stage 4.
+- [ext] D6. 2 nm / production chips (foundry partner, NDA PDK, $30M+).
+
+### E. Housekeeping
+- [x] E1. Top-level README: current state (s98k chip, 25 MHz, rtl/chip, docs.pdf) and pointers.
+
+### Progress on the list (2026-12-19)
+- A1 done: `rtl/chip/sky130/orfs_patches/` (patch + orfs-env.sh.example).
+- A2 running: `run_eco.sh` (2 rounds + swap + regenerate). First try failed in the route phase with 103 DRT-1010
+  "non-orthogonal wire" errors on nets the repair buffered (leftover split wires); post_route_eco.tcl now destroys all
+  signal wires before its full re-route. Resumed with RESUME_ROUTE=1. Log `~/eda/runs/eco_vm3_40b.log`.
+- A3 done: PDK via ciel (`~/eda/ciel-venv`, PDK_ROOT=~/eda/pdk, sky130A 354ca965): cell Verilog models, all SS/FF/TT
+  libs. The OpenRAM macro still has only a TT lib.
+- A4: `rtl/chip/sky130/gls/run_gls.sh` (iverilog, official cell models + PDK SRAM model, tb_caravel). Pre-ECO routed
+  netlist: 1/1 token matches (18.6 min). tb_caravel: `$urandom(expr)` made portable; `+VCD` dumps the netlist nets.
+  Re-run on the post-ECO netlist with more tokens.
+- A5 running: 1-token GLS with VCD on the pre-ECO layout (copied to `~/eda/runs/gls_pre_eco/` with odb/sdc/spef).
+- B1-B3 done (host/README.md): protocol, host tool, fake device; RP2040 bridge firmware builds (xPack arm gcc 15.2 in
+  `~/eda/toolchains`, pico-sdk in `~/eda/ext/pico-sdk`, cmake from pip); Caravel firmware compiles (xPack riscv gcc,
+  caravel_mgmt_soc_litex headers in `~/eda/ext`); `rtl/chip/caravel/user_defines.v` pad defaults (constants checked
+  against upstream: USER_STD_INPUT_PULLDOWN is 0x0c00). **Co-simulation host ⇄ RP2040 firmware ⇄ chip RTL:
+  byte-identical to golden.**
+- A6 (pre-ECO layout, `rtl/chip/sky130/corners.tcl`, SRAM TT lib in every corner): setup WS SS 100C 1.60V -28.73 ns,
+  TT +4.14, FF -40C 1.95V +17.19; hold +0.49 / +0.16 / +0.04. f_max ~14.5 MHz (SS), ~28 (TT), ~44 (FF). The RP2040
+  bridge default is 12.5 MHz (CHIP_CLOCK_DIV 10), which works on every corner. Re-run on the post-ECO layout.
+- E1 done: top-level README rewritten.
+- **C1 done (sampling)**. Gumbel-max: score_i = logit_i + rshr(G[lfsr >> 8] * tq, f11), tq = T * 16 (0 = greedy,
+  bit-identical to the old argmax). G = 256-entry LROM table of -ln(-ln((u+0.5)/256)) in logit codes (`isa.add_sampler(img)`
+  appends it and sets ARGMAX f9 = LUT id, f11 = shift; image meta "sampler"). 16-bit Fibonacci LFSR (taps 16,14,13,11),
+  8 steps per vocab element, reset to 0xACE1 by rst_n and the sequence reset (same prompt + T -> same text). No extra
+  cycles. RTL: `mos_vec` SAMPLE param (from gen `mos_chip_cfg.svh` SAMPLE = image has sampler), `mos_chip` input
+  `temp[7:0]`; Caravel core: Wishbone 0x10 RW TEMP, GPIO io[29:26] = tq / 4 (pulled down = greedy); all of it absent
+  when SAMPLE = 0, so the routed layout (no sampler) is unchanged in function — **re-synthesis identity still to be
+  checked once the ECO run frees RAM**. Protocol `'T' tq -> 'K'` in host/PROTOCOL.md, mos_host.py (`-t T`, `--sampler`
+  for golden), fake_device.py, RP2040 bridge (GP17..20 -> io26..29), Caravel firmware (MOS[4]).
+  Verified: sim_chip `--sampler --temp 16` flop 24 tokens BIT-EXACT; `--sram --sampler --temp 24` 16 tokens BIT-EXACT;
+  run_tb_caravel TEMP=24 16/16 (Wishbone + GPIO); greedy regressions 16/16; co-sim host ⇄ RP2040 fw ⇄ chip RTL at
+  T = 1.5: byte-identical to golden. Both firmwares rebuild. Text at T = 0.5 stays fluent; T >= 1 is noisy (98k model).
+  To put it on silicon: build the image with add_sampler, regenerate gen/, re-synthesize and re-run the layout.
+- **C2 RTL done (PIPE = 1), not yet laid out.** The routed layout's worst paths (corners.tcl, instances mapped back to
+  net names through 6_final.v) are not the vec LUT path the docs named: (1) NORM output: SRAM read reg -> v*r -> rshr ->
+  t_c * gamma (25x24) -> rshr -> sat -> SRAM din, 67 ns at SS (v*r+rshr 29, *gamma 21, rest 17); (2) a LROM path
+  into the router: read reg -> vec LUT address -> LROM (15 ns) -> router interpolation (dl, dl_r) -> score add -> chr,
+  71 ns at SS; it is functionally false for s98k (int8: interpolation never used) but timed. Same two endpoints are
+  the worst at TT (slack 4.1 / 5.4 ns) and FF. PIPE = 1: NORM in 3 steps (registers t_c, t_c*G + SH), vec LUT output
+  registered before the write (S_LUTW), router LROM output registered before the add (S_SCA; interpolation S_SC2 ->
+  S_SC3 -> S_SCA), sampled ARGMAX registered (S_ARG2), interpolated-LUT logic in vec + router removed unless the image
+  is act16 (XW = 16). Cost: +7.8% clocks/token (22,299 vs 20,691 flop; 64,739 SRAM mode with sampler).
+  Verified bit-exact: flop 24 tokens; SRAM + PIPE + sampler T = 1.25 16 tokens; act16 interp image nano_a16r with PIPE
+  + sampler 6 tokens; PIPE = 0 regressions (SRAM 16, nano_a16r 4, Caravel core 16/16). Expected: the next-longest paths
+  (unknown; get them with report_checks -group_path_count after the ECO) set the new f_max. `sim_chip.py --pipe`;
+  Caravel core parameter PIPE (default 0 = the routed layout).
+- A8: no Docker in WSL (Docker Desktop not integrated), so no cf-precheck container. Installed magic 8.3.465,
+  netgen 1.5.272, klayout 0.30.14 in micromamba env `signoff` (MAMBA_ROOT_PREFIX=~/eda/mamba); LibreLane 3.0.19 is on
+  PyPI. Plan: magic DRC + netgen LVS + KLayout DRC on the post-ECO GDS.
+- D3 (first step, negative result): pinned KV "sink" slots (StreamingLLM style; the simplest Compaction Engine
+  policy for the s98k chip's 32-slot NoPE ring). Golden option `img.meta["kv_sinks"]` (isa.Chip._attn; gen_chip
+  refuses it, no RTL). `experiments/nano/kv_sinks.py`, 8 x 1024-char val segments, chip loss: S=0 0.810, 1 0.816,
+  2 0.822, 4 0.834 (S=8 in results_kv_sinks.json) -> worse in every position bucket; no sink hardware. Same lesson as
+  the Qwen runs: dropping recent context for fixed old context does not pay. **Found instead:** loss rises with
+  position even without sinks (0.59 at chars 32-128, 0.78 at 128-512, 0.85 at 512-1024): training uses 128-char
+  segments (with the chip's 32-slot attention mask), so past 128 chars the Mamba states are out of distribution.
+  -> D1: continue QAT on longer sequences (--seq 512).
+- D1 follow-up (mixed result, tapeout model unchanged): 55 min QAT from s98k at --seq 512 (batch 8, lr 5e-4,
+  out experiments/nano/s98k_qat512, image build/nano_q512). Standard eval (2048 chars, 128-char segs): chip loss
+  0.770 vs 0.790 (fp 0.736, top-1 agree 88.5%). Long context (kv_sinks.py --chars 1024 --segs 8 --sinks 0,
+  results_kv_q512.json): 0.828 vs 0.810; by position 0.568 vs 0.594 (32-128), 0.793 vs 0.779 (128-512),
+  0.882 vs 0.849 (512-1024). So longer training sequences help mid-range but not the long tail; the 128-512 /
+  512+ rise is not just Mamba-state distribution shift. Not swapped in (would need re-synthesis and re-route for
+  a 2.5% short-context gain). Next options: longer run with --seq 1024 and lower LR, or a state-decay
+  regulariser; low priority versus tapeout tasks.
+- D2 (partial, grid still running): summarize policy on Qwen2.5-0.5B at L=2k: needle found only at 90% depth (2/2),
+  0/4 at 10% and 50%; the "summary" never contains the key (the 0.5B model copies recent notes). Matches the
+  eviction results: the summarize policy needs a stronger model (>= 1.5B) to be worth hardware.

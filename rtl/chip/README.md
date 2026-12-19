@@ -52,7 +52,7 @@ The spec is `mos/chip/isa.py`: the golden executor that every RTL result is comp
 | `SSM` | ssm | Mamba-2: per-head dt / exp(dt*A) tables, state update, `y = C.s + D x` |
 | `ATTN` | attn | write K/V, two-pass softmax (max, then exp table + reciprocal table), `P.V` |
 | `ROUTER` | router | sigmoid scores + correction bias, top-k, normalise x routed scaling, sets `eidx[]` |
-| `ARGMAX` | vec | greedy next token |
+| `ARGMAX` | vec | next token: argmax, or Gumbel-max sampling at temperature `temp` if the image has the sampler (`isa.add_sampler`, `sim_chip.py --sampler --temp tq`) |
 | `END` | sequencer | position++ and done |
 
 ## Verification (`sim_chip.py`, Verilator 5)
@@ -70,6 +70,10 @@ Results:
   build): **bit-exact**, 3× the clocks of the flop build (s98k: 69.0k vs 23.0k clocks/token over 64 tokens).
   `--sram2` checks the 2-clock-step variant of the first routed layout (`VM_SRAM = 1`, 46.0k clocks/token).
   `caravel/run_tb_caravel.sh` then drives the Caravel core over Wishbone and GPIO and matches every token.
+- `--pipe`: `mos_chip PIPE = 1`, extra pipeline registers on the longest unit paths (NORM output, LUT write, router
+  score, sampled ARGMAX), **bit-exact**, +7.8% clocks/token. Not in the routed layout yet.
+- `--sampler --temp tq`: Gumbel-max sampling at T = tq / 16 (`isa.add_sampler`), **bit-exact** in flop, SRAM and PIPE
+  builds; `TEMP=tq caravel/run_tb_caravel.sh` checks the Wishbone TEMP register and the GPIO temperature pins.
 
 ## Weight-ROM banking (`gen_chip.py --wrom-bank-aw`, `$MOS_WROM_BANK_AW`, default 8)
 `mos_wrom` is split by its high address bits into 2^N-word banks, one module each, plus an output mux. Same

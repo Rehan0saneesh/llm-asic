@@ -4,11 +4,15 @@ module tb_chip;
 `include "mos_chip_cfg.svh"
     logic clk = 0, rst_n = 0, start = 0, seq_reset = 0;
     logic [31:0] tok_in = 0;
+    logic [7:0] temp = 0;
     logic busy, done, dbg_ins_done;
     logic [31:0] tok_out;
     logic [15:0] pos, dbg_pc;
+`ifndef TB_PIPE
+`define TB_PIPE 0
+`endif
 `ifdef TB_VM_SRAM
-    mos_chip #(.VM_SRAM(`TB_VM_SRAM)) dut (.*);
+    mos_chip #(.VM_SRAM(`TB_VM_SRAM), .PIPE(`TB_PIPE)) dut (.*);
     // VMEM word a, read from the SRAM macro models (byte layout as in sky130/mos_vmem_sram.sv)
     function automatic logic signed [15:0] vmw(longint a);
         longint b = (a < R8) ? 2 * a : a + R8;
@@ -17,7 +21,7 @@ module tb_chip;
         return 16'($signed(r[8 * (b & 3) +: 8]));
     endfunction
 `else
-    mos_chip dut (.*);
+    mos_chip #(.PIPE(`TB_PIPE)) dut (.*);
     function automatic logic signed [15:0] vmw(longint a);
         return (a < R8) ? $signed(dut.g_vm.vm16[a]) : 16'($signed(dut.g_vm.vm8[a - R8]));
     endfunction
@@ -31,6 +35,7 @@ module tb_chip;
     initial begin
         if (!$value$plusargs("NTOK=%d", ntok)) ntok = 16;
         if (!$value$plusargs("TRACE=%d", trace_tokens)) trace_tokens = 0;
+        if (!$value$plusargs("TEMP=%d", temp)) temp = 0;
         $readmemh("tokens.hex", toks);
         fo = $fopen("out_tokens.txt", "w");
         ft = $fopen("trace.txt", "w");

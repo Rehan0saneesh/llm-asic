@@ -1,0 +1,11 @@
+# OpenROAD-flow-scripts environment (ORFS 19326a2, OpenROAD 2.0-12381-g01bba3695 from litex-hub conda)
+export FLOW_HOME=$HOME/eda/orfs-2024/flow
+E=$HOME/eda/mamba/envs/openroad/bin
+export OPENROAD_EXE=$E/openroad
+export OPENSTA_EXE=$E/sta
+export YOSYS_CMD=$E/yosys
+export YOSYS_EXE=$E/yosys
+export KLAYOUT_CMD=$HOME/eda/mamba/envs/klayout/bin/klayout
+export ORFS_MAKE_ARGS="TIME_CMD=env"
+export PATH=$E:$PATH
+export SKIP_CLOCK_SKEW_REPORT=1   # report_clock_skew hangs for hours on this 81k-sink tree (patched in ORFS report_metrics.tcl)

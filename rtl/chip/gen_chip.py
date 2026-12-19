@@ -94,7 +94,7 @@ def chip_params(img: isa.Image, desc, n_w: int, n_k: int, n_rq: int) -> dict:
         RWW=clog2(max_rows + L) + 1, CWW=clog2(max_cols) + 1, ACCW=int(math.ceil(math.log2(acc_bound))) + 2,
         LIDW=clog2(len(img.luts)), CAW=clog2(len(img.crom)),
         HDMAX=1 << clog2(hd), HDL=clog2(hd), TWL=clog2(T), NEMAX=1 << clog2(ne), NEL=clog2(ne),
-        TOPK=tk, TKL=clog2(tk), XW=xw)
+        TOPK=tk, TKL=clog2(tk), XW=xw, SAMPLE=int("sampler" in img.meta))
     assert gs == 1 << P["GSL"] and L == 1 << P["LANESL"]
     return P
 
@@ -104,6 +104,7 @@ def generate(img: isa.Image, out: str, wrom_bank_aw: int | None = None) -> dict:
     if wrom_bank_aw is None:
         wrom_bank_aw = int(os.environ.get("MOS_WROM_BANK_AW", "8"))
     os.makedirs(out, exist_ok=True)
+    assert not img.meta.get("kv_sinks"), "kv_sinks (pinned KV slots) is a golden-model experiment; the RTL has none"
     W, K, RQ, desc = layout(img)
     L = img.lanes
     P = chip_params(img, desc, len(W), len(K), len(RQ))

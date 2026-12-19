@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """
-Build docs.pdf: the full write-up of the MoS LLM ASIC project (concept, architecture, RTL, models, verification,
-SKY130 physical design, capabilities, issues, reproduction).
+Build docs.pdf: MOS-NanoH product specification (Part I: spec sheet, performance, interfaces, dimensions,
+certifications) and technical breakdown (Part II: every component with diagrams). Figures: docs/doc_figs.py.
   .venv/bin/python docs/make_docs_pdf.py            -> docs.pdf (repo root)
 P&R numbers come from docs/pnr_results.json (written by rtl/chip/sky130/collect_results.py after a P&R run);
 the floorplan picture from docs/fig/floorplan_cells.csv (same script).
@@ -24,7 +24,7 @@ from reportlab.lib.styles import ParagraphStyle  # noqa: E402
 from reportlab.lib.units import mm  # noqa: E402
 from reportlab.pdfbase import pdfmetrics  # noqa: E402
 from reportlab.pdfbase.ttfonts import TTFont  # noqa: E402
-from reportlab.platypus import (Image, KeepTogether, PageBreak, Paragraph, Preformatted, SimpleDocTemplate,  # noqa: E402
+from reportlab.platypus import (CondPageBreak, Image, KeepTogether, PageBreak, Paragraph, Preformatted, SimpleDocTemplate,  # noqa: E402
                                 Spacer, Table, TableStyle)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -81,8 +81,8 @@ def B(items, st="bullet"):
         story.append(Paragraph(t, S[st], bulletText="•" if st == "bullet" else "–"))
 
 
-def H1(t):
-    story.append(PageBreak())
+def H1(t, need=110):
+    story.append(CondPageBreak(need * mm))
     story.append(Paragraph(t, S["h1"]))
 
 
@@ -121,6 +121,15 @@ def T(rows, widths, head=True, bold_first_col=False):
     t.setStyle(TableStyle(st))
     story.append(t)
     story.append(Spacer(1, 8))
+
+
+def SUBFIG(title, path, width_mm, caption):
+    """H2 heading kept on the same page as its figure"""
+    from reportlab.lib.utils import ImageReader
+    iw, ih = ImageReader(path).getSize()
+    w = width_mm * mm
+    story.append(KeepTogether([Paragraph(title, S["h2"]), Image(path, width=w, height=w * ih / iw), Spacer(1, 3),
+                               Paragraph(caption, S["caption"])]))
 
 
 def FIGURE(path, width_mm, caption):
@@ -248,483 +257,536 @@ def fig_timing():
     return p
 
 
-def fig_block():
-    """Block diagram of mos_chip + Caravel core."""
-    fig, ax = plt.subplots(figsize=(6.8, 3.6), dpi=200)
-    ax.axis("off"); ax.set_xlim(0, 100); ax.set_ylim(0, 56)
 
-    def box(x, y, w, h, t, fc="#ffffff", ec=C_INK2, fs=7.5, bold=False):
-        ax.add_patch(Rectangle((x, y), w, h, facecolor=fc, edgecolor=ec, linewidth=1.0))
-        ax.text(x + w / 2, y + h / 2, t, ha="center", va="center", fontsize=fs, color=C_INK,
-                fontweight="bold" if bold else "normal")
+# ---------------------------------------------------------------- data for the new figures
+import pickle  # noqa: E402
+import sys  # noqa: E402
 
-    def arrow(x0, y0, x1, y1):
-        ax.annotate("", xy=(x1, y1), xytext=(x0, y0), arrowprops=dict(arrowstyle="->", color=C_INK2, lw=1))
+sys.path.insert(0, HERE)
+sys.path.insert(0, ROOT)
+import doc_figs as DF  # noqa: E402
 
-    box(1, 1, 98, 54, "", fc="#fafafa")
-    ax.text(3, 52.5, "mos_caravel_core (Caravel user project)", fontsize=8, color=C_INK2, va="center")
-    box(3, 30, 16, 18, "Wishbone regs\n+ GPIO mode\n(host interface)")
-    box(23, 3, 74, 46, "", fc="#ffffff")
-    ax.text(25, 46.5, "mos_chip", fontsize=8, color=C_INK2, va="center", fontweight="bold")
-    box(25, 33, 16, 10, "sequencer\n+ microcode\nROM (mos_prog)")
-    units = ["matvec", "vec", "conv", "ssm", "attn", "router"]
-    for i, u in enumerate(units):
-        box(45 + i * 8.6, 33, 8, 10, u)
-    box(45, 18, 51, 11, "hardwired ROMs (standard-cell logic)\nweights INT4 in 48 banks · group multipliers k · "
-        "requant M/SH\ntables · constants · tensor descriptors", fc="#eef4fc", fs=7)
-    box(25, 5, 13.5, 24, "clock gate\nmos_icg\n(units step on\nevery 2nd clk)", fc="#ffffff", fs=7)
-    box(45, 5, 51, 10, "VMEM: 3 OpenRAM SRAM macros\n(sky130_sram_2kbyte_1rw1r_32x512_8, 6 KB)", fc="#fde3d6", fs=7)
-    arrow(19, 39, 25, 39)
-    arrow(41, 38, 45, 38)
-    for i in range(6):
-        arrow(49 + i * 8.6, 33, 49 + i * 8.6, 29)
-    ax.plot([45, 43, 43], [35, 35, 10], color=C_INK2, lw=1)   # units <-> VMEM bus, routed left of the ROM box
-    arrow(43, 10, 45, 10)
-    ax.text(41.2, 22, "VMEM read/write", fontsize=6.3, color=C_INK2, ha="center", va="center", rotation=90)
-    fig.tight_layout()
-    p = os.path.join(FIG, "block.png")
-    fig.savefig(p)
-    plt.close(fig)
-    return p
+# multi-corner STA of the vm3_40 layout (rtl/chip/sky130/corners.tcl; SRAM macro TT liberty in every corner), 40 ns
+CORNER_STA = [
+    dict(label="SS · 100 °C · 1.60 V", setup=-28.73, hold=0.49),
+    dict(label="TT · 25 °C · 1.80 V", setup=4.14, hold=0.16),
+    dict(label="FF · −40 °C · 1.95 V", setup=17.19, hold=0.04),
+]
+for c in CORNER_STA:
+    c["fmax"] = 1000.0 / (40.0 - c["setup"])
+# worst SS paths of the same layout by segment (path_nets.py on corners.log), ns after the launching register
+PATHS = [("NORM output\n→ SRAM write",
+          [("launch", 2.98), ("v·r × + shift", 28.76), ("× γ", 20.87), ("round", 6.89), ("sat", 3.58),
+           ("→ din", 6.91)]),
+         ("LROM → router\nscore",
+          [("launch", 1.43), ("LUT addr", 10.06), ("LUT ROM", 14.66), ("interp ×", 10.11), ("round", 14.80),
+           ("score add", 20.34)])]
+IMG = None
+try:
+    import __main__
+    from mos.chip.build_nemotron import LazyTensor  # noqa: F401  (images pickled by build_nemotron)
+    __main__.LazyTensor = LazyTensor
+    IMG = pickle.load(open(os.path.join(ROOT, "build", "nano", "image.pkl"), "rb"))
+except Exception as e:  # noqa: BLE001
+    print("note: no chip image for the VMEM map:", e)
+VMAP = IMG.meta["vmap"] if IMG else None
+MS_TOK_125 = CLK_TOK / 12.5e6 * 1e3
+MS_TOK = CLK_TOK / (MHZ * 1e6) * 1e3
+
+
+def MONO(t):
+    return f"<font name='DVM'>{t}</font>"
+
+
+def PART(title, sub):
+    story.append(PageBreak())
+    story.append(Spacer(1, 70 * mm))
+    story.append(Paragraph(title, S["title"]))
+    story.append(Paragraph(sub, S["subtitle"]))
+
+
+def STATUS(t):
+    story.append(Paragraph(t, S["status"]))
+
+
+S["status"] = ParagraphStyle("status", fontName="DV-B", fontSize=8.6, leading=12, textColor=colors.HexColor("#7a4a00"),
+                             backColor=colors.HexColor("#fff4dc"), borderPadding=6, spaceBefore=4, spaceAfter=12)
+S["kicker"] = ParagraphStyle("kicker", fontName="DV-B", fontSize=9, leading=12, textColor=ACCENT, spaceAfter=2)
 
 
 # ---------------------------------------------------------------- content
 def build():
-    f_area, f_fp, f_tim, f_blk = fig_area(), fig_floorplan(), fig_timing(), fig_block()
     sr = SR
+    out = FIG
+    f_area, f_fp, f_tim = fig_area(), fig_floorplan(), fig_timing()
+    f_sys = DF.fig_system(out)
+    f_perf = DF.fig_perf(out, CORNER_STA, CLK_TOK)
+    f_pow = DF.fig_power(out, sr["power_by_activity_w"], MHZ)
+    f_die = DF.fig_die(out, R["die_um"], json.load(open(os.path.join(FIG, "floorplan_macros.json"))))
+    f_pin = DF.fig_pinout(out)
+    f_blk = DF.fig_block(out)
+    f_mod = DF.fig_model(out)
+    f_proto = DF.fig_protocol(out)
+    f_paths = DF.fig_paths(out, PATHS, 40.0)
+    f_vm = DF.fig_vmem(out, VMAP, IMG.vmem_words, IMG.r8) if IMG else None
+    flows = {
+        "matvec": DF.fig_flow(out, "matvec", [
+            ("VMEM x", "int8 activations", "mem"), ("weight ROM", "INT4 q · 8 / clock\n48 banks", "rom"),
+            ("8 MAC lanes", "Σ q·x per\n32-column group", "compute"), ("× k", "UINT8 group\nscale (ROM)", "rom"),
+            ("accumulate", "one row", "compute"), ("requantize", "(acc·M) >> SH\nsaturate 8/16 b", "compute"),
+            ("VMEM y", "or add into\nthe residual", "mem")], regs=(4,)),
+        "norm": DF.fig_flow(out, "norm", [
+            ("VMEM x", "group of n", "mem"), ("Σ x²", "48-bit sum", "compute"), ("rsqrt LUT", "256 × 16 b", "rom"),
+            ("x · r", "round >> e+8", "compute"), ("× γ", "24-bit γ (CROM)", "rom"),
+            ("round, sat", ">> SH, int8/16", "compute"), ("VMEM y", "", "mem")], regs=(1, 2), pipe=(3, 4),
+            note="solid bar: existing register · dashed bar: register added by PIPE = 1 (the routed layout's worst "
+                 "path runs from the VMEM read through x·r and ×γ to the write port)"),
+        "argmax": DF.fig_flow(out, "argmax", [
+            ("VMEM logits", "int16, 64", "mem"), ("LFSR", "16 bit, 8 steps\nper element", "compute"),
+            ("Gumbel LUT", "−ln(−ln u)\n256 × int16", "rom"), ("× tq", "T · 16, >> f11", "compute"),
+            ("+ logit", "32-bit score", "compute"), ("running max", "first max wins", "compute"),
+            ("next token", "TOK_OUT", "io")], pipe=(3,),
+            note="tq = 0: noise is 0 and the result is the plain argmax (greedy), bit-identical to the old unit"),
+        "conv": DF.fig_flow(out, "conv", [
+            ("VMEM x", "int16 channels", "mem"), ("history", "3 previous x\n(VMEM)", "mem"),
+            ("4-tap MAC", "int8 taps (CROM)", "rom"), ("+ bias", "CROM", "rom"),
+            ("requantize", "M, SH per\nchannel", "compute"), ("VMEM y", "history shifts\nby one", "mem")]),
+        "ssm": DF.fig_flow(out, "ssm", [
+            ("dt", "per head (VMEM)", "mem"), ("dt, exp(dt·A)", "2 LUTs / head", "rom"),
+            ("x, B, C", "VMEM", "mem"), ("state update", "s ← s·dA + dt·x·B\nP × N per head", "compute"),
+            ("state s", "int16 (VMEM)\n1,024 words", "mem"), ("y = C·s + D·x", "per-head scales", "compute"),
+            ("VMEM y", "int16", "mem")]),
+        "attn": DF.fig_flow(out, "attn", [
+            ("q, k, v", "VMEM", "mem"), ("KV ring", "32 slots · slot =\npos mod 32", "mem"),
+            ("pass 1", "s = q·K, max", "compute"), ("exp LUT", "p = exp(s − max)", "rom"),
+            ("pass 2", "Σp · Σp·V", "compute"), ("1 / Σp", "reciprocal LUT", "rom"),
+            ("VMEM o", "requantize", "mem")]),
+        "router": DF.fig_flow(out, "router", [
+            ("VMEM logits", "4 experts", "mem"), ("sigmoid LUT", "LROM", "rom"), ("+ bias", "correction (CROM)", "rom"),
+            ("top-2", "first max wins", "compute"), ("normalise", "reciprocal LUT\n× routed scale", "compute"),
+            ("weights, eidx", "VMEM + expert\nselect regs", "mem")], pipe=(1,)),
+    }
+    f_ver = DF.fig_verif(out, [
+        ("Golden model (mos/chip/isa.py)", "integer specification; float reference vs Hugging Face 7.8e-7", True),
+        ("RTL vs golden (Verilator)", "bit-exact: flop, SRAM, PIPE and sampler builds", True),
+        ("Caravel core", "Wishbone at random phases + GPIO: 64/64 tokens", True),
+        ("Firmware co-simulation", "host ⇄ RP2040 firmware ⇄ chip RTL: byte-identical", True),
+        ("Gate-level, routed netlist", "SKY130 cell models + PDK SRAM model: token matches", True),
+        ("Static timing, 3 corners", "SS / TT / FF with extracted parasitics", True),
+        ("Foundry sign-off", "Magic DRC, Netgen LVS, ChipFoundry precheck", False),
+        ("Silicon", "fabrication, bring-up, measurement", False)])
 
-    # ---- title
-    story.append(Spacer(1, 40 * mm))
-    P("MoS LLM ASIC", "title")
-    P("Model-on-silicon language-model chips: technical write-up of the design, verification, SKY130 physical "
-      "implementation, capabilities and open issues", "subtitle")
-    P(f"Status as of {R['date']}. Repository: <font name='DVM'>llm-asic</font>. All numbers in this document come "
-      "from runs in the repository (scripts named next to each result) unless marked as an estimate.")
-    story.append(Spacer(1, 10))
-    T([["Section", "Contents"],
-       ["1  Summary", "What exists, what works, what the chip can do, the main open issues"],
-       ["2  Concept", "Model-on-silicon, the two chip families, performance model"],
-       ["3  Numerics and weight storage", "Integer formats, ROM vs constant-multiplier matvecs"],
-       ["4  The full-chip RTL", "Microcoded vector machine, instruction set, units, VMEM, clocking"],
-       ["5  Models", "MOS-NanoH (SKY130) and Nemotron 3 Nano 30B-A3B (2 nm hand-off)"],
-       ["6  Verification", "Golden model, bit-exact simulation, Caravel interface test"],
-       ["7  SKY130 physical design", "Flop-VMEM attempt, SRAM redesign, routing: model size and banked ROM, results"],
-       ["8  Capabilities", "Interface, throughput, power, area, firmware"],
-       ["9  Issues, risks and limits", "Everything known to be missing, uncertain or wrong"],
-       ["10  Path to fabrication", "SKY130 (Caravel shuttle) and 2 nm"],
-       ["11  Reproduction", "Environment and commands"],
-       ["A  File map", "Where everything lives"]], [0.32, 0.68])
+    # ================================================================ cover
+    story.append(Spacer(1, 30 * mm))
+    P("MODEL-ON-SILICON LANGUAGE-MODEL ACCELERATOR", "kicker")
+    P("MOS-NanoH", "title")
+    P("A language model hardwired into a SKY130 chip, plugged into any computer over USB-C. "
+      "Product specification and technical reference.", "subtitle")
+    STATUS("PRELIMINARY · PRE-SILICON. Every figure in this document comes from simulation, static timing analysis "
+           "or layout in this repository, or is marked as an estimate. No chip has been fabricated or measured, and "
+           "no certification has been obtained.")
+    FIGURE(f_sys, 172, "The MOS-NanoH USB-C module: the host sends characters as token ids over a USB serial port; "
+           "an RP2040 microcontroller drives the chip, which returns the next character.")
+    T([["Part I · Product specification", "Part II · Technical breakdown"],
+       ["1 Overview and key features", "9 System architecture"],
+       ["2 Specifications at a glance", "10 Host software and protocol"],
+       ["3 Performance", "11 USB-C bridge firmware (RP2040)"],
+       ["4 Electrical and operating conditions", "12 Caravel integration"],
+       ["5 Interfaces and pinout", "13 The chip core: sequencer, ISA, VMEM, clocking"],
+       ["6 Mechanical dimensions", "14 Compute units"],
+       ["7 Certifications and compliance", "15 Hardwired ROMs and numerics"],
+       ["8 Availability and limitations", "16 The model"],
+       ["", "17 Physical implementation (SKY130)"],
+       ["", "18 Verification"],
+       ["", "19 Issues, risks and limits · 20 Roadmap · 21 Reproduction · A File map"]], [0.5, 0.5])
 
-    # ---- 1 summary
-    H1("1  Summary")
-    P("The project designs <b>model-on-silicon (MoS)</b> LLM accelerators: chips whose neural-network weights are "
-      "hardwired into the silicon as ROM, with all working state (activations, recurrent state, KV cache) in on-die "
-      "SRAM, and no external DRAM. One process-independent SystemVerilog design (<font name='DVM'>rtl/chip/</font>) "
-      "runs a NemotronH-architecture model (Mamba-2 + mixture-of-experts + attention) one token at a time.")
-    H3("What exists and is verified")
+    # ================================================================ PART I
+    PART("Part I · Product specification", f"MOS-NanoH on SKY130 (Caravel user project), layout {R['variant']}, "
+         f"status {R['date']}")
+
+    H1("1  Overview")
+    P("MOS-NanoH is a <b>model-on-silicon</b> chip: the weights of a small language model are built into the chip's "
+      "logic as read-only memory, and all of the model's working state (activations, recurrent state, attention "
+      "cache) lives in on-chip SRAM. There is no external memory and no software model on the host: the host sends "
+      "a character, the chip returns the most likely next character (or a sampled one) and keeps the whole history "
+      "in its internal state.")
+    P("The chip is built in SkyWater's open 130 nm process (SKY130) as a user project for ChipFoundry's Caravel "
+      "shuttle. The USB-C module pairs it with an RP2040 microcontroller that appears to the host as a standard USB "
+      "serial port, so it works without drivers on Linux, macOS and Windows.")
+    H3("Key features")
     B([
-        "<b>Generic full-chip RTL</b>: a microcoded vector machine with matvec, vector/norm, conv, Mamba-2 SSM, "
-        "attention and MoE-router units. Everything model-specific (weights, constants, tables, microcode) is a ROM "
-        "generated from a compiled model image.",
-        "<b>Bit-exact golden model</b> (<font name='DVM'>mos/chip/isa.py</font>) and a compiler from a Hugging Face "
-        "checkpoint to a chip image (<font name='DVM'>mos/chip/compile_chip.py</font>).",
-        "<b>Nemotron 3 Nano 30B-A3B</b> compiled to a 31.6 B-weight ROM image; the RTL configured for it is "
-        "bit-exact against the golden model with the real weights (2 tokens, 92 M cycles each).",
-        "<b>MOS-NanoH</b>: a model with Nemotron's architecture, trained for this project, built into a SKY130 chip "
-        "for ChipFoundry's Caravel user area (2.92 × 3.52 mm). The first, 366k-parameter version did not route "
-        "in that area; the tapeout version has <b>98k parameters</b> and is trained with int4 quantization-aware "
-        "fine-tuning (§5). The 366k model is archived for a larger die.",
-        f"<b>SKY130 layout (new in this revision)</b>: VMEM in 3 OpenRAM SRAM macros instead of flip-flops, and the "
-        f"weight ROM split into 48 separately synthesized banks, which is what made global routing close (§7.3). "
-        f"The RTL stays bit-exact, the Caravel host interface is tested, and place-and-route {sr['status_short']}. "
-        f"Newest: the SRAM read data is registered (a 3-clock unit step), which lifts the clock from 10 to "
-        f"{MHZ:.0f} MHz; the layout was redone and closes timing at {MHZ:.0f} MHz (§4, §7.3).",
+        "<b>98k-parameter NemotronH-architecture model</b> in hardware: Mamba-2 state-space layers, mixture-of-experts "
+        "(4 experts, top-2, plus a shared expert) and grouped-query attention, 64-character vocabulary.",
+        f"<b>~{TPS:.0f} tokens/s at {MHZ:.0f} MHz</b> (typical silicon); 181 tokens/s at the 12.5 MHz default, which "
+        "meets timing in every analysed corner.",
+        "<b>Unlimited sequence length</b>: recurrent Mamba state plus a 32-slot sliding-window KV cache; a sequence "
+        "reset starts a new conversation.",
+        "<b>On-chip sampling</b> (sampler builds): Gumbel-max sampling at temperature 0–3.75, deterministic for a "
+        "given prompt and temperature; temperature 0 is exact greedy decoding.",
+        "<b>No external memory</b>: 97,280 INT4 weights in 48 standard-cell ROM banks; 5 KB of working state in "
+        "three 2 KB SRAM macros.",
+        f"<b>~{sr['power_w'] * 1e3:.0f} mW</b> estimated at {MHZ:.0f} MHz (USB bus power is ample).",
+        "<b>Three host interfaces</b>: USB-C through the RP2040 bridge; the chip's GPIO interface for any "
+        "microcontroller; Wishbone registers for Caravel's built-in RISC-V core (UART firmware provided).",
+        "<b>Open source end to end</b>: model training, compiler, RTL, layout scripts, firmware and host tool.",
     ])
-    H3("Headline numbers, MOS-NanoH on SKY130")
-    T([["Metric", "Value"],
-       ["Die / core", f"{R['die_um'][0] / 1000:.2f} × {R['die_um'][1] / 1000:.2f} mm (Caravel user area 2.92 × 3.52 mm)"],
-       ["Model", "MOS-NanoH s98k: 5 layers (Mamba-2, MoE, Mamba-2, attention, MoE), d_model 64, 64 characters"],
-       ["Hardwired weights", "97,280 INT4 + group multipliers, as standard-cell logic in 48 ROM banks"],
-       ["Working memory (VMEM)", "3,786 words (5,066 bytes) in 3 × 2 KB OpenRAM macros"],
-       ["Standard-cell area", f"{sr['synth_cell_area_mm2']:.2f} mm² after synthesis; {sr['final_cell_area_mm2']:.2f} mm² "
-                              f"after P&R ({sr['final_util_pct']:.0f}% of the core incl. macros; spread out for routing)"],
-       ["Clock", f"{sr['clock_mhz']:.0f} MHz target ({sr['timing_summary']})"],
-       ["Throughput", f"~{CLK_TOK / 1000:.1f}k clocks/token (64-token mean) → <b>~{TPS:.0f} tokens/s at {MHZ:.0f} MHz</b> "
-                      f"(first layout: ~{TPS_2:.0f} tokens/s at 10 MHz)"],
-       ["Power (estimate)", sr["power_summary"]],
-       ["Routing", sr["route_summary"]],
-       ["Quality", "chip loss 0.790 nats/char vs 0.747 for its float weights; 88.7% top-1 agreement with float "
-                   "(the archived 366k model: 0.624)"]],
-      [0.28, 0.72])
-    H3("Main open issues (details in §9)")
-    B([
-        "The SRAM macros' timing models are <b>analytical estimates, not SPICE-characterized</b>, and only the "
-        "typical corner exists. Clock the chip conservatively; Caravel's clock is programmable.",
-        "The layout here is made with OpenROAD-flow-scripts. The submission itself has to be re-hardened in "
-        "ChipFoundry's LibreLane flow and pass their precheck (DRC/LVS); that has not been run.",
-        "<b>Antennas are not clean</b>: 452 nets violate antenna ratios on the routed wires of the current layout "
-        "(ORFS only checks the global routes). LibreLane's diode insertion and antenna repair must clear them before "
-        "submission.",
-        f"Speed (improved in this revision): the SRAM read data is now registered, so a unit step takes three "
-        f"clocks but logic fed by read data gets a full clock instead of half. The clock went from 10 to {MHZ:.0f} MHz "
-        f"(f_max ≈ 28 MHz, set by the vec-LUT path), {TPS_2:.0f} → <b>{TPS:.0f} tokens/s</b>.",
-        "Power numbers are estimates with an assumed switching activity; the earlier write-up's 2.9 mW came from "
-        "OpenSTA's default activity, which left the logic almost idle, and understated power by ~2.5× (§9).",
-        "Model quality evidence is small: MOS-NanoH is a toy (and the 98k version is weaker than the 366k one); "
-        "Nemotron on the integer chip was checked on 8 tokens.",
-        "2 nm needs a foundry partner and NDA PDK; this repository can only deliver the RTL hand-off package.",
-    ])
+    H3("Intended uses")
+    B(["Demonstrating and teaching model-on-silicon inference: the whole model, cycle by cycle, is inspectable.",
+       "A reference platform for the larger MOS chip families (same compiler, RTL and verification flow; §20).",
+       "Not a general-purpose assistant: a 98k-parameter character model writes plausible text in the style of its "
+       "training corpus (software documentation), nothing more."])
 
-    # ---- 2 concept
-    H1("2  Concept: model-on-silicon")
-    P("A conventional accelerator streams weights from DRAM/HBM for every token; decode speed is bound by memory "
-      "bandwidth. A model-on-silicon chip removes the weight traffic entirely: the weights become part of the "
-      "chip's mask set (as mask ROM or constant multipliers), so every multiply reads its weight locally. Taalas "
-      "HC1 (the \"ChatJimmy\" demo) is the public reference: an 8 B model hardwired at ~17k tokens/s.")
-    P("This project keeps that idea and adds a constraint: <b>no external memory at all</b>. The KV cache and every "
-      "piece of state live in on-die SRAM. Two chip families share one compiler, RTL style and verification flow:")
-    T([["", "MOS-1M (big)", "MOS-C (small, compacting)"],
-       ["Goal", "full 1M-token context on chip", "unlimited session length on one die"],
-       ["Model", "Qwen2.5-7B-Instruct-1M or a co-designed 8B hybrid", "Llama-3.2-3B / 1B"],
-       ["KV on die", "1M tokens INT4 (~15 GB SRAM)", "32k-token budget (~0.9 GB) + Compaction Engine"],
-       ["Size (estimate)", "~4,000–7,000 mm²: 5–8 chiplets or wafer-scale", "~370–815 mm², one die"],
-       ["Decode (estimate)", "~11.7k tok/s at 1M (Qwen), ~15.5k (hybrid)", "~12–14k tok/s over a 1M-token session"]],
-      [0.2, 0.4, 0.4])
-    P("These are outputs of <font name='DVM'>perf_model.py</font> (every constant tagged EST). Key findings of the "
-      "modelling and research so far:")
-    B([
-        "<b>At long context, attention, not weights, dominates.</b> For a 32 B hybrid at 1M context there are 206 G "
-        "attention MACs per token against 32 G weight MACs. Hardwiring weights speeds up about 1/7 of the work; the "
-        "rest needs a shared attention fabric over all SRAM banks (<font name='DVM'>docs/MOS-32B-1M.md</font>).",
-        "<b>A dense 32 B model at 1M context is not buildable</b> (68.7 GB of KV, more than a Cerebras wafer). A "
-        "3:1 DeltaNet:attention hybrid needs 17.2 GB, about 8–10 reticle dies, ~1 kW per user, $150–300 M NRE.",
-        "<b>Compaction research (Stage 1):</b> attention-score eviction and merging keep only recent facts in a "
-        "passkey test (needle at 10% depth: 0/16 for every policy); summarize-plus-pinning became the primary "
-        "Compaction Engine policy. RoPE-on-read re-indexing cost no accuracy.",
-    ])
+    H1("2  Specifications at a glance")
+    T([["Parameter", "Value", "Basis"],
+       ["Model", "MOS-NanoH s98k: 5 layers (Mamba-2, MoE, Mamba-2, attention, MoE), d_model 64, 64-symbol vocabulary",
+        "experiments/nano"],
+       ["Weights", "97,280 INT4 + UINT8 group scales, hardwired (48 ROM banks)", "compiled image"],
+       ["Working memory", "3,786 words / 5,066 bytes in 3 × 2 KB SRAM (OpenRAM)", "compiled image"],
+       ["Context", "unbounded (recurrent state) · attention window 32 tokens", "architecture"],
+       ["Decoding", "greedy, or Gumbel-max sampling T = 0–3.75 in steps of 0.25 (sampler builds)", "RTL, verified"],
+       ["Process", "SkyWater SKY130 (130 nm), sky130_fd_sc_hd standard cells, 5 metal layers", "layout"],
+       ["Design size", f"{R['die_um'][0] / 1000:.2f} × {R['die_um'][1] / 1000:.2f} mm in the Caravel user area; "
+                       f"{sr['n_cells']:,} cells, {sr['n_flops']:,} flip-flops, 3 SRAM macros", "layout"],
+       ["Clock", f"12.5 MHz default (all corners) · {MHZ:.0f} MHz typical (TT) · f_max ≈ "
+                 f"{CORNER_STA[0]['fmax']:.1f} / {CORNER_STA[1]['fmax']:.0f} / {CORNER_STA[2]['fmax']:.0f} MHz "
+                 "SS / TT / FF", "STA, extracted"],
+       ["Throughput", f"{CLK_TOK:,} clocks per token → 181 tokens/s at 12.5 MHz, {TPS:.0f} at {MHZ:.0f} MHz",
+        "RTL simulation"],
+       ["Latency per token", f"{MS_TOK_125:.1f} ms at 12.5 MHz · {MS_TOK:.2f} ms at {MHZ:.0f} MHz", "RTL simulation"],
+       ["Power", f"{sr['power_by_activity_w']['0.1'] * 1e3:.0f} mW at {MHZ:.0f} MHz (10% activity; "
+                 f"{sr['power_by_activity_w']['0.05'] * 1e3:.0f}–{sr['power_by_activity_w']['0.2'] * 1e3:.0f} mW "
+                 "for 5–20%)", "estimate"],
+       ["Host link", "USB-C, USB 1.1 full speed, CDC serial class (RP2040)", "firmware, co-simulated"],
+       ["Chip interfaces", "GPIO (6-bit token in/out, start, reset, busy, done, 4-bit temperature) · Wishbone slave",
+        "RTL, verified"],
+       ["Model quality", "0.790 nats/char on held-out text; 77.4% next-character accuracy", "golden model"]],
+      [0.2, 0.6, 0.2], bold_first_col=True)
 
-    # ---- 3 numerics
-    H1("3  Numerics and weight storage")
-    P("Every arithmetic step is integer and specified bit-exactly in Python (<font name='DVM'>mos/numerics.py</font>, "
-      "<font name='DVM'>mos/chip/isa.py</font>); the RTL must match it bit for bit.")
-    T([["Tensor", "Format", "Why"],
-       ["Weights", "INT4 q × hardwired UINT8 multiplier k per 64 input columns × per-row unit scale",
-        "One scale per row cost +56% perplexity on Nemotron; per-64 groups cost +4.6%"],
-       ["Activations", "static-scale fixed point: int8 (A8) or int16 everywhere (A16)",
-        "Static scales make every requant factor a compile-time constant. Nemotron needs A16"],
-       ["Requant", "sat((acc·M + 2^(SH−1)) >> SH), M 16-bit, SH 6-bit, hardwired per row", "No stored scales"],
-       ["Residual", "int16, one scale per layer with a rescale between layers",
-        "Nemotron's residual spans ~0.01 to ~1000 across layers"],
-       ["Nonlinearities", "256-entry tables (int8) or 257-knot interpolated tables (int16)",
-        "Exact for int8 inputs"],
-       ["RMSNorm γ", "kept as per-channel constants in the norm unit (not folded)",
-        "Folding γ≈1e-6 channels into the next matrix gave 42% error on a Nemotron layer"]],
-      [0.15, 0.45, 0.40])
-    H2("ROM vs constant-multiplier matvecs")
-    P("<font name='DVM'>mos/weights2rtl.py</font> emits two matvec styles with the same interface. Measured with "
-      "Yosys (generic CMOS estimate):")
-    T([["Unit", "Cycles/matvec", "Transistors", "Transistors/weight"],
-       ["const 16×16", "1", "228,694", "893"],
-       ["rom 16×16, 4 lanes", "65", "31,778", "124"],
-       ["const 64×64", "1", "2,185,382", "534"],
-       ["rom 64×64, 8 lanes", "513", "87,660", "21"],
-       ["rom 64×64, 16 lanes", "257", "103,360", "25"]], [0.34, 0.2, 0.23, 0.23])
-    P("At LLM scale the binding limit is how many weights fit, not raw throughput, so the <b>ROM style</b> (shared MAC "
-      "lanes streaming a hardwired ROM) is used for all large matrices. Real mask ROM is about one device per bit; "
-      "the ROM synthesized into logic gates here (as on the SKY130 chip) is the pessimistic case.")
+    H1("3  Performance")
+    H2("Decode rate")
+    P("A token takes the same number of clocks every time (the program is fixed; only data changes), "
+      f"<b>{CLK_TOK:,} clocks</b> on average over 64 tokens, so the rate is set by the clock. The chip is fully "
+      "synchronous: any clock below f_max works. The bridge firmware's default of 12.5 MHz meets timing in the slow "
+      "corner; 25 MHz is the typical-silicon operating point.")
+    FIGURE(f_perf, 168, "Figure 1. Maximum decode rate per process corner (static timing on the routed layout with "
+           "extracted wire parasitics; the SRAM macro's timing model exists for the typical corner only and is used "
+           "in all three).")
+    T([["Clock", "Tokens/s", "ms / token", "Meets timing in"],
+       ["12.5 MHz (bridge default)", "181", f"{MS_TOK_125:.1f}", "SS, TT, FF"],
+       [f"{MHZ:.0f} MHz", f"{TPS:.0f}", f"{MS_TOK:.2f}", "TT, FF (not SS)"],
+       [f"{CORNER_STA[2]['fmax']:.0f} MHz", f"{CORNER_STA[2]['fmax'] * 1e6 / CLK_TOK:.0f}",
+        f"{CLK_TOK / CORNER_STA[2]['fmax'] / 1e3:.2f}", "FF only"]], [0.3, 0.2, 0.2, 0.3])
+    P("<b>Host overhead.</b> The <font name='DVM'>G</font> command generates up to 255 tokens per request and "
+      "streams each one as it is produced, so generation runs at the chip's rate. Prompt characters are fed one "
+      "<font name='DVM'>F</font> command each, which adds one USB round trip (about 1 ms) per character.")
+    H2("Power")
+    FIGURE(f_pow, 168, "Figure 2. Power estimate with uniform switching activity (OpenROAD, typical corner). An "
+           "activity-based figure from the gate-level simulation is in progress.")
+    H2("Model quality")
+    T([["Metric (held-out text, 2,048 characters)", "Chip (integer)", "Float weights"],
+       ["Loss (nats per character)", "<b>0.790</b>", "0.747"],
+       ["Next-character accuracy", "77.4%", "—"],
+       ["Top-1 agreement with the float model", "88.7%", "—"]], [0.5, 0.25, 0.25])
+    P("Samples from the chip's bit-exact golden model, prompt <i>\"the software is provided \"</i>:")
+    T([["Decoding", "Continuation (90 characters)"],
+       ["greedy (T = 0)", "<i>that the above copyright notice and this permitted to do software without restriction, "
+                          "inc</i>"],
+       ["sampled, T = 0.5", "<i>that the same work and construes not local such third code that the library with the "
+                            "stack</i>"]], [0.2, 0.8])
+    P("At T ≥ 1 a model this small produces mostly noise. The text follows the licence boilerplate that dominates "
+      "its training corpus.")
 
-    # ---- 4 RTL
-    H1("4  The full-chip RTL")
-    FIGURE(f_blk, 170, "Figure 1. Block diagram of the SKY130 build. The same mos_chip RTL is used for Nemotron, "
-           "where the ROMs are behavioral macros and VMEM is flops (VM_SRAM = 0).")
-    P("<font name='DVM'>mos_chip.sv</font> is a microcoded vector machine. The sequencer steps a program counter "
-      "through a microcode ROM (<font name='DVM'>mos_prog</font>); each instruction has 16 32-bit fields and is "
-      "executed by exactly one unit, which reads and writes the single working memory VMEM. One pass through the "
-      "microcode processes one token; <font name='DVM'>END</font> increments the position and raises "
-      "<font name='DVM'>done</font> with the argmax next token.")
+    H1("4  Electrical characteristics and operating conditions")
+    STATUS("Not characterised. The values below are the design's analysis conditions and the Caravel platform's "
+           "supply rails, not measured limits. Absolute maximum ratings are those of the SKY130 process and the "
+           "Caravel padframe (see the foundry and ChipFoundry documentation).")
+    T([["Parameter", "Min", "Typ", "Max", "Notes"],
+       ["Core supply vccd1", "1.60", "1.80", "1.95", "V · analysed range (SS 1.60 V … FF 1.95 V)"],
+       ["I/O supply vddio", "", "3.3", "", "V · Caravel GPIO pads"],
+       ["Module supply (USB VBUS)", "4.75", "5.0", "5.25", "V · USB 2.0 specification range"],
+       ["Junction temperature (analysed)", "−40", "25", "100", "°C · FF at −40, SS at 100"],
+       ["Clock frequency", "—", "12.5", f"{CORNER_STA[0]['fmax']:.1f}", "MHz, all corners"],
+       ["Clock frequency, typical silicon", "—", f"{MHZ:.0f}", f"{CORNER_STA[1]['fmax']:.0f}", "MHz, TT corner"],
+       ["Core power", "", f"{sr['power_w'] * 1e3:.0f}", f"{sr['power_by_activity_w']['0.2'] * 1e3:.0f}",
+        f"mW at {MHZ:.0f} MHz · estimate"],
+       ["Token in → next token", "", f"{CLK_TOK:,}", "", "clock cycles (64-token mean)"],
+       ["Sequence reset", "", "11,358", "", "clock cycles (clears 3,786 VMEM words, 3 clocks each)"]],
+      [0.3, 0.09, 0.09, 0.09, 0.43], bold_first_col=True)
+    H2("Static timing by corner (routed layout, 40 ns constraint)")
+    T([["Corner", "Setup worst slack", "Hold worst slack", "f_max"]] +
+      [[c["label"], f"{c['setup']:+.2f} ns", f"{c['hold']:+.2f} ns", f"{c['fmax']:.1f} MHz"] for c in CORNER_STA],
+      [0.34, 0.22, 0.22, 0.22])
+
+    H1("5  Interfaces and pinout")
+    H2("Chip GPIO (Caravel mprj_io)")
+    FIGURE(f_pin, 172, "Figure 3. GPIO assignment. GPIO mode is selected by io25 = 1; the RP2040 bridge drives "
+           "it. All unused and input pins are pulled down by the pad defaults (rtl/chip/caravel/user_defines.v).")
+    T([["Signal", "Pins", "Dir.", "Function"],
+       ["TOK_IN[5:0]", "io8–13", "in", "token to feed (vocabulary index 0–63)"],
+       ["START", "io14", "in", "rising edge: process TOK_IN (ignored while BUSY)"],
+       ["SEQ_RESET", "io15", "in", "rising edge: clear all state, start a new sequence"],
+       ["MODE", "io25", "in", "1 = GPIO interface, 0 = Wishbone (default, pulled down)"],
+       ["TEMP[3:0]", "io26–29", "in", "sampling temperature tq / 4 (sampler builds; 0 = greedy)"],
+       ["TOK_OUT[5:0]", "io16–21", "out", "next token of the last fed token"],
+       ["BUSY", "io22", "out", "high from the clock after a command until it completes"],
+       ["DONE", "io23", "out", "toggles once per completed token"],
+       ["UART RX / TX", "io5 / io6", "", "Caravel management UART (alternative host link, firmware/caravel)"]],
+      [0.17, 0.14, 0.08, 0.61])
+    H2("Wishbone registers (base 0x3000_0000, Caravel management core)")
+    T([["Offset", "Access", "Register"],
+       ["0x00", "W", "TOK_IN: write feeds one token (ignored while busy)"],
+       ["0x04", "W", "CTRL: bit 0 = sequence reset"],
+       ["0x08", "R", "STATUS: {POS[15:0], 13'b0, gpio_mode, done_sticky, busy}; reading clears done_sticky"],
+       ["0x0C", "R", "TOK_OUT: next token"],
+       ["0x10", "RW", "TEMP: tq = T × 16, 0 = greedy (sampler builds; reads 0 otherwise)"]], [0.12, 0.12, 0.76])
+    H2("USB protocol (host ⇄ module)")
+    T([["Command", "Bytes", "Reply"],
+       ["Identify", "'I'", "ASCII line, e.g. \"MOS-NanoH s98k proto 1 vocab 64 (rp2040 bridge)\""],
+       ["Reset", "'R'", "'K' after the sequence reset completes"],
+       ["Temperature", "'T', tq", "'K'; T = tq / 16 (multiples of 4 on the bridge)"],
+       ["Feed", "'F', token", "the next token (1 byte)"],
+       ["Generate", "'G', n, token", "n tokens, each fed back and streamed as produced"],
+       ["other", "", "'?'"]], [0.18, 0.2, 0.62])
+
+    H1("6  Mechanical dimensions", need=150)
+    FIGURE(f_die, 105, "Figure 4. The user-project macro as laid out (µm grid from the routed layout): three SRAM "
+           "macros on the left edge, standard cells on the rest.")
+    T([["Item", "Dimension", "Basis"],
+       ["User-project macro (this design)", f"{R['die_um'][0] / 1000:.2f} × {R['die_um'][1] / 1000:.2f} mm "
+                                             f"({R['die_um'][0] * R['die_um'][1] / 1e6:.2f} mm²)", "layout"],
+       ["Caravel user area", "2.92 × 3.52 mm", "Caravel specification"],
+       ["SRAM macro (×3)", "683.1 × 416.5 µm each", "macro LEF"],
+       ["Standard-cell area / utilisation", f"{sr['final_cell_area_mm2']:.2f} mm² · {sr['final_util_pct']:.0f}% of "
+                                            "the core", "layout"],
+       ["Metal stack used", "met1–met5 (macros block met1–met4)", "layout"],
+       ["Caravel die and package", "set by the ChipFoundry shuttle (Caravel harness die; packaged parts per the "
+                                   "shuttle's package option); not selected yet", "—"],
+       ["USB-C module", "not yet laid out. Reference: Raspberry Pi Pico (51 × 21 mm) as the RP2040 bridge on a "
+                        "carrier with the packaged chip, USB-C receptacle and two regulators", "plan"]],
+      [0.3, 0.5, 0.2], bold_first_col=True)
+
+    H1("7  Certifications and compliance")
+    STATUS("No certification, compliance test or regulatory filing has been performed. The table lists what a "
+           "product built from this design would need, and the current status of each.")
+    T([["Standard / programme", "Applies to", "Status", "What is needed"],
+       ["ChipFoundry precheck (DRC, LVS, XOR, consistency)", "chip GDS", "not run",
+        "re-harden in LibreLane inside caravel_user_project and pass make precheck"],
+       ["SKY130 DRC / LVS sign-off (Magic, Netgen, KLayout)", "chip GDS", "tools installed, not run",
+        "run on the final GDS (§17); the router reports 0 DRC violations, which is not sign-off"],
+       ["ESD (HBM / CDM)", "chip", "not characterised",
+        "relies on the Caravel padframe's protection; test on packaged parts"],
+       ["USB 2.0 compliance (USB-IF)", "module", "not tested",
+        "compliance testing; own USB VID/PID (the firmware currently uses the Pico SDK default, Raspberry Pi's "
+        "VID 0x2E8A, which is not for product use)"],
+       ["USB Type-C (CC termination)", "module", "designed only", "5.1 kΩ Rd on CC1/CC2 in the board notes"],
+       ["FCC Part 15 Subpart B (unintentional radiator)", "module", "not tested", "EMC test of the finished module"],
+       ["CE: EMC Directive 2014/30/EU, RoHS 2011/65/EU", "module", "not tested",
+        "EMC test, RoHS declarations from the package and board suppliers"],
+       ["UKCA", "module", "not tested", "as CE"],
+       ["RoHS / REACH material declarations", "chip package, board", "not obtained",
+        "supplier declarations for the shuttle package and the PCB assembly"]],
+      [0.3, 0.13, 0.17, 0.4])
+    H2("Design verification in place of certification")
+    T([["Evidence", "Result"],
+       ["RTL against the bit-exact golden model", "bit-exact over 64 tokens (flop VMEM and SRAM VMEM)"],
+       ["Chip core with its host interface", "64/64 tokens over Wishbone and GPIO"],
+       ["Host tool ⇄ USB bridge firmware ⇄ chip RTL (co-simulation)", "byte-identical to the golden model"],
+       ["Routed gate-level netlist (SKY130 cell models)", "token matches the RTL"],
+       ["Layout", f"{sr['route_summary']}; setup and hold met at {MHZ:.0f} MHz (TT) and at 12.5 MHz in all corners"]],
+      [0.5, 0.5])
+
+    H1("8  Availability and limitations")
+    T([["Availability", "Design only. Fabrication needs a ChipFoundry Caravel shuttle slot (public reporting puts it "
+                        "around $15k for ~100 chips) after the sign-off steps in §7."],
+       ["Silicon status", "none fabricated; all numbers pre-silicon"],
+       ["Sampling", "on-chip sampling is verified in RTL but not in the current layout (needs re-synthesis)"],
+       ["Antennas", "452 nets violate antenna rules after routing; must be repaired before submission"],
+       ["SRAM timing", "the OpenRAM macro's timing is an analytical model (typical corner only)"],
+       ["Model", "a 98k-parameter character model: a demonstrator, not an assistant"]], [0.22, 0.78], head=False,
+      bold_first_col=True)
+    P("Part II §19 lists every known issue with its consequence and remedy.")
+
+    # ================================================================ PART II
+    PART("Part II · Technical breakdown", "Every component, how it works and how it was verified")
+
+    H1("9  System architecture")
+    P("Four components carry a character from an application to the chip and back: the host tool, the USB bridge "
+      "firmware, the chip's host interface (Caravel core) and the model core (mos_chip). Each layer was verified "
+      "against the same bit-exact golden model, so a mismatch anywhere would have shown up as a different token.")
+    FIGURE(f_blk, 172, "Figure 5. The chip: host interface, the mos_chip core with its sequencer, six compute units, "
+           "hardwired ROMs, the clock gate and VMEM in SRAM.")
+    T([["Component", "Implementation", "Role"],
+       ["Host tool", "host/mos_host.py (Python)", "text ⇄ token ids, protocol client; golden-model backend"],
+       ["USB bridge", "firmware/rp2040/mos_bridge.c (C, Pico SDK)", "USB CDC ⇄ chip GPIO, chip clock"],
+       ["Alternative link", "firmware/caravel/mos_fw.c (C, RISC-V)", "the chip's own management core serves the "
+                                                                     "protocol on its UART"],
+       ["Chip host interface", "rtl/chip/caravel/mos_caravel_core.sv", "Wishbone registers, GPIO synchronisers"],
+       ["Model core", "rtl/chip/mos_chip.sv + 6 units", "runs the model one token at a time"],
+       ["Model ROMs", "generated by rtl/chip/gen_chip.py", "weights, constants, tables, microcode"]],
+      [0.2, 0.38, 0.42])
+
+    H1("10  Host software and protocol")
+    P(f"{MONO('host/mos_host.py')} encodes text with the 64-symbol vocabulary ({MONO('experiments/nano/vocab.json')}), "
+      "sends the prompt with <font name='DVM'>F</font> commands, then generates with <font name='DVM'>G</font> and "
+      "decodes the stream. Backends: <font name='DVM'>serial</font> (the module, the Caravel UART firmware or the "
+      f"simulated device) and <font name='DVM'>golden</font> (runs {MONO('mos/chip/isa.py')} on the chip image, no "
+      f"hardware). {MONO('host/fake_device.py')} serves the protocol from the golden model on a pseudo-terminal.")
+    FIGURE(f_proto, 168, "Figure 6. Protocol sequence: reset, temperature, prompt feed, generation. The host waits "
+           "for each reply before the next command.")
+    CODE(".venv/bin/python host/mos_host.py --port /dev/ttyACM0 --prompt \"the software is \" -n 200\n"
+         ".venv/bin/python host/mos_host.py --port /dev/ttyACM0 -t 0.5 -i          # sampled, interactive\n"
+         ".venv/bin/python host/mos_host.py --backend golden --prompt \"the \"        # no hardware")
+
+    H1("11  USB-C bridge firmware (RP2040)")
+    P(f"{MONO('firmware/rp2040/mos_bridge.c')} turns the RP2040 into a USB CDC device and drives the chip's GPIO "
+      "interface. For each token it waits for BUSY low, puts the token on GP0–5, pulses START, and waits until BUSY "
+      "is low and DONE has toggled, then reads TOK_OUT. Temperature is set on GP17–20. The chip clock comes from "
+      "the RP2040's clock output on GP21 (125 MHz / 10 = 12.5 MHz by default, CHIP_CLOCK_DIV), or from a local "
+      "oscillator. Built with the Pico SDK to a 46 KB UF2 image.")
+    T([["RP2040", "Chip", "Signal"], ["GP0–5", "io8–13", "TOK_IN"], ["GP6", "io14", "START"],
+       ["GP7", "io15", "SEQ_RESET"], ["GP8", "io25", "MODE (held high)"], ["GP9–14", "io16–21", "TOK_OUT"],
+       ["GP15", "io22", "BUSY"], ["GP16", "io23", "DONE"], ["GP17–20", "io26–29", "TEMP"],
+       ["GP21", "clock pad", "chip clock (optional)"]], [0.2, 0.2, 0.6])
+    P(f"<b>Co-simulation.</b> {MONO('firmware/rp2040/cosim/')} compiles the unchanged firmware against a small "
+      "Pico SDK shim whose GPIO calls drive the Verilator model of the chip core, with a pseudo-terminal as the USB "
+      "port. The host tool talking to it produced byte-identical text to the golden model, greedy and at T = 1.5.")
+
+    H1("12  Caravel integration")
+    P(f"{MONO('mos_caravel_core.sv')} wraps mos_chip for the Caravel user area. GPIO inputs pass through two-flop "
+      "synchronisers and START / SEQ_RESET act on rising edges, so the external clock domain does not matter. "
+      "Commands are accepted only while the chip is idle. DONE is presented as a toggle on GPIO, so a slow "
+      "microcontroller cannot miss a one-clock pulse, and as a sticky bit plus irq[0] on Wishbone. "
+      f"{MONO('user_defines.v')} sets every pad's power-up mode, so GPIO mode works without management firmware. "
+      f"{MONO('firmware/caravel/mos_fw.c')} (1.4 KB, RISC-V) serves the USB protocol on the management UART for "
+      "boards without the RP2040.")
+
+    H1("13  The chip core: sequencer, instruction set, VMEM, clocking")
+    P("mos_chip is a microcoded vector machine. A sequencer steps through a microcode ROM of 61 instructions (one "
+      "pass per token); each instruction has 16 32-bit fields and is executed by exactly one unit, which reads and "
+      "writes the single working memory VMEM. END increments the position and raises done with the next token.")
     T([["Op", "Unit", "Purpose"],
        ["MATVEC", "matvec", "y = requant(Σ_g k_g Σ_j q·x); flags: accumulate into residual, int16 output, MoE "
-                            "indirection (tensor id += expert slot × stride)"],
+                            "expert indirection"],
        ["EMBED", "matvec", "copy one embedding row into the int16 residual"],
-       ["NORM", "vec", "(grouped) RMSNorm: 256-entry rsqrt table and per-channel γ"],
-       ["LUT", "vec", "SiLU, relu², ...: int8-indexed or int16-interpolated table"],
-       ["EWMUL", "vec", "elementwise or scalar multiply + requant (also the per-layer residual rescale)"],
-       ["CONV", "conv", "Mamba-2 depthwise causal conv1d (k = 4), history kept in VMEM"],
-       ["SSM", "ssm", "Mamba-2: per-head dt and exp(dt·A) tables, state update, y = C·s + D·x"],
-       ["ATTN", "attn", "write K/V, two-pass softmax (max, then exp + reciprocal tables), P·V; sliding-window KV"],
-       ["ROUTER", "router", "sigmoid scores + correction bias, top-k, normalise × routed scaling, sets eidx[]"],
-       ["ARGMAX", "vec", "greedy next token"],
-       ["END", "sequencer", "position++ and done"]], [0.12, 0.12, 0.76])
-    H2("VMEM and the two clocking modes")
-    P("VMEM holds every piece of state: activations, the SSM states, the conv history and the KV cache. It has "
-      "16-bit words [0, R8) and 8-bit words [R8, VM_WORDS). Every unit computes its VMEM read address from its own "
-      "registers and uses the read data in the same step. The <font name='DVM'>VM_SRAM</font> parameter selects how "
-      "VMEM is built:")
-    B([
-        "<b>VM_SRAM = 0</b> (generic, Nemotron simulation): flip-flop arrays with a combinational read. One unit step "
-        "per clock.",
-        "<b>VM_SRAM = 1</b> (the first SKY130 layout): synchronous OpenRAM macros, which only return data one clock "
-        "edge after the address is latched. Instead of rewriting six units for a read latency, the sequencer and "
-        "units run on a gated clock <font name='DVM'>gclk</font> that passes every second clock edge, so one unit "
-        "step spans two clocks. The unit RTL is unchanged and the results are bit-identical; the clock count per "
-        "token doubles. But OpenRAM drives read data after the falling edge, so logic fed by it gets half a clock.",
-        "<b>VM_SRAM = 2</b> (current SKY130/Caravel build): the same with a third cycle. The read data is registered "
-        "at the end of cycle B and the units use it in cycle C, a full clock (Figure 2). 1.5× the clocks of "
-        "VM_SRAM = 1 per token, but a 2.5× faster clock.",
-    ])
-    FIGURE(f_tim, 165, "Figure 2. One unit step with VM_SRAM = 2. Cycle A: the read address (from unit registers) "
-           "settles and the SRAM read port latches it at the end of A. Cycle B: the macro drives the read data after "
-           "the falling edge, and a register captures it at the end of B. Cycle C: the units compute from the "
-           "registered data and update at the end of C, where the SRAM write port also latches the write. The array "
-           "is written at the falling edge in the next A, before the next read is latched, so no forwarding is needed.")
-    P("Details that make the scheme work:")
-    B([
-        "<b>Byte-packed layout:</b> 16-bit word a < R8 lives at byte 2a, 8-bit word a ≥ R8 at byte a + R8; row = byte "
-        "/ 4, macro = row / 512. A 16-bit word never straddles a row. Writes use the macros' byte write mask. "
-        "The macro count follows from the model: MOS-NanoH s98k needs 5,066 bytes, so 3 macros (6,144 bytes); the "
-        "366k model needed 9,710 bytes (5 macros).",
-        "<b>Port use:</b> port 1 (read-only) serves reads, port 0 serves writes. The two never touch the array on the "
-        "same edge.",
-        "<b>Host interface:</b> start / sequence-reset pulses and the token are held in full-rate registers until the "
-        "next gclk edge, and <font name='DVM'>busy</font> is high while one is held (without that, a host polling "
-        "busy right after a command could see 'idle' and send the next command too early: the 3-clock step exposed "
-        "this as a lost token in simulation); <font name='DVM'>done</font> is reported for one clock.",
-        "<b>Clock gate:</b> <font name='DVM'>mos_icg</font> is the SKY130 integrated clock-gating cell "
-        "(<font name='DVM'>sky130_fd_sc_hd__dlclkp_4</font>) in synthesis and a latch + AND in simulation.",
-        "<b>Timing constraints</b> (<font name='DVM'>constraint.sdc</font>): gclk is a generated clock (edges 1, 2, 7 "
-        "of the clock), so unit-to-unit paths get three periods and the read address one period. The macro output "
-        "gets half a period, but only to the read register (macro select and byte multiplexer); from the register "
-        "to the units and the write port is a full period. Write-port paths launched by gclk get three periods via "
-        "a multicycle constraint (the write port is held off in A and B). With VM_SRAM = 1 the read data itself "
-        "had only half a period to reach the units and the write port, which set the first layout's clock.",
-    ])
+       ["NORM", "vec", "(grouped) RMSNorm: rsqrt table, per-channel γ"],
+       ["LUT", "vec", "SiLU, relu², …: int8-indexed or int16-interpolated table"],
+       ["EWMUL", "vec", "elementwise or scalar multiply + requantize"],
+       ["CONV", "conv", "Mamba-2 depthwise causal conv1d (k = 4)"],
+       ["SSM", "ssm", "Mamba-2 state update and output"],
+       ["ATTN", "attn", "K/V write, two-pass softmax, P·V over a 32-slot window"],
+       ["ROUTER", "router", "sigmoid + bias, top-2 experts, normalised weights"],
+       ["ARGMAX", "vec", "next token: argmax, or Gumbel-max sampling"],
+       ["END", "sequencer", "position++, done"]], [0.12, 0.12, 0.76])
+    H2("VMEM")
+    P("VMEM holds every piece of state. Words below R8 are 16-bit, the rest 8-bit; they are byte-packed into three "
+      "512 × 32-bit OpenRAM macros (read port for reads, read/write port for writes, byte write mask). The sequence "
+      "reset writes zeros to every word.")
+    if f_vm:
+        FIGURE(f_vm, 168, "Figure 7. VMEM allocation of the compiled MOS-NanoH image.")
+    H2("Clocking: a three-clock unit step")
+    P("The SRAM returns read data one clock edge after the address is latched, and OpenRAM drives it after the "
+      "falling edge. Instead of adding read latency to six units, the units run on a gated clock that ticks once "
+      "every three clocks (VM_SRAM = 2): cycle A latches the read address, cycle B registers the read data, cycle C "
+      "computes and writes. The unit RTL is unchanged and stays bit-exact; logic fed by memory gets a full clock.")
+    FIGURE(f_tim, 160, "Figure 8. One unit step. The array is written at the falling edge of the next A, before the "
+           "next read, so no forwarding is needed.")
 
-    # ---- 5 models
-    H1("5  Models")
-    T([["", "MOS-NanoH s98k (SKY130 chip)", "Nemotron 3 Nano 30B-A3B (2 nm hand-off)"],
-       ["Layers", "5: Mamba, MoE, Mamba, Attention, MoE", "52 (23 Mamba, 23 MoE, 6 attention)"],
-       ["d_model / vocabulary", "64 / 64 characters", "2,688 / 131,072"],
-       ["Mixers", "Mamba-2 4 heads × 16 (2 groups, state 8); attention 4 heads × 16, 1 KV head; MoE 4 experts × 32 "
-                  "(top-2) + shared 64", "Nemotron 3 Nano configuration"],
-       ["Weights in ROM", "97,280", "31.57 B (verified image on the SD card)"],
-       ["Instructions per token", "61", "1,029"],
-       ["VMEM", "3,786 words (5,066 bytes)", "25.26 M words (50.5 MB)"],
-       ["Activations", "int8 (A8)", "int16 everywhere (A16), per-layer residual scale"],
-       ["MAC lanes", "8", "64"],
-       ["Clocks per token (64-token mean)", f"~{CLK_TOK_FLOP / 1000:.1f}k (flop VMEM) / ~{CLK_TOK / 1000:.1f}k (SRAM VMEM, 3-clock step)",
-        "~92 M with one engine"],
-       ["ROM implementation", "case statements in 48 banks of 256 words → standard cells",
-        "behavioral DPI macro reading the ROM image"]],
-      [0.22, 0.36, 0.42])
-    H2("MOS-NanoH: two sizes and quality")
-    P("Both versions are trained on CPU on 30 MB of local documentation text (<font name='DVM'>experiments/nano/"
-      "</font>, size presets in <font name='DVM'>nano_config.py</font>). The first version (h366k: d_model 128, "
-      "364,800 matrix weights) is the model the earlier SKY130 runs used; its weight ROM could not be routed inside "
-      "the Caravel area (§7), so it is archived in <font name='DVM'>experiments/nano/h366k/</font> and "
-      "<font name='DVM'>build/nano_h366k/</font> for a larger die. The tapeout version (s98k) keeps the layer "
-      "pattern and every block type and shrinks the widths to 98,048 matrix weights (27%).")
-    P("At this size int4 weights cost much more: the float-trained s98k lost 0.32 nats/char on the chip (int16 "
-      "activations recovered only 0.02, so the loss is in the weights). A 20-minute <b>quantization-aware "
-      "fine-tune</b> fixes most of it: <font name='DVM'>train_nano.py --qat</font> runs the chip's exact grouped "
-      "int4 quantizer (<font name='DVM'>mos.numerics.quantize_weights_grouped</font>, straight-through gradient) "
-      "on every matrix the compiler quantizes and saves the float latent weights, which the compiler then "
-      "quantizes to the same values. Held-out text (2,048 characters), teacher forced:")
-    T([["", "Float", "Chip A8", "Chip next-char acc.", "Top-1 agree"],
-       ["h366k (archived)", "0.570", "0.624", "81.4%", "93.3%"],
+    H1("14  Compute units")
+    P("Every unit reads VMEM once per step and is a direct implementation of its golden-model function in "
+      f"{MONO('mos/chip/isa.py')}; the figures show the datapath of each. Colours: blue compute, orange memory, "
+      "aqua hardwired ROM.")
+    SUBFIG("14.1  matvec: matrix-vector products and embedding", flows["matvec"], 172, "Figure 9. matvec. Eight MAC lanes read eight INT4 weights per step from the "
+           "weight ROM; each 32-column group is scaled by its UINT8 multiplier k, and each row is requantized by a "
+           "hardwired (M, SH) pair. MoE layers select the expert's tensor through an indirection on the tensor id.")
+    SUBFIG("14.2  vec: RMSNorm, tables, elementwise multiply, argmax and sampling", flows["norm"], 172, "Figure 10. NORM. Σx² over the group, rsqrt from a 256-entry table, x·r, then "
+           "per-channel γ and a final rounding shift.")
+    FIGURE(flows["argmax"], 172, "Figure 11. ARGMAX with the sampler: each logit gets tq × Gumbel noise from a "
+           "table indexed by the LFSR's top byte; the largest score wins. The LFSR restarts at every sequence reset.")
+    P("LUT applies a 256-entry table (int8 input) or a 257-knot interpolated table (int16 input); EWMUL is an "
+      "elementwise or scalar multiply with requantization (also the per-layer residual rescale).")
+    SUBFIG("14.3  conv: causal depthwise convolution", flows["conv"], 172, "Figure 12. conv (Mamba-2's k = 4 conv1d). The three previous inputs per channel "
+           "are kept in VMEM and shifted after each token.")
+    SUBFIG("14.4  ssm: Mamba-2 state space", flows["ssm"], 172, "Figure 13. ssm. Per head, dt and exp(dt·A) come from two tables indexed by the "
+           "int8 dt; the P × N state is updated in place in VMEM, then y = C·s + D·x with per-head scales.")
+    SUBFIG("14.5  attn: attention over a 32-token window", flows["attn"], 172, "Figure 14. attn. The new K/V go into ring slot pos mod 32; pass 1 finds the maximum "
+           "score, pass 2 accumulates exp-table probabilities and P·V; a reciprocal table normalises.")
+    SUBFIG("14.6  router: mixture-of-experts selection", flows["router"], 172, "Figure 15. router. Sigmoid scores plus a correction bias pick the top-2 of 4 "
+           "experts; the chosen experts' ids steer the next matvecs.")
+
+    H1("15  Hardwired ROMs and numerics")
+    P(f"Everything model-specific is ROM generated by {MONO('rtl/chip/gen_chip.py')} from the compiled image: the "
+      "weights (INT4), group multipliers, requantization constants, lookup tables, per-channel constants, tensor "
+      "descriptors and the microcode. On SKY130 the ROMs are synthesized into standard-cell logic (there is no ROM "
+      "compiler); the weight ROM is split into 48 banks of 256 words, each synthesized separately, which is what "
+      "made routing close (§17).")
+    T([["Tensor", "Format", "Why"],
+       ["Weights", "INT4 q × UINT8 multiplier per 32 (chip) / 64 (Nemotron) columns × per-row scale",
+        "one scale per row cost +56% perplexity on Nemotron; groups cost +4.6%"],
+       ["Activations", "static-scale fixed point, int8 (MOS-NanoH) or int16 (Nemotron)",
+        "every requant factor becomes a compile-time constant"],
+       ["Requant", "sat((acc·M + 2^(SH−1)) >> SH), M 16-bit, SH 6-bit, per row", "no stored scales"],
+       ["Nonlinearities", "256-entry tables (int8) or 257-knot interpolated tables (int16)", "exact for int8 inputs"],
+       ["RMSNorm γ", "per-channel constants in the norm unit", "folding tiny γ into the next matrix lost accuracy"]],
+      [0.15, 0.45, 0.4])
+    P("ROM-style matvecs (shared MAC lanes streaming a hardwired ROM) were measured against constant-multiplier "
+      "matvecs with Yosys: 21–25 transistors per weight versus 534 for a 64 × 64 matrix, so the ROM style is used "
+      "for every matrix.")
+
+    H1("16  The model")
+    FIGURE(f_mod, 172, "Figure 16. MOS-NanoH s98k: the NemotronH layer pattern (Mamba-2, MoE, Mamba-2, attention, "
+           "MoE) at d_model 64.")
+    P("Trained on CPU on 30 MB of local documentation text with a 32-token attention window that matches the chip, "
+      "then fine-tuned with quantization-aware training that runs the chip's exact INT4 quantizer.")
+    T([["Model", "Float", "Chip", "Next-char acc.", "Top-1 agree"],
        ["s98k, float training", "0.652", "0.973", "71.7%", "80.7%"],
-       ["<b>s98k + QAT (tapeout)</b>", "0.747", "<b>0.790</b>", "77.4%", "88.7%"]],
-      [0.3, 0.13, 0.15, 0.22, 0.2])
-    P("(Loss in nats/char. After QAT the \"float\" column is the latent weights without quantization, which the "
-      "model no longer targets.) The 366k model's greedy continuation of \"the software is provided \" is "
-      "<i>\"as is\" ... of any kind, express or implied, including but not limited to the warranties o...</i>: it "
-      "learned the license text that dominates its corpus. Both are demonstrators of the architecture, not useful "
-      "assistants.")
-    H2("Nemotron 3 Nano on the integer chip")
-    P("The real model is compiled to a mask-ROM image (two 80 Gbit weight dies at next-generation ROM density; ~5 "
-      "at HC1-class density). Weight format INT4 + 8-bit multiplier per 64 columns: perplexity 6.37 vs 6.16 for "
-      "BF16 (+3.4%), 83.6% top-1 agreement (128 tokens, weights quantized, activations BF16). Making the "
-      "all-integer chip work needed three numerics changes, all in the RTL: int16 activations everywhere (int8 gave "
-      "0–38% top-1 agreement), a per-layer residual scale, and per-head SSM state / per-group output scales. Running "
-      "fully on the integer golden model for 8 tokens: 6/8 (75%) top-1 agreement with the float model.")
+       ["<b>s98k + QAT (tapeout)</b>", "0.747", "<b>0.790</b>", "77.4%", "88.7%"],
+       ["h366k (archived, did not route)", "0.570", "0.624", "81.4%", "93.3%"]], [0.34, 0.13, 0.13, 0.2, 0.2])
+    P("<b>Long sequences.</b> The chip's loss rises with position (0.59 at characters 32–128, 0.78 at 128–512, 0.85 "
+      "at 512–1,024). Continuing QAT on 512-character segments (55 min) lowered loss at 32–128 (0.59 → 0.57) and on "
+      "the standard evaluation (0.790 → 0.770) but raised it past 128 characters (0.85 → 0.88 at 512–1,024), so it "
+      "was not swapped in. Pinning the first KV slots (attention sinks) made it worse in every case (0.810 → 0.859 for 0 → 8 "
+      f"sinks, {MONO('experiments/nano/kv_sinks.py')}), so the chip keeps a plain sliding window.")
 
-    # ---- 6 verification
-    H1("6  Verification")
-    P("The golden executor <font name='DVM'>mos/chip/isa.py</font> is the specification. "
-      "<font name='DVM'>rtl/chip/sim_chip.py</font> generates the ROMs from a chip image, builds the testbench with "
-      "Verilator 5 and checks three things: the whole VMEM after every instruction of the first tokens, a VMEM "
-      "checksum after every token, and every output token.")
-    T([["Check", "Result"],
-       ["Float reference vs Hugging Face NemotronH (random MOS-NanoH)", "max relative error 7.8e-7"],
-       ["<b>RTL vs golden, s98k (QAT), flop VMEM, 64 tokens</b>", "<b>bit-exact</b> (120 VMEM snapshots, 64/64 "
-                                                       f"checksums, 0 token mismatches); {CLK_TOK_FLOP:,} clocks/token"],
-       ["<b>RTL vs golden, s98k (QAT), SRAM VMEM with registered read (3-clock step), 48-bank weight ROM, 64 tokens</b>",
-        f"<b>bit-exact</b> (same checks; VMEM read out of the SRAM models); {CLK_TOK:,} clocks/token. The ROM "
-        "source is byte-identical to the synthesized one"],
-       ["RTL vs golden, s98k, SRAM VMEM with the 2-clock step of the first layout (16 tokens)",
-        f"bit-exact; {CLK_TOK_2:,} clocks/token (64-token mean)"],
-       ["<b>Caravel core (Wishbone at random clock phases + GPIO), s98k, 3-clock step</b>",
-        "<b>64/64 tokens</b> identical to the golden-checked run (<font name='DVM'>caravel/run_tb_caravel.sh</font>)"],
-       ["Banked vs monolithic weight ROM (12 and 48 banks)", "bit-exact"],
-       ["h366k: flop and SRAM VMEM 64 tokens, Caravel 64/64, A16 + per-layer residual, DPI ROMs",
-        "bit-exact (earlier revision)"],
-       ["RTL vs golden, Nemotron 3 Nano, real weights, 2 tokens × 92 M cycles",
-        "bit-exact (25.3 M-word VMEM identical after token 0)"]], [0.52, 0.48])
-    P("The Nemotron check caught a real bug: the rounding helper overflowed when the shift was at least its width "
-      "(rows with near-zero weights get SH = 63), turning values that should round to 0 into −1. It is fixed in "
-      "<font name='DVM'>mos_lib.sv</font>.")
-    P("<b>Not yet done:</b> gate-level simulation of the synthesized netlist, simulation with OpenRAM's own "
-      "Verilog model (the project uses a delay-free model with identical port timing), and post-layout timing "
-      "simulation.")
-
-    # ---- 7 physical
-    H1("7  SKY130 physical design")
-    P("Flow: Yosys + ABC synthesis to <font name='DVM'>sky130_fd_sc_hd</font> (<font name='DVM'>rtl/chip/sky130/"
-      "synth.sh</font>), then OpenROAD-flow-scripts (ORFS, commit 19326a2; OpenROAD 2.0-12381) floorplan → "
-      "placement → clock-tree synthesis → global and detailed routing → GDS, driven step by step by "
-      "<font name='DVM'>run_pnr_full.sh</font>. The die is 2.90 × 3.50 mm, inside the Caravel user area.")
-    H2("7.1  First attempt: 366k model, VMEM in flip-flops (failed to route)")
-    T([["Stage", "Result"],
-       ["Synthesis", f"{OLD['cell_area_mm2']:.2f} mm² of cells, 395,016 cells. VMEM = 77,680 enable flip-flops "
-                     "(2.33 mm², 52%) plus a ~0.30 mm² read multiplexer"],
-       ["Placement", "the resizer inserted 39,494 buffers on 192k slew-violating nets (VMEM broadcast nets), raising "
-                     "utilization from 46% to 67% (130–160% locally) → detailed placement failed (DPL-0036); fixed "
-                     "with an incremental re-spread"],
-       ["Timing", "25 MHz impossible: the one-cycle SSM state update (four chained multipliers, three runtime barrel "
-                  "shifters, saturate, VMEM write) is ~71 ns after placement; met at 10 MHz (+28.6 ns slack)"],
-       ["Clock tree", "81,370 sinks → 7,717 buffers, depth 9–10. ORFS's report_clock_skew hung for > 1.5 h "
-                      "(worked around)"],
-       ["Global routing", "<b>failed</b>: ~214k overflowing routing cells after 10 iterations, spread evenly over the "
-                          "die. Wirelength ≈ 53 m vs ≈ 55–60 m of usable tracks after the power grid"]],
-      [0.18, 0.82])
-    P("The flop array was the problem: half the cell area, a 77k-bit read multiplexer converging on one 16-bit bus, "
-      "77k clock sinks and broadcast write nets to every bit. That was the diagnosis at the time. Three fixes were "
-      "considered: latch-based VMEM (half the area, still the multiplexer), SRAM macros (removes the array's wiring "
-      "entirely, needs synchronous reads) and a smaller model. SRAM macros were chosen; §7.3 shows the flop array "
-      "was only part of the problem.")
-    H2("7.2  The SRAM redesign")
-    B([
-        "<b>Macro:</b> <font name='DVM'>sky130_sram_2kbyte_1rw1r_32x512_8</font> from efabless/sky130_sram_macros "
-        "(OpenRAM; 512 × 32 bit, byte write mask, one read/write and one read port; 683.1 × 416.5 µm; "
-        "<font name='DVM'>vccd1</font>/<font name='DVM'>vssd1</font> power pins, Caravel's convention). It is a "
-        "widely used OpenRAM configuration in Caravel projects. ORFS ships a larger 128×256 macro "
-        "(1.14 × 0.63 mm per 32 kbit); for the 366k model's 9.7 KB, five 2 KB macros were smaller in total (1.42 vs 2.17 mm²).",
-        "<b>Placement:</b> one column of macros on the left edge of the core (five for the 366k model, three for "
-        "s98k; pins on their top and bottom edges face ~111 µm routing channels); the standard cells use the rest of "
-        "the die. The macros block metal 1–4; only metal 5 crosses them.",
-        "<b>Power:</b> the macros' rings connect to the core's metal-4/metal-5 grid; OpenROAD's power-grid check "
-        "reports every VDD and VSS stripe connected.",
-        "<b>RTL:</b> §4 (two-clock step). <b>Clock:</b> first targeted at 20 MHz, which failed after placement by "
-        "9.5 ns: logic fed by SRAM read data only gets half a period (25 ns), and the worst such path (vec unit, "
-        "through the LUT ROM to the write port) needs ~34.5 ns. Retargeted to <b>10 MHz</b>: half a period is 50 ns, "
-        "leaving ~15 ns for the SRAM's real access time, which the analytical model does not capture. That was "
-        f"the first routed layout (§7.3, run G). The current build registers the read data (§4, VM_SRAM = 2) and "
-        f"runs at <b>{MHZ:.0f} MHz</b> (§7.4).",
-    ])
-    FIGURE(f_area, 160, "Figure 3. Silicon area after synthesis (before placement buffering). Moving VMEM into SRAM "
-           "removes 2.9 mm² of flip-flops and multiplexers; the 98k model takes the standard cells from 1.58 to "
-           f"{SR['synth_cell_area_mm2']:.2f} mm² and the macros from 5 to 3.")
-    H2("7.3  Routing: the weight ROM, model size, ROM banking and cell padding")
-    P("With VMEM in SRAM, the 366k design still did not route. Every global-routing run left about 200k overflowing "
-      "routing cells (gcells), whatever the placement: density 0.45 with routability-driven placement gave 290k, "
-      "density 0.70 with an incremental re-spread 213k → 207k (iterations 5 → 10). Cutting the placed wirelength "
-      "from 72.6 m to 48.8 m did not change the overflow. The router's real capacity after the power grid, the "
-      "macros and its 20% layer derating is only ~45 m, and the congested cells were ~2.8× oversubscribed. The "
-      "cause was the hardwired weight ROM: 1.45 Mbit of int4 weights synthesized into random logic. "
-      "With the user's agreement the model was cut to 98k weights (§5) and the 366k model archived.")
-    P("The 98k design still had a single hotspot, not die-wide congestion. The ROM's port nets located it: the "
-      "weight ROM next to the matvec unit. Synthesized as one module, the ROM is 32 output functions of 14 "
-      "address bits that ABC optimizes together, so the logic is shared across the whole ROM and the placer packs it "
-      "into one tightly wired cluster. Spreading the cells does not help, because the nets just get longer. "
-      "The fix is in the ROM generator (<font name='DVM'>gen_chip.py banked_rom</font>): split the "
-      "weight ROM by its high address bits into banks, each its own module (so ABC optimizes each bank separately), "
-      "and select the bank output with a small multiplexer. It is functionally identical (bit-exact) and costs "
-      "about 7% more cells. Total placed wirelength was ~6–7.5 m in every 98k run, so the problem was purely local.")
-    T([["98k-model run", "Weight ROM", "Placement", "Overflowing gcells (iteration 5 → later)"],
-       ["A", "monolithic", "density 0.70", "50,637"],
-       ["B", "monolithic", "density 0.45, routability-driven", "81,442 (resizer buffers 5.8k → 19.3k)"],
-       ["C", "12 banks × 1,024 words", "density 0.70", "28,041 → 26,929"],
-       ["D", "12 banks × 1,024 words", "density 0.50, layer adjustment 0.10", "17,903 → 16,280 (stalls)"],
-       ["<b>E</b>", "<b>48 banks × 256 words</b>", "<b>density 0.40, layer adjustment 0.10</b>",
-        "<b>502 → 62 → 6 → 0</b>"]], [0.14, 0.24, 0.3, 0.32])
-    P("Run E closes global routing with no overflow on any layer (13.6 m of wire at 18.6% average track usage), "
-      "but detailed routing then started at 668k violations (348k met1 shorts) and was still at 504k after two "
-      "one-hour iterations: the ROM banks pack cells so tightly that the lowest metal layer, which also carries the "
-      "power rails and most pin access, runs out of room between cells. Two placement and routing settings fix "
-      "this: <b>cell padding</b> (empty sites left on each side of every cell during placement) and a stronger "
-      "global-routing derating on met1 and met2 (0.30 / 0.20 instead of 0.10), so the global router does not "
-      "promise met1 capacity the detailed router cannot use.")
-    T([["Run", "Padding (sites/side)", "Global route", "Detailed-route violations by iteration"],
-       ["E", "0", "0 overflow", "668,105 → 504,077 (~1 h per iteration; stopped)"],
-       ["F", "2", "0 overflow", "269,023 → 9,438 (iter. 7) → 423 → ~140, stalls in one 200 × 120 µm spot of "
-                                "high-fanout bank-select nets"],
-       ["<b>G</b>", "<b>3</b>", "<b>0 overflow</b>", "<b>228,734 → 21,660 → 1,003 → 100 → 6 → 0</b> (21 iterations, ~75 min)"]],
-      [0.08, 0.17, 0.15, 0.6])
-    P("Run G routes with no DRC violations and reaches GDS. Its settings are now the defaults in "
-      "<font name='DVM'>config.mk</font> (<font name='DVM'>PLACE_DENSITY</font> 0.40, "
-      "<font name='DVM'>ROUTING_LAYER_ADJUSTMENT</font> 0.10 with met1 0.30 / met2 0.20, cell padding 3, plus the "
-      "re-spread after resizing) and in <font name='DVM'>gen_chip.py</font> (bank size 256 words). The design uses "
-      "about a quarter of the core: for a model-on-silicon chip in standard-cell ROM, wires, not cells, limit how "
-      "many weights fit.")
-    P("<b>Post-route repair (run G, the first layout).</b> The final report extracts the real wire parasitics (OpenRCX). On the routed wires, "
-      "86 drivers of long ROM bank-select and address nets (0.7–0.95 mm, fanout ~20) were over the 1.5 ns slew "
-      "limit (1,233 pins, worst 2.37 ns) and 86 over max capacitance. The flow's own repair works from placement and "
-      "global-route estimates, which put these nets' wire capacitance 2.5–3× below extraction: coupling between "
-      "the densely packed ROM wires is not in the estimate. <font name='DVM'>post_route_eco.tcl</font> repairs only "
-      "the nets that fail after extraction (all other nets marked dont-touch, wire capacitance scaled 3×), then "
-      "re-legalizes and re-routes. Two rounds added 291 buffers on 275 nets and resized 27 cells; detailed routing "
-      "closed again with 0 violations. Slew violations fell from 1,233 to 45 pins, capacitance from 86 to 1, and "
-      "setup slack rose to +23.0 ns.")
-    P("<b>Antennas are not clean.</b> ORFS checks antenna ratios only on the global routes, where 8 nets failed. "
-      "Checking the routed wires (now <font name='DVM'>antenna_dr.tcl</font>, run by the flow) shows 430 failing "
-      "nets in the first routed layout and 677 nets (790 gate pins) in the repaired one, mostly side-area ratios on "
-      "met1 and met3. Diodes added after routing did not help: the router connected them through met3, and a diode "
-      "only protects the wire it is connected to at or below its own layer. Antenna repair is therefore left to the "
-      "submission flow (LibreLane hardening, §10), which inserts diodes before routing; see §9.")
-    P(f"<b>Run H: registered read data, {MHZ:.0f} MHz (the current layout).</b> The same settings with the "
-      "three-clock step (§4, VM_SRAM = 2) and a 40 ns clock. Synthesis is unchanged in size (1.20 mm²). Placement "
-      "met timing with +3.5 ns and clock-tree synthesis with +2.5 ns; the critical path is now the SRAM read "
-      "register through the vec unit's LUT ROM to the SRAM write port (~35 ns in one clock), so f_max is about "
-      "28 MHz. Detailed routing converged like run G (230,428 → 21,373 → 1,487 → 97 → 15 → 0 in 23 iterations). "
-      "No post-route repair was run on this layout, so its slew and antenna counts are the flow's own "
-      "(table below); the post_route_eco.tcl rounds of run G would apply unchanged.")
-    H2("7.4  Results (98k model, SRAM VMEM with registered read, banked ROM; run H)")
+    H1("17  Physical implementation (SKY130)")
+    P("Flow: Yosys + ABC synthesis to sky130_fd_sc_hd, then OpenROAD-flow-scripts (ORFS 19326a2, OpenROAD "
+      f"2.0-12381): floorplan, placement, clock tree, global and detailed routing, GDS ({MONO('run_pnr_full.sh')}).")
+    FIGURE(f_fp, 100, "Figure 17. Placement: SRAM macros (orange) and standard-cell density (blue).")
+    FIGURE(f_area, 160, "Figure 18. Area after synthesis for the three builds: SRAM instead of flip-flop VMEM "
+           "removed 2.9 mm²; the 98k model halved the cells again.")
+    H2("How the design was made to route")
+    B(["<b>VMEM in SRAM.</b> The first build kept VMEM in 77,680 flip-flops (52% of the area) and failed global "
+       "routing with ~214k overflowing cells.",
+       "<b>Smaller model.</b> With SRAM the 366k-weight ROM still overflowed ~200k cells: the router's real "
+       "capacity is ~45 m of wire. The model was cut to 98k weights.",
+       "<b>Banked ROM.</b> Synthesized as one module the ROM became one dense cluster (50,637 overflowing cells); "
+       "48 banks of 256 words route with zero overflow.",
+       "<b>Cell padding.</b> Three empty sites beside every cell and stronger met1/met2 derating let detailed "
+       "routing converge: 228,734 → 21,660 → 1,003 → 100 → 6 → 0 violations."])
+    H2("Results (current layout)")
     T([["Stage", "Result"]] + [[k, v] for k, v in sr["table"]], [0.22, 0.78])
-    FIGURE(f_fp, 115, "Figure 4. Final placement: the three SRAM macros (orange) and standard-cell area density "
-           "(blue: fraction of each 40 × 40 µm bin covered by cells).")
+    H2("Timing: the critical paths")
+    FIGURE(f_paths, 168, "Figure 19. The two worst setup paths in the slow corner, by segment (names recovered "
+           "from the flat netlist with rtl/chip/sky130/path_nets.py). Both are long single-step datapaths: the NORM "
+           "output with two multipliers in series, and a table read feeding the router's interpolation.")
+    P("The RTL option <font name='DVM'>PIPE = 1</font> splits both paths: NORM in three steps, registered table "
+      "output in the router and the vec LUT, a registered sampler score, and no interpolation logic when the model "
+      "does not use it. It is bit-exact in every configuration and costs 7.8% more clocks per token; its speed gain "
+      "will be measured by the next layout.")
 
-    # ---- 8 capabilities
-    H1("8  Capabilities")
-    P("The MOS-NanoH chip is a complete, self-contained character-level language model: give it a character, it "
-      "returns the most likely next character and updates its internal state (SSM states, conv history and a "
-      "32-slot sliding-window KV cache) so the next token sees the whole history.")
-    T([["Capability", "Detail"],
-       ["Model", "NemotronH architecture (Mamba-2 SSM + MoE with 4 routed experts, top-2, + shared expert + GQA "
-                 "attention), 5 layers, d_model 64, 98k weights, 64-symbol vocabulary"],
-       ["Context", "unbounded for the Mamba layers (recurrent state); attention sees a 32-token sliding window"],
-       ["Decoding", "greedy (argmax). No sampling unit"],
-       ["Host interface 1", "Wishbone slave at 0x3000_0000 for Caravel's RISC-V management core: 0x00 write token, "
-                            "0x04 sequence reset, 0x08 status {pos, gpio_mode, done, busy}, 0x0C next token"],
-       ["Host interface 2", "standalone GPIO mode (io[25] = 1): token in on io[13:8], start io[14], reset io[15]; "
-                            "next token on io[21:16], busy io[22], done toggles on io[23]"],
-       ["Interrupt", "irq[0] = done"],
-       ["Throughput", f"~{CLK_TOK / 1000:.1f}k clocks/token: ~{TPS:.0f} tokens/s at {MHZ:.0f} MHz (Caravel's clock "
-                      "is programmable; slower always works)"],
-       ["Power", sr["power_summary"]],
-       ["State reset", "sequence reset clears all of VMEM (3,786 steps) and the position counter; the SRAM is "
-                       "undefined at power-up, so firmware must issue a sequence reset first"]],
-      [0.2, 0.8])
-    P("Minimal Caravel firmware (C):")
-    CODE("#define MOS ((volatile uint32_t*)0x30000000)\n"
-         "MOS[1] = 1;                                 // new sequence (clears VMEM)\n"
-         "for (char *p = prompt; *p; p++) { MOS[0] = idx(*p); while (MOS[2] & 1); }\n"
-         "for (int i = 0; i < n; i++) { int t = MOS[3]; putchar(vocab[t]); MOS[0] = t; while (MOS[2] & 1); }")
-    P("<b>The same RTL at scale.</b> Configured for Nemotron 3 Nano, one engine with 64 MAC lanes takes ~92 M clocks "
-      "per token. A product-class chip (thousands of tokens/s) would replicate the matvec, SSM and attention engines "
-      "per layer (on the order of 10^4 MAC lanes across dies), use mask-ROM macros for the weights and SRAM "
-      "macros for VMEM.")
+    H1("18  Verification")
+    FIGURE(f_ver, 168, "Figure 20. Verification ladder: each level was checked against the bit-exact golden model.")
+    T([["Check", "Result"],
+       ["RTL vs golden, flop VMEM, 64 tokens", f"bit-exact (VMEM after every instruction, checksums, tokens); "
+                                               f"{CLK_TOK_FLOP:,} clocks/token"],
+       ["RTL vs golden, SRAM VMEM 3-clock step, 64 tokens", f"bit-exact; {CLK_TOK:,} clocks/token"],
+       ["Sampler (T = 1, 1.25, 1.5) in flop, SRAM and PIPE builds", "bit-exact"],
+       ["PIPE = 1 (flop, SRAM, act16 interpolation image)", "bit-exact"],
+       ["Caravel core, Wishbone at random phases + GPIO", "64/64 tokens; with temperature: 16/16"],
+       ["Host ⇄ RP2040 firmware ⇄ chip RTL", "byte-identical to golden (greedy 90 tokens, T = 1.5)"],
+       ["Routed gate-level netlist (iverilog, SKY130 cell models, PDK SRAM model)", "token matches"],
+       ["Nemotron 3 Nano RTL vs golden, real weights, 2 tokens × 92 M cycles", "bit-exact"]], [0.55, 0.45])
 
-    # ---- 9 issues
-    H1("9  Issues, risks and limits")
+    H1("19  Issues, risks and limits")
     P("Severity: <b>High</b> = can stop a working chip or invalidate a claim; <b>Medium</b> = needs work before "
       "tapeout or limits the result; <b>Low</b> = known limitation.")
     rows = [["#", "Severity", "Issue", "Consequence / what to do"]]
@@ -732,68 +794,44 @@ def build():
         rows.append([str(i), sev, a, b])
     T(rows, [0.04, 0.1, 0.38, 0.48])
 
-    # ---- 10 fabrication
-    H1("10  Path to fabrication")
-    H2("SKY130 through a ChipFoundry Caravel shuttle (you can do this)")
-    B([
-        "Create a project from ChipFoundry's <font name='DVM'>caravel_user_project</font> template and install their "
-        "PDK (sky130A), LibreLane and Caravel with <font name='DVM'>make setup</font>.",
-        "Copy <font name='DVM'>rtl/chip/*.sv</font>, <font name='DVM'>rtl/chip/sky130/mos_vmem_sram.sv</font>, "
-        "<font name='DVM'>build/nano/rtl/gen/*</font> and <font name='DVM'>mos_caravel_core.sv</font> into "
-        "<font name='DVM'>verilog/rtl/</font>; replace the wrapper with ours. Add the SRAM macro "
-        "(<font name='DVM'>sky130_sram_2kbyte_1rw1r_32x512_8</font>, which the template's PDK setup provides or "
-        "<font name='DVM'>get_sram.sh</font> fetches) to the LibreLane macro list.",
-        "Harden <font name='DVM'>mos_caravel_core</font> with LibreLane using this layout's die, clock, macro "
-        "placement and SDC, then the wrapper. Our ORFS result is the feasibility and timing reference.",
-        "Run <font name='DVM'>make precheck</font> (DRC, LVS, XOR) and a gate-level simulation; replay the "
-        "<font name='DVM'>sim_chip.py</font> vectors through the Caravel testbench.",
-        "Submit. Recent public reporting puts a Caravel slot at ~$15k for ~100 chips.",
-    ])
-    H2("2 nm (needs a foundry partner)")
-    P("There is no public 2 nm PDK (TSMC N2, Samsung SF2, Intel 18A and Rapidus are all under NDA, and a mask set "
-      "costs tens of millions of dollars). The deliverable is the process-independent RTL plus the Nemotron "
-      "configuration and ROM bit image on the SD card. A partner would replace the behavioral ROMs with their "
-      "mask-ROM compiler output from the same bits, replace VMEM with their SRAM macros (the VM_SRAM interface added "
-      "in this revision is the template), replicate engines for throughput, and harden with their PDK.")
+    H1("20  Roadmap")
+    H2("To fabrication on SKY130")
+    B(["Re-harden mos_caravel_core and the wrapper in LibreLane inside ChipFoundry's caravel_user_project, with "
+       "this layout's die, macro placement and constraints, the sampler and PIPE = 1.",
+       "Repair antennas (diodes before detailed routing), run Magic DRC, Netgen LVS and make precheck.",
+       "Submit to a shuttle; build the USB-C module; bring up and measure."])
+    H2("Larger chips from the same design")
+    P("The compiler, RTL and verification flow are process-independent. The same RTL configured for Nemotron 3 "
+      "Nano 30B-A3B is bit-exact against its golden model with the real weights (31.6 B-weight ROM image, 1,029 "
+      "instructions per token). A product-class chip would replicate the engines per layer and use mask-ROM and "
+      "SRAM macros of an advanced process (needs a foundry partner and an NDA PDK). Two families are planned: "
+      "MOS-1M (full 1M-token context on chip, multi-die) and MOS-C (one die with a Compaction Engine).")
 
-    # ---- 11 reproduction
-    H1("11  Reproduction")
-    H2("Environment (this machine: WSL2 Ubuntu 26.04, 31 GB RAM, 12 cores)")
-    CODE("python3 -m venv .venv && .venv/bin/pip install numpy           # + torch/transformers for model work\n"
-         "# EDA, user space under ~/eda (see CONTINUE.md):\n"
-         "#   micromamba env 'openroad': litex-hub openroad=2.0_12381_g01bba3695, yosys 0.38, fmt=8\n"
-         "#   micromamba env 'klayout' (conda-forge klayout 0.30); ORFS cloned at ~/eda/orfs-2024 @ 19326a2\n"
-         "#   ~/eda/orfs-env.sh exports FLOW_HOME, OPENROAD_EXE, OPENSTA_EXE, YOSYS_CMD, KLAYOUT_CMD, ...\n"
-         "rtl/chip/sky130/get_sram.sh                                     # OpenRAM macro -> ~/eda/sram")
-    H2("Model (CPU)")
-    CODE(".venv/bin/python experiments/nano/train_nano.py --minutes 60 --out experiments/nano/s98k_fp   # float\n"
-         ".venv/bin/python experiments/nano/train_nano.py --init experiments/nano/s98k_fp --qat \\\n"
-         "    --minutes 20 --lr 1e-3 --warmup 100                                  # QAT -> experiments/nano\n"
-         ".venv/bin/python -m mos.chip.build_nano                               # -> build/nano/image.pkl\n"
-         "# the archived 366k model: MOS_NANO_DIR=experiments/nano/h366k ... --out build/nano_h366k")
-    H2("Verify, synthesize, place and route")
-    CODE(".venv/bin/python rtl/chip/sim_chip.py build/nano/image.pkl            # flop VMEM, bit-exact check\n"
-         ".venv/bin/python rtl/chip/sim_chip.py build/nano/image.pkl --sram     # SRAM VMEM, bit-exact check\n"
-         "# ROM banking: gen_chip.py --wrom-bank-aw N or $MOS_WROM_BANK_AW (default 8 = 256-word banks)\n"
-         "rtl/chip/caravel/run_tb_caravel.sh                                     # Wishbone/GPIO test\n"
-         "source ~/eda/orfs-env.sh && rtl/chip/sky130/synth.sh                  # ~15 min -> out/1_synth.v\n"
-         "rtl/chip/sky130/run_pnr_full.sh            # floorplan .. GDS (~3 h; detailed route ~18 GB RAM)\n"
-         ".venv/bin/python rtl/chip/sky130/collect_results.py                    # -> docs/pnr_results.json\n"
-         ".venv/bin/python docs/make_docs_pdf.py                                 # -> docs.pdf")
+    H1("21  Reproduction")
+    CODE(".venv/bin/python experiments/nano/train_nano.py --init experiments/nano/s98k_fp --qat --minutes 20\n"
+         ".venv/bin/python -m mos.chip.build_nano                           # -> build/nano/image.pkl\n"
+         ".venv/bin/python rtl/chip/sim_chip.py build/nano/image.pkl --sram  # bit-exact check\n"
+         "    # options: --sampler --temp 16 (sampling), --pipe (PIPE = 1)\n"
+         "rtl/chip/caravel/run_tb_caravel.sh                                 # Wishbone / GPIO test\n"
+         "source ~/eda/orfs-env.sh && rtl/chip/sky130/synth.sh   # synthesis\n"
+         "rtl/chip/sky130/run_pnr_full.sh                        # floorplan .. GDS\n"
+         "rtl/chip/sky130/gls/run_gls.sh <6_final.v> <dir> 1 0               # gate-level simulation\n"
+         "ODB=.. SDC=.. SPEF=.. openroad -no_init -exit rtl/chip/sky130/corners.tcl\n"
+         ".venv/bin/python rtl/chip/sky130/collect_results.py   # -> docs/pnr_results.json\n"
+         ".venv/bin/python docs/make_docs_pdf.py                 # -> docs.pdf")
 
-    # ---- appendix
     H1("A  File map")
     T([["Path", "What"]] + FILES, [0.4, 0.6])
 
     doc = SimpleDocTemplate(os.path.join(ROOT, "docs.pdf"), pagesize=A4, leftMargin=18 * mm, rightMargin=18 * mm,
-                            topMargin=18 * mm, bottomMargin=16 * mm, title="MoS LLM ASIC: technical write-up",
-                            author="llm-asic project")
+                            topMargin=18 * mm, bottomMargin=16 * mm, title="MOS-NanoH: product specification and "
+                            "technical reference", author="llm-asic project")
 
     def footer(canv, d):
         canv.saveState()
         canv.setFont("DV", 7.5)
         canv.setFillColor(INK2)
-        canv.drawString(18 * mm, 9 * mm, "MoS LLM ASIC: technical write-up")
+        canv.drawString(18 * mm, 9 * mm, "MOS-NanoH · product specification and technical reference · PRELIMINARY")
         canv.drawRightString(A4[0] - 18 * mm, 9 * mm, f"{d.page}")
         canv.restoreState()
 
@@ -801,90 +839,47 @@ def build():
 
 
 ISSUES = [
-    ("High", "OpenRAM macro timing is <b>analytical</b> (generator estimate, not SPICE), typical corner only "
-             "(TT, 1.8 V, 25 °C)",
-     "STA results involving the SRAM are not sign-off quality. Clock conservatively (the design is fully "
-     "synchronous, so a slower clock always works); Caravel's clock is programmable"),
-    ("High", "No DRC/LVS sign-off has been run (ORFS on SKY130 does not run the foundry Magic/Netgen decks)",
-     "Re-harden in ChipFoundry's LibreLane flow and pass <font name='DVM'>make precheck</font> before submitting"),
-    ("High", "This project has no silicon evidence for the OpenRAM macro (its behaviour across process, voltage "
-             "and temperature is unverified here)",
-     "Check ChipFoundry's current recommendation and measured data for SRAM macros. Mitigation in the design: VMEM is behind one "
-     "module (mos_vmem_sram), so swapping the macro is local"),
-    ("High", "The ORFS layout has 452 antenna-violating nets (491 gate pins) on the routed wires (the first "
-             "layout: 430, and 677 after its post-route repair); the flow checks only the global routes. "
-             "Post-route diodes were connected through met3 and did not help",
-     "Antenna damage is a yield risk, so this must be clean before submission: re-harden in LibreLane with its "
-     "diode insertion and antenna repair and check with its sign-off antenna step"),
-    ("Medium", "Only the typical standard-cell corner is analysed by this ORFS platform",
-     "Run multi-corner (SS/FF, temperature) STA in the submission flow"),
-    ("Low", "Speed: the clock is now limited by the vec-LUT path (SRAM read register → LUT ROM → write port, ~35 ns "
-            "in one clock), f_max ≈ 28 MHz. (The first layout's half-clock read path, which held it at 10 MHz, "
-            "is fixed by the registered read data.)",
-     "Pipelining the vec LUT (a fourth cycle per step only for LUT ops) would be next; the SSM chain (~71 ns) "
-     "now has three clocks and is not critical below ~40 MHz"),
-    ("Medium", "Power is an estimate with an assumed uniform switching activity (5–20% of nets toggle per clock). "
-               "The earlier write-up's 2.9 mW used OpenSTA's default activity, which barely propagates through the "
-               "gated clock and left the logic at ~0; recomputed for that layout at 10% activity it is ~7 mW",
-     "Measure activity from a gate-level simulation (VCD/SAIF of the sim_chip.py vectors) in the submission flow; "
-     "power.tcl reports the 5/10/20% points meanwhile"),
-    ("Medium", "No gate-level or post-layout simulation yet; simulation uses a delay-free SRAM model",
-     "Run the sim_chip.py vectors on the netlist with SDF in the submission flow"),
+    ("High", "OpenRAM macro timing is <b>analytical</b> (generator estimate, not SPICE), typical corner only",
+     "STA involving the SRAM is not sign-off quality; clock conservatively (12.5 MHz default)"),
+    ("High", "No DRC/LVS sign-off yet (ORFS does not run the foundry Magic/Netgen decks)",
+     "Run Magic DRC, Netgen LVS and ChipFoundry's make precheck on the LibreLane-hardened design"),
+    ("High", "No silicon evidence for the OpenRAM macro across process, voltage and temperature",
+     "Check ChipFoundry's recommendation; VMEM is behind one module (mos_vmem_sram), so the macro can be swapped"),
+    ("High", "452 antenna-violating nets (491 gate pins) on the routed wires; post-route diodes did not help",
+     "Repair before detailed routing (orfs_patches/grt_antenna_margin.patch) or in LibreLane"),
+    ("Medium", f"Slow corner (SS 100 °C 1.60 V) fails {MHZ:.0f} MHz (f_max ≈ 14.5 MHz)",
+     "The bridge defaults to 12.5 MHz; PIPE = 1 targets the two worst paths"),
+    ("Medium", "Power is an estimate with uniform switching activity",
+     "Activity from the gate-level VCD (power_vcd.tcl) in progress"),
+    ("Medium", "Sampler and PIPE = 1 are verified in RTL but not in the current layout",
+     "Re-synthesize and re-run the layout"),
     ("Medium", "The Caravel user_project_wrapper has not been hardened; the macro is the core only",
-     "LibreLane wrapper hardening with Caravel's power pins (vccd1/vssd1) is the remaining integration step"),
-    ("Medium", "Hardwired weights are synthesized standard-cell logic (no SKY130 ROM compiler); their wiring, "
-               "not their area, limits the model: 366k weights did not route in the Caravel area, 98k do (with "
-               "48 ROM banks and a ~25% utilized core)",
-     "The 366k model is archived (experiments/nano/h366k, build/nano_h366k) for a larger die (e.g. OpenFrame) or a "
-     "process with a ROM compiler. Larger models need a mask-ROM macro"),
-    ("Medium", "Model quality: the 98k tapeout model is clearly weaker than the 366k one (chip loss 0.790 vs 0.624 "
-               "nats/char) and needed quantization-aware training",
-     "Acceptable for an architecture demonstrator; a longer QAT run or a wider model on a bigger die would help"),
-    ("Medium", "Model quality evidence is small (MOS-NanoH toys; Nemotron 8 tokens golden, 2 tokens RTL)",
-     "A real benchmark needs a GPU machine (the golden executor runs ~1 min/token on CPU)"),
-    ("Medium", "1,209 pins over the 1.5 ns max-slew limit and 51 over max capacitance on the extracted wires of "
-               "the current layout (long ROM bank-select / address nets). Setup slack is +4.1 ns at 25 MHz with "
-               "these slews included, but they are outside the cells' characterized range",
-     "post_route_eco.tcl took the first layout from 1,233 / 86 to 45 / 1 in two rounds (~95 min each); run it "
-     "on this layout, or leave it to LibreLane's repair"),
-    ("Low", "VMEM is undefined at power-up", "Firmware must issue a sequence reset before the first token"),
-    ("Low", "GPIO mode carries 6-bit tokens", "Enough for the 64-symbol vocabulary; Wishbone carries 32 bits"),
-    ("Low", "Greedy decoding only", "Sampling (top-k + LFSR) is specified but not built"),
-    ("Low", "ORFS tool issue: report_clock_skew hangs on large clock trees",
-     "Patched locally in ~/eda (SKIP_CLOCK_SKEW_REPORT); not part of the repository"),
-    ("Low", "The Nemotron image needs ~16 GB of mask ROM (2–5 dies) and 50.5 MB of VMEM",
-     "A real Nemotron chip is a multi-die, funded-company project; this repo delivers its RTL and image"),
-    ("Low", "Compaction Engine (MOS-C) research: eviction policies lose early facts",
-     "Summarize + pinning is the redesigned primary policy; not yet implemented in RTL"),
+     "LibreLane wrapper hardening with vccd1/vssd1"),
+    ("Medium", "Hardwired weights as standard-cell logic: wiring limits the model to ~98k weights in the Caravel area",
+     "Larger models need a bigger die or a mask-ROM macro"),
+    ("Medium", "Model quality: chip loss 0.790 nats/char (366k model: 0.624); loss rises past 128 characters",
+     "512-char QAT tried: mixed (0.770 short, worse past 128 chars); next: longer runs, state regularisation"),
+    ("Medium", "1,209 pins over max slew and 51 over max capacitance on extracted wires (long ROM nets)",
+     "post_route_eco.tcl repair rounds (in progress for this layout)"),
+    ("Low", "VMEM is undefined at power-up", "Firmware issues a sequence reset first (all firmware does)"),
+    ("Low", "GPIO tokens are 6 bits", "Enough for the 64-symbol vocabulary; Wishbone carries 32 bits"),
+    ("Low", "USB VID/PID is the Pico SDK default (Raspberry Pi)", "A product needs its own VID/PID"),
+    ("Low", "The Nemotron image needs ~16 GB of mask ROM and 50.5 MB of VMEM",
+     "A real Nemotron chip is a multi-die, funded project; the repository delivers its RTL and image"),
 ]
 
 FILES = [
-    ["PLAN.md, ARCH.md", "chip families and stages; microarchitecture and design decisions"],
-    ["perf_model.py", "area / speed model for MOS-1M, MOS-C and the 32B study"],
-    ["docs/MOS-CHIP.md", "full-chip RTL report (models, verification, P&R §5)"],
-    ["docs/NEMOTRON-ON-MOS.md, docs/MOS-32B-1M.md", "Nemotron compilation; 32B-at-1M study"],
-    ["mos/numerics.py, mos/weights2rtl.py", "integer golden numerics; matvec RTL generator"],
-    ["mos/compile_model.py, mos/rom_image.py", "Nemotron ROM image compiler / reader"],
-    ["mos/chip/isa.py", "the chip spec: bit-exact golden executor"],
-    ["mos/chip/compile_chip.py, fpref.py", "model → chip image compiler; float reference"],
-    ["mos/chip/build_nano.py, build_nemotron.py", "build the MOS-NanoH and Nemotron chip images"],
-    ["experiments/nano/", "MOS-NanoH corpus, training (presets, QAT), s98k tapeout weights; s98k_fp/ (float), "
-                          "h366k/ (archived 366k model)"],
-    ["build/nano/, build/nano_h366k/", "chip images + verified RTL runs (s98k tapeout; archived 366k)"],
-    ["rtl/chip/mos_*.sv", "the RTL: top, units, helpers (mos_icg clock gate in mos_lib.sv)"],
-    ["rtl/chip/gen_chip.py, gen_chip_dpi.py", "ROM generators (banked standard-cell case ROMs / DPI ROMs)"],
-    ["rtl/chip/sim_chip.py, tb_chip.sv", "Verilator bit-exact verification (--sram for SRAM VMEM)"],
-    ["rtl/chip/caravel/", "Caravel core, wrapper, tb_caravel.sv + run_tb_caravel.sh"],
-    ["rtl/chip/sky130/mos_vmem_sram.sv", "VMEM in OpenRAM macros"],
-    ["rtl/chip/sky130/sim/", "simulation model of the SRAM macro"],
-    ["rtl/chip/sky130/synth.sh, config.mk, constraint.sdc", "synthesis; ORFS configuration; timing constraints"],
-    ["rtl/chip/sky130/macro_place.tcl, pdn.tcl, get_sram.sh", "macro placement; power grid; macro download"],
-    ["rtl/chip/sky130/run_pnr_full.sh, respread.tcl, fastroute.tcl", "P&R driver (FLOW_VARIANT, NETLIST, RESPREAD); "
-                                                                       "re-spread; router layer adjustment"],
-    ["rtl/chip/sky130/collect_results.py, wl.tcl", "results → docs/pnr_results.json; per-net wirelength dump"],
-    ["rtl/chip/sky130/out/", "netlist, synthesis stats, final GDS/DEF/reports (pnr/); h366k/ = archived 366k "
-                             "netlist and reports"],
-    ["docs/make_docs_pdf.py → docs.pdf", "this document"],
+    ["PLAN.md, ARCH.md, CONTINUE.md", "chip families and stages; microarchitecture; project log and task list"],
+    ["host/", "host tool, protocol, simulated device"],
+    ["firmware/rp2040/, firmware/caravel/", "USB bridge firmware (+ cosim/); Caravel management firmware"],
+    ["mos/chip/isa.py", "the chip specification: bit-exact golden executor (incl. sampler)"],
+    ["mos/chip/compile_chip.py, build_nano.py", "model → chip image compiler; MOS-NanoH image build"],
+    ["experiments/nano/", "corpus, training (QAT), tapeout weights, kv_sinks.py"],
+    ["rtl/chip/mos_*.sv", "the RTL: top, units, helpers"],
+    ["rtl/chip/gen_chip.py, sim_chip.py", "ROM generator; bit-exact Verilator check"],
+    ["rtl/chip/caravel/", "Caravel core, wrapper, pad defaults, testbench"],
+    ["rtl/chip/sky130/", "synthesis, P&amp;R, ECO, STA corners, power, path_nets.py, gls/, orfs_patches/"],
+    ["docs/make_docs_pdf.py, doc_figs.py → docs.pdf", "this document"],
 ]
 
 if __name__ == "__main__":

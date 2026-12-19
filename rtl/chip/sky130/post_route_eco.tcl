@@ -86,6 +86,15 @@ if {$phase == "place"} {
   # of the patched placement (~75 min, ~18 GB), then the same RCX-based checks as the final report.
   load_design 7_1_eco_place.odb 6_final.sdc
   set_propagated_clock [all_clocks]
+  # drop all old signal wires: buffers inserted into routed nets leave split, non-orthogonal leftovers that
+  # detailed_route refuses (DRT-1010); this phase re-routes everything anyway
+  set nw 0
+  foreach net [[ord::get_db_block] getNets] {
+    if {[$net getSigType] in {POWER GROUND}} continue
+    set w [$net getWire]
+    if {$w ne "NULL"} { odb::dbWire_destroy $w; incr nw }
+  }
+  puts "ECO removed old wires of $nw nets"
   source $::env(FASTROUTE_TCL)
   global_route -congestion_iterations 30 -guide_file $R/7_eco_route.guide
   detailed_route -output_drc $::env(REPORTS_DIR)/7_eco_route_drc.rpt -output_maze $R/7_eco_maze.log \

@@ -1,0 +1,13 @@
+calibrated on 4096 chars in 2s, 95 taps
+image: 32 tensors, 97280 weights, 39 LUTs, 1152 CROM words, 61 instructions, VMEM 3786 words (1280 x16 + 2506 x8)
+{
+ "chars": 2048,
+ "fp_loss": 0.735810276320823,
+ "chip_loss": 0.769705769828378,
+ "fp_acc": 0.79150390625,
+ "chip_acc": 0.77734375,
+ "top1_agree": 0.884765625,
+ "eval_s": 6.172426700592041,
+ "weights": 97280
+}
+'the software is provided &quot;as is&quot;except&quot;work means any limitation of liability of copyright license. subject to the terms and condi'

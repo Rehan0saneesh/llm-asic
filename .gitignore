@@ -14,3 +14,7 @@ rtl/chip/sky130/out/synth.log
 
 # simulation / build scratch
 rtl/chip/build/
+build/cosim_rp2040/
+build/cosim_rp2040.log
+build/*/rtl/obj_caravel/
+build/*/rtl/gls/

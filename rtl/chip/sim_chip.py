@@ -26,12 +26,13 @@ SRC = ["mos_lib.sv", "mos_matvec.sv", "mos_vec.sv", "mos_conv.sv", "mos_ssm.sv",
        "mos_chip.sv"]
 
 
-def build(gen: str, bdir: str, dpi: bool = False, sram: int = 0) -> str:
+def build(gen: str, bdir: str, dpi: bool = False, sram: int = 0, pipe: int = 0) -> str:
     os.makedirs(bdir, exist_ok=True)
     cmd = ["verilator", "--binary", "--timing", "-j", "4", "-O2", "--x-assign", "0", "--x-initial", "0",
            "-Wno-WIDTH", "-Wno-UNUSEDSIGNAL", "-Wno-UNUSEDPARAM", "-Wno-CASEINCOMPLETE", "-Wno-SYNCASYNCNET",
            "-Wno-ALWCOMBORDER", "-Wno-UNOPTFLAT",
            "--top-module", "tb_chip", "-I" + gen, "--Mdir", bdir, "-o", "Vtb"]
+    cmd += [f"+define+TB_PIPE={int(pipe)}"]
     if sram:                                            # VMEM in SKY130 SRAM macros (mos_chip VM_SRAM = 1 / 2)
         cmd += [f"+define+TB_VM_SRAM={sram}", "-Wno-MULTIDRIVEN", "-Wno-LATCH"]
     src = SRC + (["sky130/sim/sky130_sram_2kbyte_1rw1r_32x512_8.sv", "sky130/mos_vmem_sram.sv"] if sram else [])
@@ -60,19 +61,24 @@ def main():
     ap.add_argument("--sram2", dest="sram", action="store_const", const=1,
                     help="VMEM in SRAM macros, 2-clock step (the first routed layout, c7f637c/70ec804)")
     ap.add_argument("--dump", action="store_true", help="write VMEM after token 0 and diff it against the golden")
+    ap.add_argument("--pipe", action="store_true", help="mos_chip PIPE = 1 (extra pipeline registers)")
+    ap.add_argument("--sampler", action="store_true", help="add the Gumbel-max sampler to the image (isa.add_sampler)")
+    ap.add_argument("--temp", type=int, default=0, help="sampling temperature tq = T * 16 (needs --sampler)")
     a = ap.parse_args()
     a.build = os.path.abspath(a.build)
     import __main__
     from mos.chip.build_nemotron import LazyTensor
     __main__.LazyTensor = LazyTensor                    # images pickled by `python -m mos.chip.build_nemotron`
     img = pickle.load(open(a.image, "rb"))
+    if a.sampler:
+        isa.add_sampler(img)
     gen = os.path.join(a.build, "gen")
     if a.dpi:
         from rtl.chip.gen_chip_dpi import generate as generate_dpi
         P = generate_dpi(img, a.build)
     else:
         P = generate(img, gen)
-    exe = os.path.join(a.build, "obj", "Vtb") if a.no_build else build(gen, os.path.join(a.build, "obj"), a.dpi, a.sram)
+    exe = os.path.join(a.build, "obj", "Vtb") if a.no_build else build(gen, os.path.join(a.build, "obj"), a.dpi, a.sram, a.pipe)
     vocab = img.tensors[img.tid("embed")].shape[0]
     toks = ([int(t) for t in a.tokens.split(",")] if a.tokens else
             list(np.random.default_rng(0).integers(0, vocab, a.ntok)))[: a.ntok]
@@ -80,13 +86,13 @@ def main():
     with open(os.path.join(run, "tokens.hex"), "w") as f:
         f.write("\n".join(f"{t:x}" for t in toks) + "\n")
     t0 = time.time()
-    r = subprocess.run([exe, f"+NTOK={len(toks)}", f"+TRACE={a.trace}"] + (["+DUMP"] if a.dump else []), cwd=run,
+    r = subprocess.run([exe, f"+NTOK={len(toks)}", f"+TRACE={a.trace}", f"+TEMP={a.temp}"] + (["+DUMP"] if a.dump else []), cwd=run,
                        capture_output=True, text=True)
     print(r.stdout.strip().splitlines()[-1] if r.stdout.strip() else r.stderr[-2000:], f"({time.time()-t0:.0f}s)")
     out = [tuple(map(int, l.split())) for l in open(os.path.join(run, "out_tokens.txt"))]
 
     # golden: one pass -> next tokens, VMEM checksum per token, VMEM after every instruction of the first tokens
-    chip = isa.Chip(img, topk_max=8); chip.reset()
+    chip = isa.Chip(img, topk_max=8); chip.reset(); chip.temp = a.temp
     gold, gck, gtr = [], [], []
     for n, t in enumerate(toks[: len(out)]):
         chip.trace = [] if n < a.trace else None
@@ -121,7 +127,7 @@ def main():
         rv = np.where(rv[:img.r8] >= 32768, rv[:img.r8] - 65536, rv[:img.r8]).tolist() + \
             [v - 256 if v >= 128 else v for v in rv[img.r8:]]
         rv = np.array(rv)
-        g0 = isa.Chip(img, topk_max=8); g0.reset(); g0.step(toks[0])
+        g0 = isa.Chip(img, topk_max=8); g0.reset(); g0.temp = a.temp; g0.step(toks[0])
         bad = np.nonzero(rv != g0.vm)[0]
         regs = {}
         for b in bad:

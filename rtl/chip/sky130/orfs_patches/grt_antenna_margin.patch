@@ -1,0 +1,14 @@
+--- a/flow/scripts/global_route.tcl
++++ b/flow/scripts/global_route.tcl
+@@ -96,7 +96,10 @@
+ puts "check_antennas"
+ puts "--------------------------------------------------------------------------"
+ 
+-repair_antennas -iterations 5
++# GRT_ANTENNA_MARGIN (percent): leave headroom so detailed routing does not push nets back over the ratio
++set ant_iters [expr {[info exists ::env(GRT_ANTENNA_ITERS)] ? $::env(GRT_ANTENNA_ITERS) : 5}]
++set ant_margin [expr {[info exists ::env(GRT_ANTENNA_MARGIN)] ? $::env(GRT_ANTENNA_MARGIN) : 0}]
++repair_antennas -iterations $ant_iters -ratio_margin $ant_margin
+ check_placement -verbose
+ check_antennas -report_file $env(REPORTS_DIR)/antenna.log -report_violating_nets
+ 

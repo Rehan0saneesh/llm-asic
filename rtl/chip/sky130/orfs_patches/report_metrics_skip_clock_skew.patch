@@ -1,0 +1,13 @@
+diff --git a/flow/scripts/report_metrics.tcl b/flow/scripts/report_metrics.tcl
+index b6a60348a..09729092b 100644
+--- a/flow/scripts/report_metrics.tcl
++++ b/flow/scripts/report_metrics.tcl
+@@ -32,7 +32,7 @@ proc report_metrics { stage when {include_erc true} {include_clock_skew true} }
+   report_worst_slack >> $filename
+   report_worst_slack_metric >> $filename
+ 
+-  if {$include_clock_skew} {
++  if {$include_clock_skew && ![info exists ::env(SKIP_CLOCK_SKEW_REPORT)]} {
+     report_puts "\n=========================================================================="
+     report_puts "$when report_clock_skew"
+     report_puts "--------------------------------------------------------------------------"

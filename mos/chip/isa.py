@@ -32,6 +32,33 @@ LUT_RSQ, LUT_EXP, LUT_RCP = 0, 1, 2
 EXP_STEP = 0.05          # LUT_EXP[i] = round(65535 * exp(-i * EXP_STEP))
 
 
+LFSR_SEED = 0xACE1        # sampler LFSR reset value (16-bit Fibonacci, taps 16,14,13,11; 8 steps per vocab element)
+
+
+def lfsr8(l: int) -> int:
+    for _ in range(8):
+        l = ((l << 1) | (((l >> 15) ^ (l >> 13) ^ (l >> 12) ^ (l >> 10)) & 1)) & 0xFFFF
+    return l
+
+
+def add_sampler(img, s_lg: float | None = None) -> "Image":
+    """Gumbel-max sampling for ARGMAX: append a 256-entry noise LUT and point the ARGMAX instruction at it
+    (f9 = LUT id, f11 = shift). On chip: score_i = logit_i + rshr(G[lfsr>>8] * tq, f11), tq = temperature * 16
+    (tq = 0 -> plain greedy argmax). G[u] = -ln(-ln((u+0.5)/256)) in logit codes << f11 / 16."""
+    s_lg = s_lg or img.meta["scales"]["logits"]
+    p = (np.arange(256) + 0.5) / 256
+    g = -np.log(-np.log(p)) / s_lg / 16.0                # logit codes per (tq = 1)
+    sh = int(np.clip(np.floor(np.log2(32767.0 / np.abs(g).max())), 0, 63))
+    gt = np.clip(np.round(g * 2.0 ** sh), -32768, 32767).astype(np.int64)
+    img.luts.append(gt & 0xFFFF)
+    lid = len(img.luts) - 1
+    for ins in img.prog:
+        if ins[0] == ARGMAX:
+            ins[1 + 9], ins[1 + 11] = lid, sh
+    img.meta["sampler"] = dict(lut=lid, shift=sh)
+    return img
+
+
 def rshr(v, s):
     v = np.asarray(v, dtype=np.int64)
     s = np.asarray(s, dtype=np.int64)
@@ -109,6 +136,8 @@ class Chip:
         self.LF = np.concatenate(self.L) if self.L else np.zeros(0, dtype=np.int64)   # flat LROM (raw 16-bit)
         self.C = np.asarray(img.crom, dtype=np.int64)
         self.trace = None            # set to [] to record (pc, op) after each instruction
+        self.temp = 0                # sampling temperature tq (T = tq / 16); 0 = greedy
+        self.lfsr = LFSR_SEED
 
     # --- memory ---------------------------------------------------------------------------------------------
     def rd16(self, a, n=1):
@@ -150,6 +179,7 @@ class Chip:
     def reset(self):
         self.vm[:] = 0
         self.pos = 0
+        self.lfsr = LFSR_SEED
 
     def step(self, tok: int) -> int:
         self.tok = int(tok)
@@ -283,7 +313,8 @@ class Chip:
         # f14=log2(T) f15=Hq/Hkv (hardware conveniences)
         dst, qa, ka, va, kvb, Hq, Hk, hd, T, Ms, SHs, Mo, SHo = f[1:14]
         vb = kvb + T * Hk * hd
-        slot = self.pos % T
+        ns = int(self.img.meta.get("kv_sinks", 0))       # pinned slots (never overwritten once the window wraps)
+        slot = self.pos if self.pos < T else ns + (self.pos - ns) % (T - ns)
         nv = min(self.pos + 1, T)
         self.wr(kvb + slot * Hk * hd, self.rd16(ka, Hk * hd))
         self.wr(vb + slot * Hk * hd, self.rd16(va, Hk * hd))
@@ -334,4 +365,13 @@ class Chip:
     def _argmax(self, f):
         # f2=src(int16) f4=n
         v = self.rd16(f[2], f[4])
-        self.tokout = int(np.argmax(v))
+        if "sampler" not in self.img.meta:
+            self.tokout = int(np.argmax(v))
+            return
+        best, tok, l, tq = None, 0, self.lfsr, int(self.temp) & 0xFF
+        for i, x in enumerate(v.tolist()):
+            sc = int(x) + int(rshr(int(self.lut_s(f[9], l >> 8)) * tq, f[11]))
+            if best is None or sc > best:
+                best, tok = sc, i
+            l = lfsr8(l)
+        self.lfsr, self.tokout = l, tok

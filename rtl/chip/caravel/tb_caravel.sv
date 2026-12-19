@@ -21,26 +21,36 @@ module tb_caravel;
     endtask
 
     logic [31:0] toks [0:4095];
-    integer ntok, ngpio, fo, seed = 1;
+    integer ntok, ngpio, fo, seed = 1, gap, temp;
     logic [31:0] r;
     int ntog;
     initial begin
         if (!$value$plusargs("NTOK=%d", ntok)) ntok = 16;
         if (!$value$plusargs("NGPIO=%d", ngpio)) ngpio = 4;
+        if (!$value$plusargs("TEMP=%d", temp)) temp = 0;   // multiple of 4: the GPIO pins carry temp / 4
         $readmemh("tokens.hex", toks);
         fo = $fopen("caravel_tokens.txt", "w");
         repeat (4) @(negedge clk); rst = 0; repeat (4) @(negedge clk);
         wb(1, 8'h04, 1, r);                                  // sequence reset
         do wb(0, 8'h08, 0, r); while (r[0]);
+        if (temp != 0) begin
+            wb(1, 8'h10, temp, r); wb(0, 8'h10, 0, r);
+            if (r != temp) begin $display("ERROR: TEMP readback %0d", r); $finish; end
+        end
+        if ($test$plusargs("VCD")) begin                    // switching activity of the tokens (power analysis)
+            $dumpfile("tokens.vcd");
+            $dumpvars(1, dut);                               // the design's own nets (a flat netlist: all of them)
+        end
         for (int n = 0; n < ntok - ngpio; n++) begin
-            repeat ($urandom(seed + n) % 3) @(negedge clk);   // vary the phase
+            gap = seed + n;
+            repeat ($urandom(gap) % 3) @(negedge clk);       // vary the phase
             wb(1, 8'h00, toks[n], r);
             do wb(0, 8'h08, 0, r); while (r[0] || !r[1]);    // wait !busy && done_sticky
             wb(0, 8'h0C, 0, r);
             $fwrite(fo, "%0d\n", r);
         end
         // GPIO mode: token on io[13:8], start = rising edge of io[14]; io[23] toggles once per token
-        io_in[25] = 1; repeat (4) @(negedge clk);
+        io_in[29:26] = 4'(temp / 4); io_in[25] = 1; repeat (4) @(negedge clk);
         for (int n = ntok - ngpio; n < ntok; n++) begin
             logic t0;
             t0 = io_out[23];

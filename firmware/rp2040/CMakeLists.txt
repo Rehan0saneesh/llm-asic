@@ -1,0 +1,11 @@
+# Build: export PICO_SDK_PATH=<pico-sdk>; mkdir build && cd build && cmake .. && make   -> mos_bridge.uf2
+cmake_minimum_required(VERSION 3.13)
+include($ENV{PICO_SDK_PATH}/external/pico_sdk_import.cmake)
+project(mos_bridge C CXX ASM)
+set(CMAKE_C_STANDARD 11)
+pico_sdk_init()
+add_executable(mos_bridge mos_bridge.c)
+target_link_libraries(mos_bridge pico_stdlib hardware_clocks)
+pico_enable_stdio_usb(mos_bridge 1)
+pico_enable_stdio_uart(mos_bridge 0)
+pico_add_extra_outputs(mos_bridge)

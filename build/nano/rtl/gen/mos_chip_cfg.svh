@@ -25,3 +25,4 @@ localparam int NEL = 2;
 localparam int TOPK = 2;
 localparam int TKL = 1;
 localparam int XW = 8;
+localparam int SAMPLE = 0;

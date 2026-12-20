@@ -553,3 +553,72 @@ Order = the order to work through them (tapeout-blocking first, long jobs starte
   depth (2k: both budgets; 4k: B=1024 only); 0/8 at 10% and 50%. The "summary" never contains the key (the 0.5B
   model copies recent notes). Matches the eviction results: summarize needs a stronger model (>= 1.5B) to be worth
   hardware; the hybrid policy is deferred until a >= 1.5B run is affordable (CPU-only, ~10 min per 4k trial at 0.5B).
+- A2 (in progress): ECO round 1 (vm3_40, 40 ns): max slew 1,209 → 388, max cap 51 → 25, 0 DRC, TT setup +4.41 /
+  hold +0.16 ns; antennas got worse (452 → 640 nets / 734 pins: new buffers + re-routed wires) → A7 still needed.
+  The machine rebooted during round 2's detailed route (round 2 place had finished: 7_1_eco_place.odb 04:52).
+  run_eco.sh gained START_ROUND (continue from 7_2_eco$((k-1))_route); resumed 2026-12-19 10:51 with
+  `FLOW_VARIANT=vm3_40 START_ROUND=2 ROUNDS=2 RESUME_ROUTE=1 setsid nohup ./run_eco.sh` → ~/eda/runs/eco_vm3_40c.log.
+- C1/C2 synthesis bug found and fixed: Yosys could not parse mos_vec.sv (`return` in function lfsr8; Verilator had
+  accepted it), and the committed build/nano/rtl/gen/mos_chip_cfg.svh predated the SAMPLE localparam (regenerated:
+  ROM identical, cfg gains SAMPLE = 0). Both PIPE values and a SAMPLE = 1 image now elaborate in Yosys; SRAM
+  16-token runs (baseline, and sampler + PIPE at temp 24) still BIT-EXACT. Lesson: run a Yosys elaboration after
+  every RTL change, not only Verilator.
+- C2 measurement step 1: synth.sh gained PIPE=1 (hierarchy -chparam); new synth_sta.tcl = wire-free SS STA of a
+  netlist, to compare PIPE 0/1 logic depth before spending a ~6 h layout on PIPE = 1.
+- C2 measured before layout (wire-free SS 100C 1.60V, after repair_design fanout buffering; synth_sta.tcl +
+  new sta_modes.py). Plain STA is misleading here: it times arcs between units that never run together (vec's
+  vm_rdata-driven LUT address → shared LUT ROM → SSM table registers showed up as an "SSM −13 ns" path). sta_modes.py
+  holds the microcode opcode (u_chip.op) constant per instruction (set_case_analysis) and keeps only the active
+  unit's endpoints. Result, worst real path per build (needed period at 40 ns budget):
+  PIPE=0: ROUTER u_rt.chr 61.5 ns (NORM → SRAM din 53.8, SSM accy 46.0) → 16.3 MHz.
+  PIPE=1: SSM u_ssm.accy 45.5 ns (NORM/LUT/ARGMAX → SRAM din 44.4; router now meets) → 22.0 MHz.
+  = +35% clock vs +7.8% cycles/token against the layout's own netlist (out/1_synth.v, 1.1975 mm²). Fair baseline
+  (PIPE=0 re-synthesized from today's RTL, ~/eda/runs/synth_pipe0, 1.2044 mm²): ROUTER u_rt.chr 55.0 ns, NORM → din
+  53.2, SSM accy 45.5 → 18.2 MHz (the router path varies ~6 ns between syntheses). So PIPE=1 (1.1899 mm²): +21%
+  clock, ~+12% tok/s at SS (wire-free; routed adds ~15-30% to these paths).
+  Next limiter if more is wanted: the SSM inner loop (s·dA + term → sat → s2·cr → accy) and the NORM output → din.
+- Tapeout candidate = PIPE=1 + sampler (build/nano_s = build/nano image + isa.add_sampler; gen RTL in
+  build/nano_s/rtl/gen, LROM +256 words). Verified: sim_chip --sram --sampler --temp 24 --pipe 16 tok BIT-EXACT;
+  Caravel core with PIPE=1 (run_tb_caravel.sh gained PIPE=) TEMP=24 16/16. Synthesis → ~/eda/runs/synth_pipe1_s;
+  layout variant `ps40` (40 ns) chained to start after the ECO (~/eda/runs/chain_ps40.sh → pnr28_ps40.log).
+- Sampler build regressed timing (mode STA, PIPE=1+SAMPLE=1 first netlist: 58.0 ns, 17.2 MHz vs 45.5 without the
+  sampler). Two RTL causes, both fixed in mos_vec.sv (bit-exact: SRAM/flop × sampler/PIPE 16-tok runs, Caravel
+  PIPE=1 TEMP=24 16/16):
+  1. the interpolated-LUT datapath (dl multiply → lint → VMEM wdata) survived although INTERP = 0: with SAMPLE = 1
+     the state register is also compared in g_samp, so Yosys no longer extracts the FSM and cannot prove S_LUT2
+     unreachable. lint is now constant 0 when INTERP = 0.
+  2. noise path LUT ROM → G·tq multiply → nzq inside cycle C (structurally reachable from the vm_rdata-driven LUT
+     address). PIPE now registers the raw table word (gq) in S_ARG and multiplies in S_ARG2 (3 periods).
+  The chained ps40 layout was stopped before it started; re-synthesis → ~/eda/runs/synth_pipe1_s (old netlist kept
+  as synth_pipe1_s_old).
+  Fixed netlist (1.1946 mm²): mode STA limit SSM u_ssm.accy 46.1 ns → 21.7 MHz (NORM → din gone; tok_out/sbest
+  −0.78 at 40 ns). ps40 chain re-armed (PID 7741) on it.
+- A2 DONE (2026-12-19 13:13, ~/eda/runs/eco_vm3_40c.log): ECO round 2 → max slew 169 (round 1 388, before 1,209),
+  max cap 8 (25, 51), 0 DRC, TT setup +4.42 / hold +0.13 ns; antennas 680 nets / 764 pins (worse: ECO buffers + longer
+  re-routes; A7 via the GRT margin patch in ps40). collect_results run (docs/pnr_results.json, out/pnr/).
+- A6 on the post-ECO layout (corners.tcl, ~/eda/runs/corners_vm3_40_eco.log): SS −28.02 / +0.45 (f_max 14.7 MHz),
+  TT +4.42 / +0.13 (28.1), FF +17.50 / +0.02 (44.4).
+- A8 blocked here: the signoff env's magic 8.3.465 is too old for the installed PDK tech file (needs ≥ 8.3.693;
+  the batch run "passed" with 0 errors only because nothing loaded — ignore it); newest packaged magic is 8.3.678;
+  the conda KLayout 0.30.14 has no Ruby, so sky130A_mr.drc cannot run. Needs a magic built from source (or a
+  matching older PDK), or KLayout with Ruby. Building magic from source here needs the user's permission.
+- A4 DONE on the post-ECO netlist (~/eda/runs/gls_post_eco): GLS 4/4 tokens match the golden-checked RTL run
+  (72 min, 9.2 GB). The 1-token +VCD rerun hit the 2 h background limit (VCD deleted). A5 will use the complete
+  pre-ECO VCD with the pre-ECO odb/spef (~/eda/runs/gls_pre_eco; same logic, the ECO only adds buffers) once ps40's
+  routing has freed memory (power_vcd.tcl reads the 2.3 GB VCD).
+- ps40 (PIPE=1 + sampler, GRT antenna margin 20 / 8 iters): GRT antenna repair inserted 302 diodes → 12 nets /
+  14 pins left after global routing (vs 452+ after detailed routing on vm3_40); detailed route started 13:55.
+- A5 attempt (power_vcd.tcl on ~/eda/runs/gls_pre_eco, 384 s, 26 GB peak): NOT usable. Only clock nets and the
+  SRAM macros got activity; sequential/combinational switching = 0 exactly, although the VCD scope tb_caravel/dut
+  holds plain net names (net4919 …) as well as escaped ones (\u_chip.ca_conv[0]). So read_power_activities matched
+  (almost) nothing. Next: report_activity_annotation to count annotated pins; try a SAIF (iverilog can't write
+  one; convert the VCD with vcd2saif) or a VCD restricted to the dut scope with $dumpvars(0, dut). Docs keep the
+  uniform-activity estimate.
+- ps40 DONE (19:21; ~/eda/runs/pnr28_ps40.log, corners_ps40.log): 0 DRC (22 DR iterations), corners SS −16.29 /
+  +0.40 (f_max 17.8 MHz), TT +10.94 / +0.14 (34.4), FF +18.37 / +0.03 (46.3); finish report: max slew 1,429 / max
+  cap 60 (needs the same 2-round ECO as vm3_40), antennas after detailed routing 414 nets / 465 pins: the GRT 20%
+  margin (302 diodes, 12 nets left after global routing) did NOT survive detailed routing (vm3_40 pre-ECO: 452).
+  Cycles/token (PIPE=1 + sampler, 64-token mean, SRAM, bit-exact at temp 24 and 0): 74,000 (+7.3% vs 68,984).
+  tok/s at each corner's f_max: SS 240 (vm3_40 213), TT 465 (407), FF 626 (644); at a fixed 25 MHz 338 (362).
+  Worth it with a faster clock: RP2040 125 MHz / 8 = 15.625 MHz meets SS → 211 tok/s everywhere (now 181 at 12.5).
+  → ps40 is the better tapeout candidate (and has the sampler); needs ECO + antenna fix + its own GLS.

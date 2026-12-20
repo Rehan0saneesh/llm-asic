@@ -9,7 +9,15 @@ module tb_caravel;
     logic [31:0] dato;
     logic [37:0] io_in = 0, io_out, io_oeb;
     logic [2:0] irq;
-    mos_caravel_core dut (.wb_clk_i(clk), .wb_rst_i(rst), .wbs_stb_i(stb), .wbs_cyc_i(cyc), .wbs_we_i(we),
+`ifndef TB_PIPE
+`define TB_PIPE 0
+`endif
+`ifdef FUNCTIONAL                                   // gate-level sim (sky130/gls/run_gls.sh): the netlist has no parameters
+`define TB_CORE_P
+`else
+`define TB_CORE_P #(.PIPE(`TB_PIPE))
+`endif
+    mos_caravel_core `TB_CORE_P dut (.wb_clk_i(clk), .wb_rst_i(rst), .wbs_stb_i(stb), .wbs_cyc_i(cyc), .wbs_we_i(we),
         .wbs_sel_i(4'hf), .wbs_dat_i(dat), .wbs_adr_i(adr), .wbs_ack_o(ack), .wbs_dat_o(dato),
         .io_in, .io_out, .io_oeb, .irq);
     always #5 clk = ~clk;

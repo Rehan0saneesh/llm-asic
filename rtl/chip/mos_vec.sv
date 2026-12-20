@@ -70,7 +70,9 @@ module mos_vec #(
     wire signed [25:0] dl = 26'(($signed(lrom_data) - l0) * $signed({1'b0, areg[7:0]}));
     logic signed [25:0] dl_r;
     mos_rshr #(.W(26)) u_ri (.v(dl), .s(7'd8), .y(dl_r));
-    wire signed [15:0] lint = 16'(l0 + dl_r);
+    // INTERP = 0: constant, so the multiplier is removed even when Yosys cannot prove S_LUT2 unreachable (with
+    // SAMPLE = 1 the state register is also compared in g_samp and the FSM is not extracted)
+    wire signed [15:0] lint = (INTERP != 0) ? 16'(l0 + dl_r) : 16'sd0;
 
     // EWMUL datapath (F_RELU = f0[5]: both operands clamped at 0)
     wire signed [15:0] ea = (f0[5] && areg < 0) ? 16'sd0 : areg;
@@ -88,14 +90,18 @@ module mos_vec #(
     logic [15:0] lfsr;
     logic signed [31:0] sbest;
     logic signed [24:0] nz_r;
-    wire signed [24:0] nz = 25'($signed(lrom_data) * $signed({1'b0, temp}));
+    // PIPE: S_ARG registers the logit (vq) and the raw noise-table word (gq); S_ARG2 does multiply, shift, add and
+    // compare from registers (3 periods), so no LUT-ROM output -> multiplier path has to fit in cycle C
+    logic signed [15:0] vq, gq;
+    wire signed [15:0] gsrc = (PIPE != 0) ? gq : $signed(lrom_data);
+    wire signed [24:0] nz = 25'(gsrc * $signed({1'b0, temp}));
     mos_rshr #(.W(25)) u_rn (.v(nz), .s(f11[6:0]), .y(nz_r));
-    logic signed [15:0] vq;
-    logic signed [24:0] nzq;                           // PIPE: logit and noise registered (S_ARG -> S_ARG2)
-    wire signed [31:0] score = (PIPE != 0) ? 32'(vq) + 32'(nzq) : 32'(v) + 32'(nz_r);
-    function automatic logic [15:0] lfsr8(input logic [15:0] l);
-        for (int k = 0; k < 8; k++) l = {l[14:0], l[15] ^ l[13] ^ l[12] ^ l[10]};
-        return l;
+    wire signed [31:0] score = (PIPE != 0) ? 32'(vq) + 32'(nz_r) : 32'(v) + 32'(nz_r);
+    function automatic logic [15:0] lfsr8(input logic [15:0] l);     // no `return`: Yosys 0.x rejects it
+        logic [15:0] t;
+        t = l;
+        for (int k = 0; k < 8; k++) t = {t[14:0], t[15] ^ t[13] ^ t[12] ^ t[10]};
+        lfsr8 = t;
     endfunction
     if (SAMPLE) begin : g_samp
         always_ff @(posedge clk or negedge rst_n)
@@ -156,7 +162,7 @@ module mos_vec #(
         if (!rst_n) begin
             st <= S_IDLE; done <= 1'b0; i <= '0; g0 <= '0; ss <= '0; e <= '0; r <= '0; areg <= '0; best <= '0;
             l0 <= '0; ld <= '0; gi <= '0; tcr <= '0; tgq <= '0; shq <= '0;
-            tokout <= '0; sbest <= '0; vq <= '0; nzq <= '0;
+            tokout <= '0; sbest <= '0; vq <= '0; gq <= '0;
         end else begin
             done <= 1'b0;
             case (st)
@@ -219,7 +225,7 @@ module mos_vec #(
                     if (i == n - 1) begin st <= S_IDLE; done <= 1'b1; end
                     else st <= S_EA;
                 end
-                S_ARG: if (SAMPLE != 0 && PIPE != 0) begin vq <= v; nzq <= nz_r; st <= S_ARG2; end
+                S_ARG: if (SAMPLE != 0 && PIPE != 0) begin vq <= v; gq <= $signed(lrom_data); st <= S_ARG2; end
                 else begin
                     if (SAMPLE) begin
                         if (i == 0 || score > sbest) begin sbest <= score; tokout <= TW'(i); end

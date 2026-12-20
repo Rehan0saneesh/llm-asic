@@ -2,7 +2,8 @@
 # Fast SKY130 synthesis of the MoS chip (Yosys + ABC per module, then flatten), producing the netlist that the
 # OpenROAD-flow-scripts floorplan/place/CTS/route steps consume (ORFS-2024's own hierarchical synth cannot parse
 # this Yosys version's `stat` output, and flat ABC over the whole chip takes hours).
-#   [SYNTH_OUT=dir] ./synth.sh [GEN_DIR]     -> out/1_synth.v, out/synth_stat.txt
+#   [SYNTH_OUT=dir] [PIPE=1] ./synth.sh [GEN_DIR]     (PIPE: mos_caravel_core parameter, extra pipeline registers)
+#       -> out/1_synth.v, out/synth_stat.txt
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd)
 CHIP=$(dirname "$HERE")
@@ -20,7 +21,7 @@ read_liberty -lib $SRAM_LIB
 read_verilog -sv -DMOS_SKY130 -I$GEN $CHIP/mos_lib.sv $CHIP/mos_matvec.sv $CHIP/mos_vec.sv $CHIP/mos_conv.sv $CHIP/mos_ssm.sv \
   $CHIP/mos_attn.sv $CHIP/mos_router.sv $CHIP/mos_chip.sv $GEN/mos_chip_rom.sv $CHIP/caravel/mos_caravel_core.sv \
   $HERE/mos_vmem_sram.sv
-hierarchy -check -top mos_caravel_core
+hierarchy -check -top mos_caravel_core -chparam PIPE ${PIPE:-0}
 synth -top mos_caravel_core
 opt -purge
 dfflibmap -liberty $LIB $DONT

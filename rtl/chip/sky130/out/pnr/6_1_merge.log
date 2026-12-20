@@ -1,22 +1,3 @@
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 1164490,2860590) (line=2250397, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 428490,2294490) (line=2280556, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 56810,2109530) (line=2293255, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 1718790,1886490) (line=2390466, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 1496610,2517530) (line=2418181, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 1302950,1511130) (line=2485358, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 2204550,2057890) (line=2673188, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 2405110,2310480) (line=2852003, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 2648910,3208080) (line=2854640, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 2643390,1391110) (line=2907498, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 1076630,3008830) (line=2923179, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 365010,2280210) (line=2934316, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 1307550,719270) (line=2934623, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 907350,1013030) (line=2935417, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 893090,978350) (line=2935433, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 944150,2903770) (line=2936899, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 554530,2889490) (line=2937803, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 516350,1746750) (line=2938421, cell=, file=6_final.def)
-Warning: Joining path (or parts of it) because of short-edged begin or end segments (layer met1.drawing (68/20), first point 1190250,2204390) (line=3010971, cell=, file=6_final.def)
 [INFO] Reporting cells prior to loading DEF ...
 [INFO] Reading DEF ...
 [INFO] Clearing cells...

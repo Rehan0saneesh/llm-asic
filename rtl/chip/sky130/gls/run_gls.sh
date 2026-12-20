@@ -5,7 +5,8 @@
 #   [GLS_ARGS=+VCD] rtl/chip/sky130/gls/run_gls.sh NETLIST RUN_DIR [NTOK=4] [NGPIO=1]   (+VCD: tokens.vcd for power.tcl)
 #   RUN_DIR holds tokens.hex + out_tokens.txt (e.g. build/nano/rtl/run). Work files go to RUN_DIR/../gls/.
 # PDK: $PDK_ROOT/sky130A (default ~/eda/pdk, fetched with ciel; see CONTINUE.md). Icarus Verilog, because the cell
-# models use sequential UDPs, which Verilator does not support. ~1-3 min per token on this machine.
+# models use sequential UDPs, which Verilator does not support. ~15-20 min per token and ~9 GB here (+VCD: ~2.3 GB
+# per token, and slower).
 set -e
 HERE=$(cd "$(dirname "$0")" && pwd); CHIP=$(cd "$HERE/../.." && pwd)
 NET=$(readlink -f "$1"); RUN=$(cd "$2" && pwd); NTOK=${3:-4}; NGPIO=${4:-1}

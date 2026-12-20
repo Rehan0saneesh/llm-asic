@@ -7,26 +7,26 @@ Components of this program may be licensed under more restrictive licenses which
 [INFO RCX-0008] extracting parasitics of mos_caravel_core ...
 [INFO RCX-0435] Reading extraction model file /home/rehan/eda/orfs-2024/flow/platforms/sky130hd/rcx_patterns.rules ...
 [INFO RCX-0436] RC segment generation mos_caravel_core (max_merge_res 50.0) ...
-[INFO RCX-0040] Final 998113 rc segments
+[INFO RCX-0040] Final 1000809 rc segments
 [INFO RCX-0439] Coupling Cap extraction mos_caravel_core ...
 [INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
-[INFO RCX-0043] 2251453 wires to be extracted
-[INFO RCX-0442] 9% completion -- 222571 wires have been extracted
-[INFO RCX-0442] 17% completion -- 391255 wires have been extracted
-[INFO RCX-0442] 26% completion -- 586480 wires have been extracted
-[INFO RCX-0442] 33% completion -- 764358 wires have been extracted
-[INFO RCX-0442] 41% completion -- 940413 wires have been extracted
-[INFO RCX-0442] 53% completion -- 1200264 wires have been extracted
-[INFO RCX-0442] 61% completion -- 1384459 wires have been extracted
-[INFO RCX-0442] 68% completion -- 1545170 wires have been extracted
-[INFO RCX-0442] 77% completion -- 1733757 wires have been extracted
-[INFO RCX-0442] 88% completion -- 1984505 wires have been extracted
-[INFO RCX-0442] 100% completion -- 2251453 wires have been extracted
-[INFO RCX-0045] Extract 189767 nets, 1187740 rsegs, 1187740 caps, 2348487 ccs
+[INFO RCX-0043] 2250459 wires to be extracted
+[INFO RCX-0442] 9% completion -- 222968 wires have been extracted
+[INFO RCX-0442] 17% completion -- 390980 wires have been extracted
+[INFO RCX-0442] 26% completion -- 585729 wires have been extracted
+[INFO RCX-0442] 33% completion -- 763650 wires have been extracted
+[INFO RCX-0442] 41% completion -- 940088 wires have been extracted
+[INFO RCX-0442] 53% completion -- 1199252 wires have been extracted
+[INFO RCX-0442] 61% completion -- 1383019 wires have been extracted
+[INFO RCX-0442] 68% completion -- 1543443 wires have been extracted
+[INFO RCX-0442] 76% completion -- 1731987 wires have been extracted
+[INFO RCX-0442] 88% completion -- 1982842 wires have been extracted
+[INFO RCX-0442] 100% completion -- 2250459 wires have been extracted
+[INFO RCX-0045] Extract 190016 nets, 1190682 rsegs, 1190682 caps, 2348618 ccs
 [INFO RCX-0015] Finished extracting mos_caravel_core.
 [INFO RCX-0016] Writing SPEF ...
 [INFO RCX-0042] 100000 nets finished
-[INFO RCX-0443] 189767 nets finished
+[INFO RCX-0443] 190016 nets finished
 [INFO RCX-0017] Finished writing SPEF ...
 [INFO PSM-0022] Using 1.800V for VDD
 [WARNING PSM-0016] Voltage pad location (VSRC) file not specified, defaulting pad location to checkerboard pattern on core area.
@@ -201,4 +201,4 @@ Warning: There are 74 unconstrained endpoints.
 ==========================================================================
 finish report_design_area
 --------------------------------------------------------------------------
-Design area 2971212 u^2 30% utilization.
+Design area 2976826 u^2 30% utilization.

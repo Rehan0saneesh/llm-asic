@@ -266,11 +266,12 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, ROOT)
 import doc_figs as DF  # noqa: E402
 
-# multi-corner STA of the vm3_40 layout (rtl/chip/sky130/corners.tcl; SRAM macro TT liberty in every corner), 40 ns
+# multi-corner STA of the vm3_40 layout after the post-route ECO (rtl/chip/sky130/corners.tcl; SRAM macro TT
+# liberty in every corner), 40 ns
 CORNER_STA = [
-    dict(label="SS · 100 °C · 1.60 V", setup=-28.73, hold=0.49),
-    dict(label="TT · 25 °C · 1.80 V", setup=4.14, hold=0.16),
-    dict(label="FF · −40 °C · 1.95 V", setup=17.19, hold=0.04),
+    dict(label="SS · 100 °C · 1.60 V", setup=-28.02, hold=0.45),
+    dict(label="TT · 25 °C · 1.80 V", setup=4.42, hold=0.13),
+    dict(label="FF · −40 °C · 1.95 V", setup=17.50, hold=0.02),
 ]
 for c in CORNER_STA:
     c["fmax"] = 1000.0 / (40.0 - c["setup"])
@@ -600,7 +601,7 @@ def build():
                         "around $15k for ~100 chips) after the sign-off steps in §7."],
        ["Silicon status", "none fabricated; all numbers pre-silicon"],
        ["Sampling", "on-chip sampling is verified in RTL but not in the current layout (needs re-synthesis)"],
-       ["Antennas", "452 nets violate antenna rules after routing; must be repaired before submission"],
+       ["Antennas", "680 nets violate antenna rules after routing; must be repaired before submission"],
        ["SRAM timing", "the OpenRAM macro's timing is an analytical model (typical corner only)"],
        ["Model", "a 98k-parameter character model: a demonstrator, not an assistant"]], [0.22, 0.78], head=False,
       bold_first_col=True)
@@ -767,7 +768,8 @@ def build():
     H2("Timing: the critical paths")
     FIGURE(f_paths, 168, "Figure 19. The two worst setup paths in the slow corner, by segment (names recovered "
            "from the flat netlist with rtl/chip/sky130/path_nets.py). Both are long single-step datapaths: the NORM "
-           "output with two multipliers in series, and a table read feeding the router's interpolation.")
+           "output with two multipliers in series, and a table read feeding the router's interpolation. Traced on the "
+           "layout before the slew/cap ECO; after it the worst slow-corner path is the same NORM path at 68.0 ns.")
     P("The RTL option <font name='DVM'>PIPE = 1</font> splits both paths: NORM in three steps, registered table "
       "output in the router and the vec LUT, a registered sampler score, and no interpolation logic when the model "
       "does not use it. It is bit-exact in every configuration and costs 7.8% more clocks per token; its speed gain "
@@ -845,22 +847,23 @@ ISSUES = [
      "Run Magic DRC, Netgen LVS and ChipFoundry's make precheck on the LibreLane-hardened design"),
     ("High", "No silicon evidence for the OpenRAM macro across process, voltage and temperature",
      "Check ChipFoundry's recommendation; VMEM is behind one module (mos_vmem_sram), so the macro can be swapped"),
-    ("High", "452 antenna-violating nets (491 gate pins) on the routed wires; post-route diodes did not help",
-     "Repair before detailed routing (orfs_patches/grt_antenna_margin.patch) or in LibreLane"),
-    ("Medium", f"Slow corner (SS 100 °C 1.60 V) fails {MHZ:.0f} MHz (f_max ≈ 14.5 MHz)",
-     "The bridge defaults to 12.5 MHz; PIPE = 1 targets the two worst paths"),
+    ("High", "680 antenna-violating nets (764 gate pins) on the routed wires (452 before the slew/cap ECO); "
+             "post-route diodes did not help",
+     "GRT diodes with 20% margin (ps40) left 12 nets after global routing but 414 after detailed routing: needs repair after detailed routing (LibreLane / OpenROAD DRT antenna flow)"),
+    ("Medium", f"Slow corner (SS 100 °C 1.60 V) fails {MHZ:.0f} MHz (f_max ≈ {CORNER_STA[0]['fmax']:.1f} MHz)",
+     "Bridge default 12.5 MHz. Layout ps40 (PIPE = 1 + sampler): SS f_max 17.8 MHz, so 15.6 MHz (125 MHz / 8) and ~211 tok/s at every corner"),
     ("Medium", "Power is an estimate with uniform switching activity",
      "Activity from the gate-level VCD (power_vcd.tcl) in progress"),
     ("Medium", "Sampler and PIPE = 1 are verified in RTL but not in the current layout",
-     "Re-synthesize and re-run the layout"),
+     "Laid out as ps40: 0 DRC, all corners +13-14% tok/s at f_max; still needs the slew/cap ECO, antenna repair and gate-level sim"),
     ("Medium", "The Caravel user_project_wrapper has not been hardened; the macro is the core only",
      "LibreLane wrapper hardening with vccd1/vssd1"),
     ("Medium", "Hardwired weights as standard-cell logic: wiring limits the model to ~98k weights in the Caravel area",
      "Larger models need a bigger die or a mask-ROM macro"),
     ("Medium", "Model quality: chip loss 0.790 nats/char (366k model: 0.624); loss rises past 128 characters",
      "512-char QAT tried: mixed (0.770 short, worse past 128 chars); next: longer runs, state regularisation"),
-    ("Medium", "1,209 pins over max slew and 51 over max capacitance on extracted wires (long ROM nets)",
-     "post_route_eco.tcl repair rounds (in progress for this layout)"),
+    ("Medium", "169 pins over max slew and 8 over max capacitance on extracted wires (1,209 / 51 before two "
+               "post_route_eco.tcl rounds)", "A third ECO round, or buffering the long ROM nets earlier in the flow"),
     ("Low", "VMEM is undefined at power-up", "Firmware issues a sequence reset first (all firmware does)"),
     ("Low", "GPIO tokens are 6 bits", "Enough for the 64-symbol vocabulary; Wishbone carries 32 bits"),
     ("Low", "USB VID/PID is the Pico SDK default (Raspberry Pi)", "A product needs its own VID/PID"),

@@ -572,9 +572,9 @@ def build():
     T([["Standard / programme", "Applies to", "Status", "What is needed"],
        ["ChipFoundry precheck (DRC, LVS, XOR, consistency)", "chip GDS", "not run",
         "re-harden in LibreLane inside caravel_user_project and pass make precheck"],
-       ["SKY130 DRC / LVS sign-off (Magic, Netgen, KLayout)", "chip GDS", "ps40 clean; vm3_40 DRC pending",
-        "Layout ps40: 0 Magic DRC errors and a Netgen LVS match (signoff.sh), with the 3 SRAM macros as abstracts, so "
-        "their insides are not checked. vm3_40: LVS matches, DRC rerun with the PDK cell GDS running"],
+       ["SKY130 DRC / LVS sign-off (Magic, Netgen, KLayout)", "chip GDS", "Magic + Netgen clean; KLayout not run",
+        "Layouts vm3_40 and ps40: 0 Magic DRC errors and a Netgen LVS match (signoff.sh), with the 3 SRAM macros as "
+        "abstracts, so their insides are not checked"],
        ["ESD (HBM / CDM)", "chip", "not characterised",
         "relies on the Caravel padframe's protection; test on packaged parts"],
        ["USB 2.0 compliance (USB-IF)", "module", "not tested",
@@ -844,9 +844,9 @@ def build():
 ISSUES = [
     ("High", "OpenRAM macro timing is <b>analytical</b> (generator estimate, not SPICE), typical corner only",
      "STA involving the SRAM is not sign-off quality; clock conservatively (12.5 MHz default)"),
-    ("High", "ChipFoundry precheck not run. Magic DRC and LVS are clean on ps40 only with the SRAM macros as abstracts (an "
+    ("High", "ChipFoundry precheck not run. Magic DRC and LVS are clean only with the SRAM macros as abstracts (an "
              "OpenRAM macro alone gives 5.6 M errors in the full Magic deck, whose bit-cell exceptions it does not know)",
-     "Run make precheck on the LibreLane-hardened wrapper; finish the vm3_40 DRC rerun; KLayout deck and density checks"),
+     "Run make precheck on the LibreLane-hardened wrapper; KLayout deck and density checks"),
     ("Medium", "Hold has almost no margin in the fast corner (0.00 ns here, +0.02 ns on ps40)",
      "Hold repair with the FF library before tapeout"),
     ("High", "The macro has no top-level power pins (VDD and VSS are routed internally only)",

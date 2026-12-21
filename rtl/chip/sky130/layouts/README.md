@@ -8,7 +8,7 @@ top-level power pins, and have not been through ChipFoundry's precheck.
 | Design | PIPE = 1, on-chip sampler | PIPE = 0, no sampler (the layout documented in docs.pdf) |
 | Power-to-ground short check | pass | pass |
 | LVS (SRAMs as black boxes) | match | match |
-| Magic DRC (SRAMs excluded) | 0 errors | running |
+| Magic DRC (SRAMs excluded) | 0 errors | 0 errors |
 | f_max slow / typical corner | 17.8 / 34.4 MHz | 14.7 / 27.9 MHz |
 | Worst hold slack, fast corner | +0.016 ns | +0.003 ns |
 | Antenna-violating nets | 623 | 665 |

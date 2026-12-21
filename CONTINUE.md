@@ -702,3 +702,5 @@ Order = the order to work through them (tapeout-blocking first, long jobs starte
   antennas (623 nets), hold repair with the FF library, vccd1/vssd1 pins, wrapper + precheck; each needs a new signoff.sh.
 - Layout files are now in the repo: rtl/chip/sky130/layouts/{ps40,vm3_40}/ (GDS + netlist as .xz, LVS/DRC/corner results,
   README.md with the comparison). DEF/ODB/SPEF stay in ~/eda/orfs-2024/flow/results (too big; regenerate with the flow).
+- **signoff.sh vm3_40: PASS (10:03 Dec 21)**: no short, LVS match (191,112 devices, 193,992 nets), magic DRC TOTAL 0. Both
+  layouts are committed and pushed (ps40 in ee7b070, vm3_40 in the commit after it).

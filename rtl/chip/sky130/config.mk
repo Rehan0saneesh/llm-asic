@@ -29,6 +29,11 @@ SRAM_DIR ?= $(HOME)/eda/sram/sky130_sram_macros/sky130_sram_2kbyte_1rw1r_32x512_
 export ADDITIONAL_LEFS = $(SRAM_DIR)/sky130_sram_2kbyte_1rw1r_32x512_8.lef
 export ADDITIONAL_LIBS = $(SRAM_DIR)/sky130_sram_2kbyte_1rw1r_32x512_8_TT_1p8V_25C.lib
 export ADDITIONAL_GDS  = $(SRAM_DIR)/sky130_sram_2kbyte_1rw1r_32x512_8.gds
+# Standard-cell GDS from the PDK, not the older copy in the ORFS platform: its buf_16, a2111oi_0 and clkdlybuf4s18_1
+# lack a poly extension over a contact (magic licon.8a, 5,819 errors in ps40). `override`: the platform sets it later.
+PDK_ROOT ?= $(HOME)/eda/pdk
+override GDS_FILES := $(PDK_ROOT)/sky130A/libs.ref/sky130_fd_sc_hd/gds/sky130_fd_sc_hd.gds $(ADDITIONAL_GDS)
+export GDS_FILES
 # Global-route layer adjustment (platform fastroute.tcl hardwires 0.2)
 export ROUTING_LAYER_ADJUSTMENT ?= 0.10
 # per-layer overrides for fastroute.tcl: met1 also carries the rails and most pin access

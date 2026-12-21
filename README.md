@@ -11,7 +11,9 @@ working state (activations, recurrent state, KV cache) lives in on-die SRAM. The
   hand-off package for an advanced-node partner; it is a multi-die chip, not something this repo can fabricate).
 - **MOS-NanoH on SKY130**: a 98k-weight model with Nemotron's architecture, laid out as a ChipFoundry Caravel user
   project: 0 DRC after routing, 25 MHz at the typical corner (~362 characters/s; ~14.5 MHz at the slow corner),
-  GDS produced with OpenROAD. Antennas and the foundry sign-off flow (LibreLane, precheck) are still open.
+  GDS produced with OpenROAD. The variant with the on-chip sampler (ps40) passes Magic DRC (0 errors)
+  and LVS with the SRAM macros as black boxes. **Not manufacturable yet:** antenna violations, thin hold margin,
+  top-level power pins and ChipFoundry precheck are still open.
 - **Host side** (`host/`, `firmware/`): a USB-C bridge (RP2040) and Caravel firmware speaking one serial protocol,
   and a host tool; verified in co-simulation against the chip RTL. See `host/README.md`.
 

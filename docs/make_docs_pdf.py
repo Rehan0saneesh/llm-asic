@@ -269,9 +269,9 @@ import doc_figs as DF  # noqa: E402
 # multi-corner STA of the vm3_40 layout after the post-route ECO (rtl/chip/sky130/corners.tcl; SRAM macro TT
 # liberty in every corner), 40 ns
 CORNER_STA = [
-    dict(label="SS · 100 °C · 1.60 V", setup=-28.02, hold=0.45),
-    dict(label="TT · 25 °C · 1.80 V", setup=4.42, hold=0.13),
-    dict(label="FF · −40 °C · 1.95 V", setup=17.50, hold=0.02),
+    dict(label="SS · 100 °C · 1.60 V", setup=-28.03, hold=0.45),
+    dict(label="TT · 25 °C · 1.80 V", setup=4.21, hold=0.10),
+    dict(label="FF · −40 °C · 1.95 V", setup=17.28, hold=0.00),
 ]
 for c in CORNER_STA:
     c["fmax"] = 1000.0 / (40.0 - c["setup"])
@@ -572,8 +572,9 @@ def build():
     T([["Standard / programme", "Applies to", "Status", "What is needed"],
        ["ChipFoundry precheck (DRC, LVS, XOR, consistency)", "chip GDS", "not run",
         "re-harden in LibreLane inside caravel_user_project and pass make precheck"],
-       ["SKY130 DRC / LVS sign-off (Magic, Netgen, KLayout)", "chip GDS", "tools installed, not run",
-        "run on the final GDS (§17); the router reports 0 DRC violations, which is not sign-off"],
+       ["SKY130 DRC / LVS sign-off (Magic, Netgen, KLayout)", "chip GDS", "ps40 clean; vm3_40 DRC pending",
+        "Layout ps40: 0 Magic DRC errors and a Netgen LVS match (signoff.sh), with the 3 SRAM macros as abstracts, so "
+        "their insides are not checked. vm3_40: LVS matches, DRC rerun with the PDK cell GDS running"],
        ["ESD (HBM / CDM)", "chip", "not characterised",
         "relies on the Caravel padframe's protection; test on packaged parts"],
        ["USB 2.0 compliance (USB-IF)", "module", "not tested",
@@ -592,7 +593,7 @@ def build():
        ["RTL against the bit-exact golden model", "bit-exact over 64 tokens (flop VMEM and SRAM VMEM)"],
        ["Chip core with its host interface", "64/64 tokens over Wishbone and GPIO"],
        ["Host tool ⇄ USB bridge firmware ⇄ chip RTL (co-simulation)", "byte-identical to the golden model"],
-       ["Routed gate-level netlist (SKY130 cell models)", "token matches the RTL"],
+       ["Routed gate-level netlist (SKY130 cell models)", "tokens match the RTL: 3/3 on the repaired ps40; vm3_40 4/4 before its last re-route"],
        ["Layout", f"{sr['route_summary']}; setup and hold met at {MHZ:.0f} MHz (TT) and at 12.5 MHz in all corners"]],
       [0.5, 0.5])
 
@@ -601,7 +602,7 @@ def build():
                         "around $15k for ~100 chips) after the sign-off steps in §7."],
        ["Silicon status", "none fabricated; all numbers pre-silicon"],
        ["Sampling", "on-chip sampling is verified in RTL but not in the current layout (needs re-synthesis)"],
-       ["Antennas", "680 nets violate antenna rules after routing; must be repaired before submission"],
+       ["Antennas", "665 nets violate antenna rules after routing; must be repaired before submission"],
        ["SRAM timing", "the OpenRAM macro's timing is an analytical model (typical corner only)"],
        ["Model", "a 98k-parameter character model: a demonstrator, not an assistant"]], [0.22, 0.78], head=False,
       bold_first_col=True)
@@ -785,7 +786,7 @@ def build():
        ["PIPE = 1 (flop, SRAM, act16 interpolation image)", "bit-exact"],
        ["Caravel core, Wishbone at random phases + GPIO", "64/64 tokens; with temperature: 16/16"],
        ["Host ⇄ RP2040 firmware ⇄ chip RTL", "byte-identical to golden (greedy 90 tokens, T = 1.5)"],
-       ["Routed gate-level netlist (iverilog, SKY130 cell models, PDK SRAM model)", "token matches"],
+       ["Routed gate-level netlist (iverilog, SKY130 cell models, PDK SRAM model)", "3/3 tokens (repaired ps40, T = 1.5); vm3_40 4/4 before its last re-route"],
        ["Nemotron 3 Nano RTL vs golden, real weights, 2 tokens × 92 M cycles", "bit-exact"]], [0.55, 0.45])
 
     H1("19  Issues, risks and limits")
@@ -800,7 +801,7 @@ def build():
     H2("To fabrication on SKY130")
     B(["Re-harden mos_caravel_core and the wrapper in LibreLane inside ChipFoundry's caravel_user_project, with "
        "this layout's die, macro placement and constraints, the sampler and PIPE = 1.",
-       "Repair antennas (diodes before detailed routing), run Magic DRC, Netgen LVS and make precheck.",
+       "Repair antennas (diodes before detailed routing), repeat signoff.sh (short check, DRC, LVS) and run make precheck.",
        "Submit to a shuttle; build the USB-C module; bring up and measure."])
     H2("Larger chips from the same design")
     P("The compiler, RTL and verification flow are process-independent. The same RTL configured for Nemotron 3 "
@@ -843,27 +844,32 @@ def build():
 ISSUES = [
     ("High", "OpenRAM macro timing is <b>analytical</b> (generator estimate, not SPICE), typical corner only",
      "STA involving the SRAM is not sign-off quality; clock conservatively (12.5 MHz default)"),
-    ("High", "No DRC/LVS sign-off yet (ORFS does not run the foundry Magic/Netgen decks)",
-     "Run Magic DRC, Netgen LVS and ChipFoundry's make precheck on the LibreLane-hardened design"),
+    ("High", "ChipFoundry precheck not run. Magic DRC and LVS are clean on ps40 only with the SRAM macros as abstracts (an "
+             "OpenRAM macro alone gives 5.6 M errors in the full Magic deck, whose bit-cell exceptions it does not know)",
+     "Run make precheck on the LibreLane-hardened wrapper; finish the vm3_40 DRC rerun; KLayout deck and density checks"),
+    ("Medium", "Hold has almost no margin in the fast corner (0.00 ns here, +0.02 ns on ps40)",
+     "Hold repair with the FF library before tapeout"),
+    ("High", "The macro has no top-level power pins (VDD and VSS are routed internally only)",
+     "Add vccd1/vssd1 pins when hardening the Caravel wrapper"),
     ("High", "No silicon evidence for the OpenRAM macro across process, voltage and temperature",
      "Check ChipFoundry's recommendation; VMEM is behind one module (mos_vmem_sram), so the macro can be swapped"),
-    ("High", "680 antenna-violating nets (764 gate pins) on the routed wires (452 before the slew/cap ECO); "
+    ("High", "665 antenna-violating nets (757 gate pins) on the routed wires (452 before the slew/cap ECO); "
              "post-route diodes did not help",
      "GRT diodes with 20% margin (ps40) left 12 nets after global routing but 414 after detailed routing: needs repair after detailed routing (LibreLane / OpenROAD DRT antenna flow)"),
     ("Medium", f"Slow corner (SS 100 °C 1.60 V) fails {MHZ:.0f} MHz (f_max ≈ {CORNER_STA[0]['fmax']:.1f} MHz)",
      "Bridge default 12.5 MHz. Layout ps40 (PIPE = 1 + sampler): SS f_max 17.8 MHz, so 15.6 MHz (125 MHz / 8) and ~211 tok/s at every corner"),
     ("Medium", "Power is an estimate with uniform switching activity",
      "Activity from the gate-level VCD (power_vcd.tcl) in progress"),
-    ("Medium", "Sampler and PIPE = 1 are verified in RTL but not in the current layout",
-     "Laid out as ps40: 0 DRC, all corners +13-14% tok/s at f_max; still needs the slew/cap ECO, antenna repair and gate-level sim"),
+    ("Medium", "The sampler and PIPE = 1 are not in the documented layout (vm3_40)",
+     "Laid out as ps40: 0 DRC, all corners +13-14% tok/s at f_max; LVS and gate-level sim (3/3 tokens) pass after the ECO; needs antenna repair (623 nets)"),
     ("Medium", "The Caravel user_project_wrapper has not been hardened; the macro is the core only",
      "LibreLane wrapper hardening with vccd1/vssd1"),
     ("Medium", "Hardwired weights as standard-cell logic: wiring limits the model to ~98k weights in the Caravel area",
      "Larger models need a bigger die or a mask-ROM macro"),
     ("Medium", "Model quality: chip loss 0.790 nats/char (366k model: 0.624); loss rises past 128 characters",
      "512-char QAT tried: mixed (0.770 short, worse past 128 chars); next: longer runs, state regularisation"),
-    ("Medium", "169 pins over max slew and 8 over max capacitance on extracted wires (1,209 / 51 before two "
-               "post_route_eco.tcl rounds)", "A third ECO round, or buffering the long ROM nets earlier in the flow"),
+    ("Medium", "141 pins over max slew and 10 over max capacitance on extracted wires (1,209 / 51 before the "
+               "post_route_eco.tcl rounds)", "Another ECO round, or buffering the long ROM nets earlier in the flow"),
     ("Low", "VMEM is undefined at power-up", "Firmware issues a sequence reset first (all firmware does)"),
     ("Low", "GPIO tokens are 6 bits", "Enough for the 64-symbol vocabulary; Wishbone carries 32 bits"),
     ("Low", "USB VID/PID is the Pico SDK default (Raspberry Pi)", "A product needs its own VID/PID"),

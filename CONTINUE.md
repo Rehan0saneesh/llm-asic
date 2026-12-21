@@ -622,3 +622,83 @@ Order = the order to work through them (tapeout-blocking first, long jobs starte
   tok/s at each corner's f_max: SS 240 (vm3_40 213), TT 465 (407), FF 626 (644); at a fixed 25 MHz 338 (362).
   Worth it with a faster clock: RP2040 125 MHz / 8 = 15.625 MHz meets SS → 211 tok/s everywhere (now 181 at 12.5).
   → ps40 is the better tapeout candidate (and has the sampler); needs ECO + antenna fix + its own GLS.
+- ps40 ECO DONE (2 rounds, 23:34; ~/eda/runs/eco_ps40.log): max slew 1,429 → 149, max cap 60 → 15, 0 DRC; corners
+  (corners_ps40_eco.log) SS −16.09 / +0.40 (17.9 MHz), TT +10.94 / +0.07, FF +18.41 / **−0.02 hold**: one endpoint,
+  u_chip.tok[3] (gclk register fed from the clk-domain token input; clk/gclk tree skew), next worst +0.02. Fix: a
+  hold-repair pass at the FF corner (repair_timing -hold with the ff lib, margin ~0.1 ns) + incremental route; the
+  ECO script only repairs slew/cap at TT. Antennas 414 → 639 nets (same pattern as vm3_40).
+- A8: magic 8.3.715 built from source (--with-opengl=no) in ~/eda/magic-new (needed: PDK tech requires ≥ 8.3.693).
+  Full-chip DRC of the post-ECO vm3_40 GDS running detached (~/eda/runs/drc_vm3_40/run_magic_drc.sh, magic.log,
+  drc_magic.rpt); GDS read warns "Unknown layer/datatype 14/0" in mos_caravel_core (check what ORFS writes there).
+- post_route_eco.tcl gained ECO_HOLD_MARGIN (repair_timing -hold at TT with margin, in the place phase). ps40 round 3
+  (ECO_HOLD_MARGIN=0.15, START_ROUND=3) chained after the magic DRC (~/eda/runs/chain_eco3_ps40.sh →
+  eco_ps40_r3.log); afterwards: corners.tcl (FF hold must be ≥ 0), GLS of the ps40 netlist, magic DRC + LVS of ps40.
+- A8 magic DRC, first full run (vm3_40 post-ECO GDS, drc(full), 7,805 s, 11.5 GB): 16,733,264 errors, all device-
+  level rules (diff/tap, licon, li, poly, "SRAM core"). One OpenRAM sky130_sram_2kbyte macro alone (PDK GDS) gives
+  5,579,161 → the 3 macros are essentially the whole count: their bit-cell arrays rely on foundry SRAM rule
+  exceptions (precheck excludes them: KLayout sram_exclude). Rerun with the SRAM as LEF abstract (lef read +
+  gds noduplicates) on both layouts: ~/eda/runs/drc2_{vm3_40,ps40}/ (run.sh, drc.tcl, drc_magic.rpt).
+- ps40 ECO round 3 (ECO_HOLD_MARGIN=0.15; eco_ps40_r3.log, corners_ps40_eco3.log): repair_timing found no hold
+  violations at TT with the placement-estimated parasitics (so the margin did nothing); after re-route FF hold is
+  +0.01 ns (met, marginal: by routing change, not by repair), TT +0.11, SS +0.40; setup SS −16.09, TT +10.97,
+  FF +18.33; max slew 135 / max cap 9; antennas 645 nets. For real hold margin the repair needs the FF library
+  (multi-corner: define_corners before load) or RCX parasitics in the place phase.
+- A7 post-DRT antenna loop (new antenna_post_drt.tcl: check_antennas → repair_antennas → incremental
+  detailed_route): fails in this OpenROAD (2.0-12381) with GRT-0221 "Cannot create wire for net _000001_" right at
+  the first repair_antennas, with and without read_guides (7_eco_route.guide). repair_antennas here only works on
+  live global routes. Kept the script (newer OpenROAD supports this); for this layout the options are LibreLane's
+  flow (antenna repair after DRT + its own diode insertion) or a full re-run of 5_1_grt..5_3_route with more GRT
+  margin plus our post-route ECO diodes (ECO_ANT, which "did not help" on the first layout).
+- A8 magic DRC with SRAM as LEF abstracts (~/eda/runs/drc2_*, ~6,550 s, 3.5 GB): vm3_40 5,825 (licon.8a 5,708,
+  met5.2 53, subcell overlap 38, misc 21), ps40 5,937 (licon.8a 5,819, met5.2 88, met3.2 14, via 14, misc 2). No
+  standard cell has licon.8a on its own (all 428 hd cells checked one by one: only the expected tap/latch-up
+  errors of an isolated cell) → licon.8a comes from cell abutment / placement; window run in ~/eda/runs/drc_win.
+- A4 for the tapeout candidate: GLS of the ps40 post-ECO (round 3) netlist with the sampler at TEMP=24: 3/3 tokens
+  match the golden-checked RTL run (1,935 s, 9.2 GB; ~/eda/runs/gls_ps40).
+- licon.8a not localised yet: the windowed magic DRC (~/eda/runs/drc_win, `box 1500um ...` + drc check) ran > 50 min
+  like a full-chip check and was stopped. Next: full run that writes the boxes (drc listall why → coordinates) and
+  map them to DEF instances; or KLayout with Ruby (conda build lacks it) for a second opinion.
+- **A8 LVS (ps40 round 3) found a real VDD-VSS short, in BOTH post-ECO layouts, incl. the vm3_40 documented in
+  docs.pdf / commit 9ee1b1d.** Magic extracts VPWR = VGND = one net; a KLayout trace of li1..met5 on the ps40 GDS
+  agrees, and deleting the 6 probe cells separates them again. Cause: post_route_eco.tcl ran repair_design without
+  `set_dont_use $DONT_USE_CELLS`, so it inserted probe_p_8 / probec_p_8 buffers, whose met4/met5 probe pads (VPWR,
+  VGND, X) land on the straps. The pre-ECO layouts have none. Router DRC, STA and GLS do not see this.
+  Fix: DONT_USE in the ECO, ECO_SWAP_PROBE=1 (probe → buf_8 in place, then full re-route), the route phase refuses
+  probe cells. Re-routes: ~/eda/runs/chain_probefix.sh (ps40 round 4, then vm3_40 round 3; chain_probefix.log).
+  New check: rtl/chip/sky130/check_pg_short.py <gds> <def>; run after every route.
+  After it: redo corners, GLS, magic DRC and LVS (the post-ECO numbers above belong to the shorted netlists).
+- LVS setup: the netlist must be powered (OpenROAD `write_verilog -include_pwr_gnd`, ~/eda/runs/lvs_ps40/pwr.tcl);
+  the first netgen run used the unpowered 6_final.v, hence 951,717 vs 191,866 nets. Instance counts match for every
+  cell type (195,967). No LVS pass yet.
+- VDD/VSS have no top-level pins (0 bterms): Caravel integration needs vccd1/vssd1 pins on the macro (A8 wrapper).
+- The 14:27 magic DRC box run and the netgen run died with a WSL restart, not from a tool error; rerun both.
+- Sign-off chain queued behind the re-routes: ~/eda/runs/chain_signoff.sh → chain_signoff.log, per layout ~/eda/runs/so_{ps40,vm3_40}/ (metal VDD/VSS check, corners, powered LVS, magic DRC with boxes, GLS for ps40).
+- Confirmed on vm3_40 too (KLayout trace of its post-ECO GDS: VDD and VSS one net; separate without the 6 probe cells). check_pg_short.py self-test on the shorted ps40 GDS: FAIL, exit 1, as it should; a pass on a good layout is still to be seen (sign-off chain).
+- **ps40 round 4 (probe cells → buf_8, 00:59 Dec 21): short fixed.** check_pg_short.py on the new GDS: OK, VDD and VSS on
+  separate nets; 0 probe cells, 0 router DRC. Corners (corners_ps40_eco4.log): SS −16.12 / +0.40 (f_max 17.8 MHz),
+  TT +10.96 / +0.13 (34.4), FF +18.27 / +0.02 (46.0); max slew 171 / max cap 11; antennas 623 nets / 708 pins.
+  So performance is unchanged by the repair. vm3_40 round 3 routing; then LVS etc. (chain_signoff.sh).
+- **vm3_40 round 3 (02:59 Dec 21): short fixed too** (check_pg_short.py OK, 0 probe cells). Corners
+  (corners_vm3_40_eco3.log): SS −28.03 / +0.45 (14.7 MHz), TT +4.21 / +0.10 (27.9), FF +17.28 / 0.00 (44.0; hold has
+  no margin at all); max slew 141 / max cap 10; antennas 665 nets / 757 pins.
+- **LVS ps40 round 4: "Circuits match uniquely"** (magic extract + netgen, ~/eda/runs/so_ps40/lvs/lvs2.{log,rpt}):
+  189,973 devices and 191,856 nets on both sides. Limits: the 3 SRAMs are black boxes (LEF abstract), and conb_1 has a
+  property error (poly resistor l 0.045 extracted vs 0.5 in the PDK SPICE: PDK tie-cell model, not our wiring).
+  The first run failed by 29 nets because netgen ignores case and merged u_attn.S/s and u_ssm.S2/s2 in the netlist:
+  run rtl/chip/sky130/lvs_uncase.py on the powered netlist first. chain_signoff.sh does not do this, so its vm3_40
+  LVS will show the same false mismatch: redo netgen there with pwr_uc.v (as lvs2.tcl).
+- GLS of the repaired ps40 netlist (sampler, TEMP=24): 3/3 tokens match (~/eda/runs/so_ps40). vm3_40's GLS (4/4) predates
+  its round 3 re-route (6 probe → buf_8 swaps). LVS vm3_40 round 3: "Circuits match uniquely" (so_vm3_40/lvs/lvs2.log).
+- **Magic DRC ps40 round 4: 5,819 errors, all licon.8a (met3/met5/via/overlap errors went away with the probe cells).**
+  Cause found: every instance of 3 cells (buf_16 2,889 × 2, clkdlybuf4s18_1 25, a2111oi_0 14). ORFS's platform GDS is an
+  older sky130_fd_sc_hd whose poly lacks a 20 nm extension over a contact there; the PDK's copies are clean alone.
+  config.mk now merges the PDK's GDS (`override GDS_FILES`; STEPS=gds, no re-route; 11 cells differ, poly/contact/marker
+  layers). Both GDS regenerated 05:58 Dec 21.
+- New rtl/chip/sky130/signoff.sh (short check + LVS + DRC, exit 0 only if all pass), running on both layouts:
+  ~/eda/runs/chain_final.sh → chain_final.log, results in ~/eda/runs/signoff_{ps40,vm3_40}/. Do not edit it while running.
+- **signoff.sh ps40: PASS (08:02 Dec 21): no VDD/VSS short, LVS "Circuits match uniquely", magic drc(full) TOTAL 0**
+  (~/eda/runs/signoff_ps40). The PDK cell GDS removed all 5,819 licon.8a errors and the conb_1 LVS property error.
+  SRAM macros are LEF abstracts in both checks. vm3_40 is running (chain_final.log; expected ~10:05). Next for ps40:
+  antennas (623 nets), hold repair with the FF library, vccd1/vssd1 pins, wrapper + precheck; each needs a new signoff.sh.
+- Layout files are now in the repo: rtl/chip/sky130/layouts/{ps40,vm3_40}/ (GDS + netlist as .xz, LVS/DRC/corner results,
+  README.md with the comparison). DEF/ODB/SPEF stay in ~/eda/orfs-2024/flow/results (too big; regenerate with the flow).

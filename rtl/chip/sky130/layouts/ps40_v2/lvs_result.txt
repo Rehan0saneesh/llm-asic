@@ -1,0 +1,6 @@
+Final result: 
+Circuits match uniquely.
+.
+Logging to file "lvs.rpt" disabled
+Circuit 1 contains 190531 devices, Circuit 2 contains 190531 devices.
+Circuit 1 contains 191856 nets,    Circuit 2 contains 191856 nets.

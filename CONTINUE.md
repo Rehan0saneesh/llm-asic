@@ -704,3 +704,50 @@ Order = the order to work through them (tapeout-blocking first, long jobs starte
   README.md with the comparison). DEF/ODB/SPEF stay in ~/eda/orfs-2024/flow/results (too big; regenerate with the flow).
 - **signoff.sh vm3_40: PASS (10:03 Dec 21)**: no short, LVS match (191,112 devices, 193,992 nets), magic DRC TOTAL 0. Both
   layouts are committed and pushed (ps40 in ee7b070, vm3_40 in the commit after it).
+- **A7 antennas, ps40: 623 → 0 nets without re-routing (Dec 21).** New rtl/chip/sky130/ant_stub.py (planner) + ant_stub.tcl
+  (applier): a diode_2 replaces filler next to the gate (or anywhere along the gate's node below the violating layer) and
+  a short met1/met2 stub or via drop joins it; every stub is spacing-checked against all other nets. Two rounds:
+  round 1 764 diodes (24 nets left), round 2 28 diodes → check_antennas 0 nets / 0 pins. Files: results/.../ps40/
+  8_1_ant.*, 8_2_ant.* (= the good one; RCX: TT +10.97 / +0.12, slew 186, cap 11); work dir ~/eda/runs/ant.
+  Dead end first: DRT 2.0-12381 re-routes every net in its first pass (single_step ripup mode 0 ignores open nets), and
+  misreads existing wires with explicit extensions (DRT-1010), so no incremental routing with this version.
+  Still to do on 8_2_ant: hold margin, vccd1/vssd1 pins, swap in, signoff.sh, corners, GLS.
+- **ps40 hold + power pins (Dec 21, finish_eco.tcl → 8_3_fin.odb):** 9 delay cells swapped in place for clkdlybuf4s50_1 (same
+  footprint, contacts checked): FF hold +0.015 → +0.17 ns, TT +0.23, SS +0.40, setup unchanged (−16.13 / +10.97 / +18.27).
+  Top-level pins VDD (313 met4/met5 straps) and VSS (307) added; the wrapper maps them to vccd1/vssd1
+  (PDN_MACRO_CONNECTIONS). Antennas still 0. Final GDS + signoff.sh + corners + GLS: ~/eda/runs/ant/final.sh → final.log,
+  results in ~/eda/runs/signoff_ps40_v5. If a WSL restart kills it: rerun final.sh (needs only 8_3_fin.odb).
+- **ps40 v5 first sign-off FAILED LVS (Dec 21 17:00): 14 antenna stubs shorted a neighbouring net** (layout 13 nets fewer;
+  diodes merge 2414 vs 2418; no supply short). Cause: ant_stub.py clear() looked only in the 7 µm grid cell at the
+  centre of each new shape, so a long stub missed metal near its ends (also 188 spacing violations). Fixed: clear() scans
+  every cell the shape covers. New independent checker ~/eda/runs/ant/chk/chk.py: every stub of a plan against all
+  other nets' shapes in the result DEF (SHORT / spacing < 0.14 µm). Redone from 7_2_eco4_route (redo.sh): round 1 771
+  diodes (2 pins left), round 2 6 diodes → 777 diodes, 0 antennas, chk 0 short / 0 spacing; RCX TT +10.97 / +0.12,
+  slew 180, cap 11. Then fin.sh (hold swaps + pins) and final.sh again (chain2.sh). Bad run kept in
+  ~/eda/runs/signoff_ps40_v5bad and ~/eda/runs/ant/v4bad.
+- **Second v5 sign-off (Dec 21 19:50): short check pass, LVS match (190,531 devices / 191,856 nets), but Magic DRC 584**
+  (met1.2 551, met2.2 21, met1.7 12), all at 79 stubs. Cause: the planner ignored the net's OWN metal, but Magic checks
+  spacing within a net too (notches < 0.14 µm against the gate's wire, 68 stubs), stubs crossing their own net's metal
+  closed small holes (met1.7), and one L-stub's end via pad came 0.125 µm from its own first segment. Fixed in
+  ant_stub.py: clear(at=start) counts own shapes (only the metal containing the start point may be touched), notch()
+  checks the path against itself. chk.py reproduces all 79 from the DEF (selfspace / selfnotch). Third run
+  (redo.sh + chain2.sh, Dec 21 ~20:20); bad results kept in ~/eda/runs/signoff_ps40_v5drc, ~/eda/runs/ant/v5drc.
+- **Fourth run (Dec 21 21:22): two more planner/checker bugs found and fixed before sign-off.** (1) OpenROAD writes an
+  appended stub as ONE DEF statement, a chain of points ending in the via (`met1 ( a ) ( b ) ( * y ) ( x * ) L1M1_PR_MR`);
+  the parser read only the first segment and dropped the via, so rounds 2+ (and chk.py) did not see earlier stubs' later
+  legs or end vias. Found when round 4 closed a met1 loop (hole) with a round-3 stub; then a real 0.03 µm gap from a
+  round-2 stub to a round-1 via pad on net1919. split_chain() fixes it (round-1 router wires were single segments,
+  round 1 unaffected). (2) A met2 hop's start via pad was not notch-checked against the stub's later legs (one met2.2
+  on the DRC run). chk.py now reproduces all 79 DRC stubs of the failed run and passes 0 on round 1 and on the new
+  rounds; it exempts sibling stubs sharing a contact and the stub's own added vias. ant_stub.py: ANT_REACH / ANT_ROWS
+  widen the along-the-node search (used from round 3: 10 µm, 2 rows). Result: rounds 1-3, 763 + 12 + 4 = 779 diodes,
+  0 antennas, chk 0, TT +10.97 / +0.12 (before hold swaps), slew 179, cap 11 → fin.sh (8_r3_ant → 8_3_fin) and final.sh
+  via ~/eda/runs/ant/redo2.sh, log redo2.log / final.log.
+- **ps40 final (v5, Dec 22 00:28): SIGNOFF PASS.** No VDD-VSS short; LVS match (190,531 devices / 191,856 nets); Magic DRC
+  TOTAL 0; GLS 3/3 tokens; 0 antenna violations (779 diodes); corners SS −16.13 / +0.40, TT +10.97 / +0.23,
+  FF +18.27 / +0.17; top-level VDD/VSS pins; slew 179 / cap 11 remain (were 186 / 11). Packed files in
+  ~/eda/runs/ant/pkg (GDS/netlist .xz, drc.rpt, lvs_result.txt, corners.txt, SHA256SUMS), not yet in layouts/ps40.
+  Checker now in the repo: rtl/chip/sky130/ant_check.py. Next: user decision on commit/push; then vm3_40 the same way
+  (optional), Caravel wrapper (LibreLane) + precheck.
+- **Committed as rtl/chip/sky130/layouts/ps40_v2 (Dec 23), alongside ps40 and vm3_40** (user's choice), with layout.png
+  (KLayout render of the GDS: die with the 779 new diodes marked, and one gate's 8 diodes + stubs).

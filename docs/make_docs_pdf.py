@@ -593,7 +593,7 @@ def build():
        ["RTL against the bit-exact golden model", "bit-exact over 64 tokens (flop VMEM and SRAM VMEM)"],
        ["Chip core with its host interface", "64/64 tokens over Wishbone and GPIO"],
        ["Host tool ⇄ USB bridge firmware ⇄ chip RTL (co-simulation)", "byte-identical to the golden model"],
-       ["Routed gate-level netlist (SKY130 cell models)", "tokens match the RTL: 3/3 on the repaired ps40; vm3_40 4/4 before its last re-route"],
+       ["Routed gate-level netlist (SKY130 cell models)", "tokens match the RTL: 3/3 on ps40 as laid out (antennas, hold and power pins fixed); vm3_40 4/4 before its last re-route"],
        ["Layout", f"{sr['route_summary']}; setup and hold met at {MHZ:.0f} MHz (TT) and at 12.5 MHz in all corners"]],
       [0.5, 0.5])
 
@@ -602,7 +602,7 @@ def build():
                         "around $15k for ~100 chips) after the sign-off steps in §7."],
        ["Silicon status", "none fabricated; all numbers pre-silicon"],
        ["Sampling", "on-chip sampling is verified in RTL but not in the current layout (needs re-synthesis)"],
-       ["Antennas", "665 nets violate antenna rules after routing; must be repaired before submission"],
+       ["Antennas", "ps40 (PIPE = 1 + sampler): 0 violations after post-route diode insertion (779 diodes). vm3_40: 665 nets still violate"],
        ["SRAM timing", "the OpenRAM macro's timing is an analytical model (typical corner only)"],
        ["Model", "a 98k-parameter character model: a demonstrator, not an assistant"]], [0.22, 0.78], head=False,
       bold_first_col=True)
@@ -786,7 +786,7 @@ def build():
        ["PIPE = 1 (flop, SRAM, act16 interpolation image)", "bit-exact"],
        ["Caravel core, Wishbone at random phases + GPIO", "64/64 tokens; with temperature: 16/16"],
        ["Host ⇄ RP2040 firmware ⇄ chip RTL", "byte-identical to golden (greedy 90 tokens, T = 1.5)"],
-       ["Routed gate-level netlist (iverilog, SKY130 cell models, PDK SRAM model)", "3/3 tokens (repaired ps40, T = 1.5); vm3_40 4/4 before its last re-route"],
+       ["Routed gate-level netlist (iverilog, SKY130 cell models, PDK SRAM model)", "3/3 tokens (final ps40, T = 1.5); vm3_40 4/4 before its last re-route"],
        ["Nemotron 3 Nano RTL vs golden, real weights, 2 tokens × 92 M cycles", "bit-exact"]], [0.55, 0.45])
 
     H1("19  Issues, risks and limits")
@@ -801,7 +801,7 @@ def build():
     H2("To fabrication on SKY130")
     B(["Re-harden mos_caravel_core and the wrapper in LibreLane inside ChipFoundry's caravel_user_project, with "
        "this layout's die, macro placement and constraints, the sampler and PIPE = 1.",
-       "Repair antennas (diodes before detailed routing), repeat signoff.sh (short check, DRC, LVS) and run make precheck.",
+       "ps40 already has 0 antennas, hold margin and power pins (signoff.sh passes); after re-hardening, repeat signoff.sh and run make precheck.",
        "Submit to a shuttle; build the USB-C module; bring up and measure."])
     H2("Larger chips from the same design")
     P("The compiler, RTL and verification flow are process-independent. The same RTL configured for Nemotron 3 "
@@ -847,21 +847,21 @@ ISSUES = [
     ("High", "ChipFoundry precheck not run. Magic DRC and LVS are clean only with the SRAM macros as abstracts (an "
              "OpenRAM macro alone gives 5.6 M errors in the full Magic deck, whose bit-cell exceptions it does not know)",
      "Run make precheck on the LibreLane-hardened wrapper; KLayout deck and density checks"),
-    ("Medium", "Hold has almost no margin in the fast corner (0.00 ns here, +0.02 ns on ps40)",
-     "Hold repair with the FF library before tapeout"),
-    ("High", "The macro has no top-level power pins (VDD and VSS are routed internally only)",
-     "Add vccd1/vssd1 pins when hardening the Caravel wrapper"),
+    ("Medium", "Hold has almost no margin in the fast corner on vm3_40 (0.00 ns here)",
+     "Fixed on ps40: 9 delay cells swapped in place for slower ones of the same footprint, FF hold +0.17 ns; same fix for vm3_40"),
+    ("Medium", "Top-level power pins exist on ps40 only (VDD / VSS on the met4/met5 straps); vm3_40 has none",
+     "The wrapper must connect VDD/VSS to vccd1/vssd1 (PDN_MACRO_CONNECTIONS)"),
     ("High", "No silicon evidence for the OpenRAM macro across process, voltage and temperature",
      "Check ChipFoundry's recommendation; VMEM is behind one module (mos_vmem_sram), so the macro can be swapped"),
-    ("High", "665 antenna-violating nets (757 gate pins) on the routed wires (452 before the slew/cap ECO); "
-             "post-route diodes did not help",
-     "GRT diodes with 20% margin (ps40) left 12 nets after global routing but 414 after detailed routing: needs repair after detailed routing (LibreLane / OpenROAD DRT antenna flow)"),
+    ("High", "vm3_40: 665 antenna-violating nets (757 gate pins) on the routed wires. ps40: repaired (0), see the next column",
+     "ps40: 779 diode_2 cells put into filler places after detailed routing, each joined by a short spacing-checked met1/met2 stub "
+     "(ant_stub.py), nothing re-routed: check_antennas 0, DRC 0, LVS match. vm3_40 needs the same"),
     ("Medium", f"Slow corner (SS 100 °C 1.60 V) fails {MHZ:.0f} MHz (f_max ≈ {CORNER_STA[0]['fmax']:.1f} MHz)",
      "Bridge default 12.5 MHz. Layout ps40 (PIPE = 1 + sampler): SS f_max 17.8 MHz, so 15.6 MHz (125 MHz / 8) and ~211 tok/s at every corner"),
     ("Medium", "Power is an estimate with uniform switching activity",
      "Activity from the gate-level VCD (power_vcd.tcl) in progress"),
     ("Medium", "The sampler and PIPE = 1 are not in the documented layout (vm3_40)",
-     "Laid out as ps40: 0 DRC, all corners +13-14% tok/s at f_max; LVS and gate-level sim (3/3 tokens) pass after the ECO; needs antenna repair (623 nets)"),
+     "Laid out as ps40: 0 DRC, LVS match, 0 antenna violations, FF hold +0.17 ns, VDD/VSS pins; all corners +13-14% tok/s at f_max"),
     ("Medium", "The Caravel user_project_wrapper has not been hardened; the macro is the core only",
      "LibreLane wrapper hardening with vccd1/vssd1"),
     ("Medium", "Hardwired weights as standard-cell logic: wiring limits the model to ~98k weights in the Caravel area",

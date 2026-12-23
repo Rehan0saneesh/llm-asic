@@ -1,0 +1,3 @@
+CORNER ss_100C_1v60 setup_ws -16.13 hold_ws 0.40
+CORNER tt_025C_1v80 setup_ws 10.97 hold_ws 0.23
+CORNER ff_n40C_1v95 setup_ws 18.27 hold_ws 0.17

@@ -446,17 +446,20 @@ State at start: everything up to 70ec804 committed, nothing running. Picked the 
 Status: [ ] open · [~] in progress · [x] done · [ext] needs money / accounts / hardware / a foundry: cannot be done here.
 Order = the order to work through them (tapeout-blocking first, long jobs started early so they run in parallel).
 
-### A. SKY130 / Caravel tapeout readiness (current layout = ORFS variant `vm3_40`, 25 MHz)
+### A. SKY130 / Caravel tapeout readiness (tapeout candidate = ps40_v2: ORFS variant `ps40` + antenna/hold/pin ECO, 25 MHz)
 - [x] A1. Put the local ORFS patch (report_metrics.tcl, SKIP_CLOCK_SKEW_REPORT) in the repo so the flow is reproducible.
-- [ ] A2. Post-route slew/cap repair on vm3_40 (`post_route_eco.tcl`, 1–2 rounds): 1,209 slew / 51 cap pins → ~0.
+- [x] A2. Post-route slew/cap repair on vm3_40 (`post_route_eco.tcl`, 1–2 rounds): 1,209 slew / 51 cap pins → ~0.
       Keep only if 0 DRC and setup ≥ 0 at 40 ns. Then regenerate 5_route..GDS, collect_results.
 - [x] A3. Fetch the open SKY130 PDK pieces missing here: sky130_fd_sc_hd Verilog cell models and the SS/FF corner libs.
-- [ ] A4. Gate-level simulation of the routed netlist (6_final.v) on the sim_chip vectors: tokens must match the golden.
-- [ ] A5. Activity-based power from the gate-level sim (VCD/SAIF) instead of the uniform 5/10/20% assumption.
-- [ ] A6. Multi-corner STA of the final layout (SS 100C 1.60V, FF -40C 1.95V; SRAM lib exists for TT only → note).
-- [ ] A7. Antennas (452 nets on routed wires): try GRT-stage diode repair with margin before detailed routing; else leave to
+- [x] A4. Gate-level simulation of the routed netlist (6_final.v) on the sim_chip vectors: tokens must match the golden.
+- [x] A5. Activity-based power from the gate-level sim (VCD/SAIF) instead of the uniform 5/10/20% assumption.
+      ps40_v2: 8.26 mW at 25 MHz TT (1 token, mean activity 2.18%/clock) vs 19 mW at uniform 10%.
+- [x] A6. Multi-corner STA of the final layout (SS 100C 1.60V, FF -40C 1.95V; SRAM lib exists for TT only → note).
+- [x] A7. Antennas (452 nets on routed wires): try GRT-stage diode repair with margin before detailed routing; else leave to
       LibreLane and say so.
-- [ ] A8. LibreLane hardening + caravel_user_project wrapper + `make precheck` (DRC/LVS/XOR). Install attempt; large.
+- [ext] A8. LibreLane hardening + caravel_user_project wrapper + `make precheck` (DRC/LVS/XOR). Blocked here: both run
+      in Docker, and Docker Desktop's WSL integration is off (user setting); this OpenROAD is too old for LibreLane 3.
+      Done instead: Magic DRC + Netgen LVS + short check (signoff.sh) on the macro.
 - [ext] A9. Shuttle submission (ChipFoundry account, ~$15k), fabrication, packaged parts.
 
 ### B. Using the chip (host side)
@@ -469,19 +472,25 @@ Order = the order to work through them (tapeout-blocking first, long jobs starte
 
 ### C. Chip improvements (each changes the RTL → re-verify, re-synth, re-layout; only after A is settled)
 - [x] C1. Sampling unit (Gumbel-max + LFSR temperature sampling): golden (isa.py) + RTL + bit-exact check.
-- [~] C2. Pipeline the longest unit paths (`mos_chip` PIPE = 1): RTL done + bit-exact; f_max gain to be measured by a
+- [x] C2. Pipeline the longest unit paths (`mos_chip` PIPE = 1): RTL done + bit-exact; f_max gain to be measured by a
       synthesis + layout with PIPE = 1.
 
 ### D. Models and research
-- [ ] D1. Longer / better QAT for s98k (chip loss 0.790 vs 0.624 for the archived h366k).
-- [ ] D2. Compaction research (PLAN stage 1): implement and test the summarize and hybrid policies + pinning on CPU (Qwen 0.5B).
-- [ ] D3. Compaction Engine RTL (slot table, pin bits, policy microcode) on the toy model (PLAN stage 3).
+- [x] D1. Longer / better QAT for s98k (chip loss 0.790 vs 0.624 for the archived h366k). Done: s98k_qat1024 is better
+      everywhere (chip 0.753, long-context 0.794); NOT in the layout (weights are hardwired: needs re-synth + re-route).
+- [x] D2. Compaction research (stage 1, ARCH.md §6): implement and test the summarize and hybrid policies + pinning on CPU (Qwen 0.5B).
+      Done (0.5B + 1.5B); hybrid = summarize at best; model size is what helps. Pinning by the model left for a GPU machine.
+- [ext] D3. Compaction Engine RTL (slot table, pin bits, policy microcode) on the toy model (stage 3). Deferred: D2 found no
+      policy for hardware to accelerate (attention-scored selection doesn't help); needs 3-7B tests on a GPU first.
 - [ext] D4. Nemotron benchmark on the integer golden (needs a GPU machine; ~1 min/token on CPU).
 - [ext] D5. FPGA prototype of MOS-C (needs an FPGA board), stage 4.
 - [ext] D6. 2 nm / production chips (foundry partner, NDA PDK, $30M+).
 
 ### E. Housekeeping
 - [x] E1. Top-level README: current state (s98k chip, 25 MHz, rtl/chip, docs.pdf) and pointers.
+- [x] E2. Remove PLAN.md (not updated since Dec 13; ARCH.md + this file cover it). References repointed to ARCH.md.
+- [x] E3. Docs on the ps40_v2 layout: docs.pdf (74,000 clk/token, corners, measured power), MOS-CHIP.md §5.4,
+      out/ synthesis + out/pnr reports from ps40 (stale vm3_40 ECO reports removed).
 
 ### Progress on the list (2026-12-19)
 - A1 done: `rtl/chip/sky130/orfs_patches/` (patch + orfs-env.sh.example).
@@ -751,3 +760,27 @@ Order = the order to work through them (tapeout-blocking first, long jobs starte
   (optional), Caravel wrapper (LibreLane) + precheck.
 - **Committed as rtl/chip/sky130/layouts/ps40_v2 (Dec 23), alongside ps40 and vm3_40** (user's choice), with layout.png
   (KLayout render of the GDS: die with the 779 new diodes marked, and one gate's 8 diodes + stubs).
+
+## 2026-12-24 — power from the gate-level simulation, docs on ps40_v2, PLAN.md removed
+- A5: OpenSTA's read_power_activities matches VCD pins only, but the GLS dumps nets (223 annotated). New
+  `rtl/chip/sky130/vcd_activity.py` counts each net's toggles per clock and high time (2.3 GB VCD, ~15 min);
+  `power_vcd.tcl` with ACT=<tsv> sets them on every driver pin (189,532 pins, 114 nets not found).
+  ps40_v2 (1 token, 71,720 cycles; 160,023 of 188,198 nets toggle; mean 2.18%/clock): **8.26 mW** at 25 MHz TT
+  (macro 4.25 analytical, comb 3.10, clock 0.53, seq 0.38) vs 19 mW at a uniform 10%. `collect_results.py`
+  (FLOW_VARIANT=ps40 ACT=~/eda/runs/power_v2/act.tsv) stores it as power_gls in docs/pnr_results.json.
+- docs.pdf / README / MOS-CHIP.md now describe ps40_v2: 74,000 clk/token (64-token mean, bit-exact at T = 24 and
+  T = 0; ~/eda/runs/cyc_ps40), 169 tok/s at 12.5 MHz, 211 at 15.625 MHz (meets SS), 338 at 25 MHz TT; corner table
+  from ps40_v2; verification ladder has "Physical checks" done, "Foundry sign-off" = wrapper + precheck pending.
+- PLAN.md removed (user: drop .md files no longer updated). CONTINUE.md stays (this list).
+- D1 result (Dec 24): 90 min QAT from s98k at --seq 1024 (batch 4, lr 2e-4, warmup 100; experiments/nano/s98k_qat1024,
+  image build/nano_q1024, ~/eda/runs/d1_q1024.sh). Standard eval (2048 chars): chip loss **0.753** (tapeout 0.790, q512
+  0.770), fp 0.746, acc 78.1% (77.4%), top-1 agree 87.8%. Long context (results_kv_q1024.json, 1024 chars, 8 segs):
+  0.794 (tapeout 0.810, q512 0.828); by position 1.181 / 0.564 / 0.765 / 0.833 for 0-32 / 32-128 / 128-512 / 512-1024
+  (tapeout 1.196 / 0.594 / 0.779 / 0.849). Better in every range, so training length was the issue. Same image shape
+  (97,280 weights, VMEM 3,786 words), so it drops into the same RTL, but the ROM changes: a new synthesis, layout and the
+  full antenna / hold ECO + sign-off. Candidate for the next layout, user decision.
+- D2 result (Dec 24; ~/eda/runs/d2_chain.sh): hybrid (summary + top-64 attention-scored old tokens + recent) on 0.5B,
+  full grid: 3/24, all at 90% depth (summarize: 3/12). Qwen2.5-1.5B at 2k / budget 512, 3 depths x 2 trials:
+  summarize 3/6 and hybrid 3/6, the same trials (depth 10% 1/2, 50% 0/2, 90% 2/2): the first early-needle hits.
+  Results: experiments/results_compaction_{hybrid,summarize_1p5b,hybrid_1p5b}.jsonl; logs compaction_*_1p5b.log.
+  Written up in ARCH.md §6; D3 deferred there.

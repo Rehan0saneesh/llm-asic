@@ -22,6 +22,14 @@ FLOW = os.path.expanduser("~/eda/orfs-2024/flow")
 SUB = "sky130hd/mos_nanoh/" + os.environ.get("FLOW_VARIANT", "base")
 RES, REP, LOG = (os.path.join(FLOW, d, SUB) for d in ("results", "reports", "logs"))
 OUT = os.path.join(HERE, "out", "pnr")
+VARIANT = os.environ.get("FLOW_VARIANT", "base")
+POST_ROUTE = {    # what was done after detailed routing, per layout (results in CONTINUE.md)
+    "vm3_40": "post_route_eco.tcl, 2 rounds on the extracted (RCX) violators: 291 buffers on 275 nets, 27 resizes, "
+              "775 antenna diodes; full re-route to 0 DRC violations",
+    "ps40": "post_route_eco.tcl rounds on the extracted (RCX) slew/cap and hold violators, full re-route to 0 DRC "
+            "violations; then without re-routing: 779 antenna diodes in filler places with spacing-checked stubs "
+            "(ant_stub.py, ant_check.py), 9 hold delay cells swapped in place, VDD/VSS pins (finish_eco.tcl)",
+}
 FIG = os.path.join(ROOT, "docs", "fig")
 
 
@@ -92,7 +100,7 @@ def main():
     cts_buf = re.findall(r"Created (\d+) clock buffers", rd(os.path.join(LOG, "4_1_cts.log")))
     cts_sinks = re.findall(r'Clock net "([^"]+)" has (\d+) sinks', rd(os.path.join(LOG, "4_1_cts.log")))
     buf_ins = re.findall(r"Inserted (\d+) buffers in (\d+) nets", rd(os.path.join(LOG, "3_4_place_resized.log")))
-    synth = rd(os.path.join(HERE, "out", "synth_stat.txt"))
+    synth = rd(os.path.join(HERE, "out", "synth_stat.txt"))         # out/ holds the synthesis of the documented layout
     sa = re.search(r"Chip area for module '\\mos_caravel_core': ([\d.]+)", synth)
     ncells = re.search(r"Number of cells:\s+(\d+)", synth)
     nflops = sum(int(n) for n in re.findall(r"sky130_fd_sc_hd__(?:df|edf|sdf)\w*\s+(\d+)", synth))
@@ -164,28 +172,54 @@ puts "DIE [expr {{[$die xMax]/double($dbu)}}] [expr {{[$die yMax]/double($dbu)}}
         rows.append(["Detailed routing", f"{route_viol} DRC violations after the final iteration; total wire "
                                          f"{wl / 1e6:.1f} m" if wl else f"{route_viol} violations"])
     if os.path.exists(os.path.join(RES, "5_3_route.pre_eco.odb")):   # post_route_eco.tcl result swapped in
-        rows.append(["Post-route repair", "post_route_eco.tcl, 2 rounds on the extracted (RCX) violators: 291 buffers "
-                     "on 275 nets, 27 resizes, 775 antenna diodes; full re-route to 0 DRC violations"])
+        rows.append(["Post-route repair", POST_ROUTE.get(VARIANT, "post_route_eco.tcl on the extracted (RCX) violators; "
+                                                                  "full re-route to 0 DRC violations")])
     if area:
         rows.append(["Final area", f"{int(area.group(1)) / 1e6:.2f} mm² placed (cells + macros), "
                                    f"{area.group(2)}% of the core"])
     rows.append([f"Timing (TT, {clock_mhz:.0f} MHz)", timing])
     rows.append(["Electrical", f"max slew / cap / fanout violations: {slew:.0f} / {cap:.0f} / {fo:.0f}"
                  if slew is not None else "n/a"])
-    ant_dr = rd(os.path.join(REP, "6_antenna_dr.rpt"))     # check_antennas on the routed wires (antenna_dr.tcl)
+    # check_antennas on the routed wires: antenna_dr.tcl (6_antenna_dr.rpt) or, after ant_stub.tcl / finish_eco.tcl, the
+    # newest 8_*_antenna.log (an empty report = clean)
+    ants = [f for f in glob.glob(os.path.join(REP, "8_*_antenna.log")) + [os.path.join(REP, "6_antenna_dr.rpt")]
+            if os.path.exists(f)]
+    ant_dr = rd(max(ants, key=os.path.getmtime)) if ants else ""
+    ant_clean = bool(ants) and not ant_dr.strip()
     ant_gr = rd(os.path.join(REP, "antenna.log"))           # ORFS check on the global routes only
     if ant_dr:
         n = len(set(re.findall(r"Net: (\S+)", ant_dr)))
         p = len(re.findall(r"Pin: ", ant_dr))
         rows.append(["Antenna (routed wires)", f"{n} nets / {p} gate pins over the ratio limit" if n else "clean"])
+    elif ant_clean:
+        rows.append(["Antenna (routed wires)", "clean (check_antennas: 0 nets)"])
     elif ant_gr:
         n = len(set(re.findall(r"Net: (\S+)", ant_gr)))
         rows.append(["Antenna (global-route estimate only)", f"{n} nets" if n else "clean"])
     psum = (f"~{power[0.1] * 1e3:.0f} mW at {clock_mhz:.0f} MHz with every net toggling in 10% of cycles "
             f"({power[0.05] * 1e3:.0f}–{power[0.2] * 1e3:.0f} mW for 5–20%); TT corner, extracted parasitics, "
             "SRAM power from the analytical model" if power else "n/a")
+    # activity from a gate-level simulation (vcd_activity.py -> ACT=act.tsv): the measured number
+    pact = None
+    if os.environ.get("ACT") and os.path.exists(fodb):
+        env = dict(os.environ, ODB=fodb, SDC=fsdc, SPEF=os.path.join(RES, "6_final.spef"))
+        env.setdefault("FLOW_HOME", FLOW)
+        r = subprocess.run([os.path.expanduser("~/eda/mamba/envs/openroad/bin/openroad"), "-no_init", "-exit",
+                            os.path.join(HERE, "power_vcd.tcl")], capture_output=True, text=True, env=env)
+        m = re.search(r"^POWER_VCD ([\d.eE+-]+) ([\d.eE+-]+) ([\d.eE+-]+) ([\d.eE+-]+)", r.stdout, re.M)
+        g = dict(re.findall(r"^(Sequential|Combinational|Clock|Macro)\s+\S+\s+\S+\s+\S+\s+([\d.eE+-]+)", r.stdout, re.M))
+        if m:
+            pact = {"total_w": float(m[1]), "internal_w": float(m[2]), "switching_w": float(m[3]),
+                    "leakage_w": float(m[4]), "by_group_w": {k: float(v) for k, v in g.items()}}
+            acts = [float(l.split("\t")[1]) for l in open(os.environ["ACT"]) if not l.startswith("#")]
+            pact["mean_activity"] = sum(acts) / len(acts)
+            pact["source"] = os.environ.get("ACT_NOTE", "gate-level simulation")
+            psum = (f"~{pact['total_w'] * 1e3:.1f} mW at {clock_mhz:.0f} MHz with the switching activity of a gate-level "
+                    f"simulation (1 token; SRAM macros {pact['by_group_w'].get('Macro', 0) * 1e3:.1f} mW from their "
+                    f"analytical model); uniform 10% activity would give ~{power[0.1] * 1e3:.0f} mW; TT corner, "
+                    "extracted parasitics")
     if power:
-        rows.append(["Power (estimate)", psum])
+        rows.append(["Power" if pact else "Power (estimate)", psum])
     rows.append(["GDS", "rtl/chip/sky130/out/pnr/6_final.gds" if done else "not produced"])
 
     res = {
@@ -195,7 +229,8 @@ puts "DIE [expr {{[$die xMax]/double($dbu)}}] [expr {{[$die yMax]/double($dbu)}}
         "h366k_sram": {"cell_area_mm2": 1.58, "macro_area_mm2": 5 * 683.1 * 416.54 / 1e6},
         "variant": os.environ.get("FLOW_VARIANT", "base"),
         "sram": {
-            "status_short": "completes through GDS (antenna repair still open)" if done else "is in progress",
+            "status_short": ("completes through GDS" + ("" if ant_clean else " (antenna repair still open)")) if done
+                            else "is in progress",
             "synth_cell_area_mm2": float(sa.group(1)) / 1e6,
             "macro_area_mm2": mac_area, "n_macros": nmac, "n_cells": int(ncells.group(1)), "n_flops": nflops,
             "final_cell_area_mm2": (int(area.group(1)) / 1e6 - mac_area) if area else float("nan"),
@@ -203,6 +238,7 @@ puts "DIE [expr {{[$die xMax]/double($dbu)}}] [expr {{[$die yMax]/double($dbu)}}
             "clock_mhz": clock_mhz,
             "timing_summary": timing,
             "power_summary": psum, "power_by_activity_w": {str(k): v for k, v in power.items()},
+            "power_gls": pact,
             "route_summary": (f"routes: {route_viol} DRC violations after detailed routing" if route_viol is not None
                               else "see §7.3"),
             "worst_slack_ns": ws, "tns": tns, "wns": wns, "hold_slack_ns": hold, "power_w": power_w,

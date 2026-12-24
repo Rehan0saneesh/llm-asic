@@ -1,0 +1,24 @@
+Net: u_chip.u_wrom.bd\[14\]\[1\]
+  Pin: _293439_/B2 (sky130_fd_sc_hd__a22oi_1)
+    Layer: met4
+      Partial area ratio: 4518.01
+      Required ratio: 3834.44 (Side area) (VIOLATED)
+
+Net: net1919
+  Pin: _293478_/C1 (sky130_fd_sc_hd__a222oi_1)
+    Layer: met4
+      Partial area ratio: 4819.77
+      Required ratio: 4190.84 (Side area) (VIOLATED)
+
+Net: net4566
+  Pin: wire4565/A (sky130_fd_sc_hd__clkbuf_1)
+    Layer: met3
+      Partial area ratio: 5169.02
+      Required ratio: 5060.24 (Side area) (VIOLATED)
+
+Net: net4623
+  Pin: _172235_/A (sky130_fd_sc_hd__and2_0)
+    Layer: met4
+      Partial area ratio: 5499.43
+      Required ratio: 5060.24 (Side area) (VIOLATED)
+

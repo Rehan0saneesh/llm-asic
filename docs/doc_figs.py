@@ -100,7 +100,7 @@ def save(fig, out, name):
 
 
 # ------------------------------------------------------------------ Part I figures
-def fig_system(out):
+def fig_system(out, tps125=169):
     """Host PC -> USB-C -> RP2040 bridge -> MOS-NanoH chip."""
     fig, ax = canvas(6.9, 2.75)
     ymax = ax.get_ylim()[1]
@@ -113,7 +113,7 @@ def fig_system(out):
     box(ax, 36, 8, 17, 23, "RP2040", "USB 1.1 device\nprotocol bridge\n(firmware/rp2040)\nchip clock out", kind="io",
         fs=7.4, sfs=6.0)
     box(ax, 75, 8, 22, 23, "MOS-NanoH chip", "SKY130 · Caravel\n98k-parameter LLM\nhardwired in silicon\n"
-        "~181 tok/s @ 12.5 MHz", kind="accent", fs=7.8, sfs=6.2)
+        f"~{tps125:.0f} tok/s @ 12.5 MHz", kind="accent", fs=7.8, sfs=6.2)
     arrow(ax, 23, 18, 36, 18, both=True, lw=1.4, color=C_INK)
     ax.text(29.5, 20.0, "USB-C", ha="center", fontsize=6.8, color=C_INK, fontweight="bold")
     ax.text(29.5, 13.2, "12 Mb/s\nI · R · T · F · G", ha="center", fontsize=5.8, color=C_INK2)
@@ -136,31 +136,38 @@ def fig_perf(out, corners, clk_tok):
     ax.barh(y, tps, height=0.52, color=C_BLUE, edgecolor="white", linewidth=1.5)
     for yi, c, t in zip(y, corners, tps):
         ax.text(t + 8, yi, f"{t:.0f} tok/s  (f_max {c['fmax']:.1f} MHz)", va="center", fontsize=7.6, color=C_INK)
-    for f, lab, ha, dx in ((12.5, "12.5 MHz default: 181 tok/s", "right", -4), (25, "25 MHz: 362 tok/s", "left", 4)):
+    for f, lab, ha, dx in ((12.5, f"12.5 MHz default: {12.5e6 / clk_tok:.0f} tok/s", "right", -4),
+                           (25, f"25 MHz: {25e6 / clk_tok:.0f} tok/s", "left", 4)):
         x = f * 1e6 / clk_tok
         ax.axvline(x, color=C_INK2, linewidth=0.8, linestyle=(0, (3, 2)))
         ax.text(x + dx, len(corners) - 0.3, lab, fontsize=6.4, color=C_INK2, va="center", ha=ha)
     ax.set_yticks(y, names)
     ax.set_xlim(0, 820)
     ax.set_ylim(-0.6, len(corners) + 0.1)
-    ax.set_xlabel("Maximum decode rate (tokens/s) = f_max / 68,984 clocks per token")
+    ax.set_xlabel(f"Maximum decode rate (tokens/s) = f_max / {clk_tok:,} clocks per token")
     ax.xaxis.grid(True, color=C_GRID, linewidth=0.6); ax.set_axisbelow(True)
     fig.tight_layout()
     return save(fig, out, "perf_corners.png")
 
 
-def fig_power(out, pw, mhz):
-    fig, ax = plt.subplots(figsize=(6.6, 1.75))
+def fig_power(out, pw, mhz, measured=None):
+    """uniform-activity estimates; measured = (mW, mean activity) from a gate-level simulation, drawn first"""
     acts = sorted(pw, key=float)
     vals = [pw[a] * 1e3 for a in acts]
-    y = list(range(len(acts)))[::-1]
-    ax.barh(y, vals, height=0.5, color=C_BLUE, edgecolor="white", linewidth=1.5)
-    for yi, v, a in zip(y, vals, acts):
-        ax.text(v + 0.5, yi, f"{v:.1f} mW" + ("  (nominal)" if a == "0.1" else ""), va="center", fontsize=7.6,
-                color=C_INK)
-    ax.set_yticks(y, [f"{float(a) * 100:.0f}% of nets toggle / clock" for a in acts])
+    labels = [f"uniform: {float(a) * 100:.0f}% of nets toggle / clock" for a in acts]
+    cols = [C_BLUE] * len(acts)
+    if measured:
+        vals, cols = [measured[0]] + vals, [C_ORANGE] + cols
+        labels = [f"gate-level sim (mean {measured[1] * 100:.1f}% / clock)"] + labels
+    fig, ax = plt.subplots(figsize=(6.6, 0.45 * len(vals) + 0.4))
+    y = list(range(len(vals)))[::-1]
+    ax.barh(y, vals, height=0.5, color=cols, edgecolor="white", linewidth=1.5)
+    for k, (yi, v) in enumerate(zip(y, vals)):
+        ax.text(v + 0.5, yi, f"{v:.1f} mW" + ("  (measured activity)" if measured and k == 0 else ""), va="center",
+                fontsize=7.6, color=C_INK)
+    ax.set_yticks(y, labels)
     ax.set_xlim(0, 40)
-    ax.set_xlabel(f"Total chip power at {mhz:.0f} MHz, TT corner, extracted parasitics (mW, estimate)")
+    ax.set_xlabel(f"Total chip power at {mhz:.0f} MHz, TT corner, extracted parasitics (mW)")
     ax.xaxis.grid(True, color=C_GRID, linewidth=0.6); ax.set_axisbelow(True)
     fig.tight_layout()
     return save(fig, out, "power.png")

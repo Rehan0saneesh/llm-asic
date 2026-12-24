@@ -1,0 +1,13 @@
+Loading weights:   0%|          | 0/338 [00:00<?, ?it/s]Loading weights:  15%|█▌        | 52/338 [00:00<00:00, 502.96it/s]Loading weights:  30%|███       | 103/338 [00:00<00:00, 486.92it/s]Loading weights:  45%|████▍     | 152/338 [00:00<00:00, 463.16it/s]Loading weights:  59%|█████▉    | 199/338 [00:00<00:00, 417.50it/s]Loading weights:  76%|███████▌  | 257/338 [00:00<00:00, 441.29it/s]Loading weights:  89%|████████▉ | 302/338 [00:00<00:00, 388.84it/s]Loading weights: 100%|██████████| 338/338 [00:00<00:00, 383.38it/s]
+[transformers] `past_key_values`/`cache_params` are deprecated. Use `cache` instead.
+/home/rehan/llm-asic/llm-asic/.venv/lib/python3.14/site-packages/torch/nn/modules/module.py:1798: FutureWarning: `past_key_values` is deprecated and will be removed in version 5.40.0 for `Qwen2ForCausalLM.forward`. Use `cache` instead.
+  return forward_call(*args, **kwargs)
+L=1986 B=512 depth=0.1 trial=0: 8 compactions, answer '60494' key 60494 OK (337s)
+L=1995 B=512 depth=0.1 trial=1: 8 compactions, answer '8' key 48355 miss (268s)
+L=1990 B=512 depth=0.5 trial=0: 8 compactions, answer '335' key 92854 miss (264s)
+L=1990 B=512 depth=0.5 trial=1: 8 compactions, answer '777' key 47735 miss (264s)
+L=1997 B=512 depth=0.9 trial=0: 8 compactions, answer '45084' key 45084 OK (264s)
+L=1986 B=512 depth=0.9 trial=1: 8 compactions, answer '41875' key 41875 OK (264s)
+
+   ctx  budget     hybrid
+  2048     512 3/6 (50%)

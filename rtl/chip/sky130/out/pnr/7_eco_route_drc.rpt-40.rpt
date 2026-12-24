@@ -1,6 +1,0 @@
-  violation type: Short
-    srcs: net:_038214_ net:_038215_ 
-    bbox = ( 1806.59, 1431.84 ) - ( 1806.72, 1431.98 ) on Layer met1
-  violation type: Short
-    srcs: net:_038214_ net:_038215_ 
-    bbox = ( 1806.51, 1431.84 ) - ( 1806.8, 1431.98 ) on Layer met1

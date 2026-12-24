@@ -1,94 +1,82 @@
-Net: _037291_
-    Via: M4M5_PR
-      Partial area ratio:    8.05
-      Required ratio:    6.00 (Gate area) (VIOLATED)
-
-Net: _037350_
-    Via: M4M5_PR
-      Partial area ratio:    8.05
-      Required ratio:    6.00 (Gate area) (VIOLATED)
-
-Net: _101054_
-  Pin: _278311_/B (sky130_fd_sc_hd__or4b_1)
+Net: _060180_
+  Pin: _234525_/B1 (sky130_fd_sc_hd__a31oi_1)
     Layer: met1
-      Partial area ratio:  424.78
+      Partial area ratio:  431.71
       Required ratio:  400.00 (Side area) (VIOLATED)
 
-Net: _118319_
-  Pin: _296486_/A (sky130_fd_sc_hd__nand3_1)
+Net: _117334_
+  Pin: _294175_/A (sky130_fd_sc_hd__and4_1)
     Layer: met4
-      Partial area ratio: 6828.61
-      Required ratio: 5555.96 (Side area) (VIOLATED)
+      Partial area ratio: 7630.48
+      Required ratio: 7468.64 (Side area) (VIOLATED)
 
-Net: _118538_
-  Pin: _296734_/A (sky130_fd_sc_hd__and4_1)
-    Layer: met4
-      Partial area ratio: 9916.19
-      Required ratio: 9746.36 (Side area) (VIOLATED)
-
-Net: _118555_
-  Pin: _296734_/B (sky130_fd_sc_hd__and4_1)
-    Layer: met4
-      Partial area ratio: 3161.90
-      Required ratio: 2947.76 (Side area) (VIOLATED)
-
-Net: u_chip.u_conv.vm_wdata\[12\]
-  Pin: _173154_/A1 (sky130_fd_sc_hd__a21oi_2)
-    Layer: met4
-      Partial area ratio: 5198.55
-      Required ratio: 3604.40 (Side area) (VIOLATED)
-
-Net: u_chip.u_conv.vm_wdata\[15\]
-  Pin: _173178_/A1 (sky130_fd_sc_hd__a21oi_1)
-    Layer: met4
-      Partial area ratio: 10218.67
-      Required ratio: 4647.68 (Side area) (VIOLATED)
-
-Net: u_chip.u_conv.vm_wdata\[8\]
-  Pin: _173122_/A1 (sky130_fd_sc_hd__a21oi_2)
-    Layer: met4
-      Partial area ratio: 5222.79
-      Required ratio: 4647.68 (Side area) (VIOLATED)
-
-Net: u_chip.u_conv.vm_wdata\[9\]
-  Pin: _173130_/A1 (sky130_fd_sc_hd__a21oi_1)
-    Layer: met4
-      Partial area ratio: 10263.27
-      Required ratio: 6425.36 (Side area) (VIOLATED)
-
-Net: u_chip.u_wrom.bd\[2\]\[20\]
-  Pin: _296787_/C1 (sky130_fd_sc_hd__a222oi_1)
-    Layer: met4
-      Partial area ratio: 5209.76
-      Required ratio: 4347.44 (Side area) (VIOLATED)
-
-Net: net1834
-  Pin: _296962_/A (sky130_fd_sc_hd__and4_1)
-    Layer: met4
-      Partial area ratio: 15531.43
-      Required ratio: 13580.36 (Side area) (VIOLATED)
-
-Net: net2011
-  Pin: _296619_/A (sky130_fd_sc_hd__and4_1)
-    Layer: met4
-      Partial area ratio: 15260.95
-      Required ratio: 11667.68 (Side area) (VIOLATED)
-
-Net: net2164
-  Pin: _296375_/C1 (sky130_fd_sc_hd__a222oi_1)
-    Layer: met4
-      Partial area ratio: 5972.68
-      Required ratio: 5938.28 (Side area) (VIOLATED)
-
-Net: net4846
-  Pin: _243608_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+Net: net399
+  Pin: _214801_/A1 (sky130_fd_sc_hd__o21ai_0)
     Layer: met1
-      Partial area ratio:  529.50
+      Partial area ratio:  555.42
       Required ratio:  400.00 (Side area) (VIOLATED)
 
-Net: net4864
-  Pin: _195257_/RESET_B (sky130_fd_sc_hd__dfrtp_4)
+Net: net4843
+  Pin: _171154_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
     Layer: met1
-      Partial area ratio:  647.17
+      Partial area ratio:  431.17
+      Required ratio:  400.00 (Side area) (VIOLATED)
+
+Net: net4848
+  Pin: _193665_/RESET_B (sky130_fd_sc_hd__dfrtp_4)
+    Layer: met1
+      Partial area ratio:  614.24
+      Required ratio:  400.00 (Side area) (VIOLATED)
+
+Net: net4863
+  Pin: _193048_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+    Layer: met1
+      Partial area ratio: 1764.94
+      Required ratio:  400.00 (Side area) (VIOLATED)
+
+Net: net4897
+  Pin: _270030_/RESET_B (sky130_fd_sc_hd__dfrtp_4)
+    Layer: met1
+      Partial area ratio:  514.28
+      Required ratio:  400.00 (Side area) (VIOLATED)
+
+  Pin: _270031_/RESET_B (sky130_fd_sc_hd__dfrtp_4)
+    Layer: met1
+      Partial area ratio:  514.28
+      Required ratio:  400.00 (Side area) (VIOLATED)
+
+Net: net4898
+  Pin: _203492_/RESET_B (sky130_fd_sc_hd__dfrtp_4)
+    Layer: met1
+      Partial area ratio:  600.42
+      Required ratio:  400.00 (Side area) (VIOLATED)
+
+Net: net4899
+  Pin: _203576_/RESET_B (sky130_fd_sc_hd__dfrtp_4)
+    Layer: met1
+      Partial area ratio:  850.62
+      Required ratio:  400.00 (Side area) (VIOLATED)
+
+  Pin: _203577_/RESET_B (sky130_fd_sc_hd__dfrtp_4)
+    Layer: met1
+      Partial area ratio:  850.62
+      Required ratio:  400.00 (Side area) (VIOLATED)
+
+Net: net4909
+  Pin: _270100_/RESET_B (sky130_fd_sc_hd__dfrtp_4)
+    Layer: met1
+      Partial area ratio: 1003.52
+      Required ratio:  400.00 (Side area) (VIOLATED)
+
+Net: net4911
+  Pin: _270086_/RESET_B (sky130_fd_sc_hd__dfrtp_1)
+    Layer: met1
+      Partial area ratio:  418.67
+      Required ratio:  400.00 (Side area) (VIOLATED)
+
+Net: net4914
+  Pin: _240964_/RESET_B (sky130_fd_sc_hd__dfrtp_4)
+    Layer: met1
+      Partial area ratio:  641.02
       Required ratio:  400.00 (Side area) (VIOLATED)
 

@@ -144,10 +144,15 @@ R = json.load(open(os.path.join(HERE, "pnr_results.json")))
 SR = R["sram"]
 OLD = R["flop"]
 H366 = R["h366k_sram"]
-CLK_TOK = 68984          # s98k, SRAM VMEM, 3-clock step (VM_SRAM = 2), mean over 64 tokens (sim_chip.py --sram)
+CLK_TOK = 74000          # the documented layout ps40_v2: SRAM VMEM 3-clock step, PIPE = 1, sampler; 64-token mean
+                         # (sim_chip.py --sram --pipe --sampler)
+CLK_TOK_P0 = 68984       # same without PIPE = 1 and sampler (the vm3_40 layout), mean over 64 tokens (sim_chip.py --sram)
 CLK_TOK_2 = 45989        # s98k, SRAM VMEM, 2-clock step (VM_SRAM = 1, the first layout), mean over 64 tokens
 CLK_TOK_FLOP = 22994     # s98k, flop VMEM, mean over 64 tokens
 MHZ = SR["clock_mhz"]
+PG = SR.get("power_gls")          # power with the activity of a gate-level simulation (collect_results.py ACT=...)
+P_MW = PG["total_w"] * 1e3 if PG else SR["power_w"] * 1e3
+P_HOW = "with the switching activity of a gate-level simulation" if PG else "estimate, 10% uniform activity"
 TPS = MHZ * 1e6 / CLK_TOK
 TPS_2 = 10e6 / CLK_TOK_2  # the first layout: 2-clock step at 10 MHz
 
@@ -266,16 +271,17 @@ sys.path.insert(0, HERE)
 sys.path.insert(0, ROOT)
 import doc_figs as DF  # noqa: E402
 
-# multi-corner STA of the vm3_40 layout after the post-route ECO (rtl/chip/sky130/corners.tcl; SRAM macro TT
-# liberty in every corner), 40 ns
+# multi-corner STA of the documented layout ps40_v2 (rtl/chip/sky130/corners.tcl on 6_final with RCX parasitics; SRAM
+# macro TT liberty in every corner), 40 ns. vm3_40 for comparison: SS -28.03 / TT +4.21 / FF +17.28 setup.
 CORNER_STA = [
-    dict(label="SS · 100 °C · 1.60 V", setup=-28.03, hold=0.45),
-    dict(label="TT · 25 °C · 1.80 V", setup=4.21, hold=0.10),
-    dict(label="FF · −40 °C · 1.95 V", setup=17.28, hold=0.00),
+    dict(label="SS · 100 °C · 1.60 V", setup=-16.13, hold=0.40),
+    dict(label="TT · 25 °C · 1.80 V", setup=10.97, hold=0.23),
+    dict(label="FF · −40 °C · 1.95 V", setup=18.27, hold=0.17),
 ]
 for c in CORNER_STA:
     c["fmax"] = 1000.0 / (40.0 - c["setup"])
-# worst SS paths of the same layout by segment (path_nets.py on corners.log), ns after the launching register
+# worst SS paths of the vm3_40 layout (PIPE = 0) by segment (path_nets.py on corners.log), ns after the launching
+# register: the paths PIPE = 1 splits
 PATHS = [("NORM output\n→ SRAM write",
           [("launch", 2.98), ("v·r × + shift", 28.76), ("× γ", 20.87), ("round", 6.89), ("sat", 3.58),
            ("→ din", 6.91)]),
@@ -320,9 +326,9 @@ def build():
     sr = SR
     out = FIG
     f_area, f_fp, f_tim = fig_area(), fig_floorplan(), fig_timing()
-    f_sys = DF.fig_system(out)
+    f_sys = DF.fig_system(out, 12.5e6 / CLK_TOK)
     f_perf = DF.fig_perf(out, CORNER_STA, CLK_TOK)
-    f_pow = DF.fig_power(out, sr["power_by_activity_w"], MHZ)
+    f_pow = DF.fig_power(out, sr["power_by_activity_w"], MHZ, (P_MW, PG["mean_activity"]) if PG else None)
     f_die = DF.fig_die(out, R["die_um"], json.load(open(os.path.join(FIG, "floorplan_macros.json"))))
     f_pin = DF.fig_pinout(out)
     f_blk = DF.fig_block(out)
@@ -340,8 +346,8 @@ def build():
             ("VMEM x", "group of n", "mem"), ("Σ x²", "48-bit sum", "compute"), ("rsqrt LUT", "256 × 16 b", "rom"),
             ("x · r", "round >> e+8", "compute"), ("× γ", "24-bit γ (CROM)", "rom"),
             ("round, sat", ">> SH, int8/16", "compute"), ("VMEM y", "", "mem")], regs=(1, 2), pipe=(3, 4),
-            note="solid bar: existing register · dashed bar: register added by PIPE = 1 (the routed layout's worst "
-                 "path runs from the VMEM read through x·r and ×γ to the write port)"),
+            note="solid bar: existing register · dashed bar: register added by PIPE = 1 (without it, the worst layout "
+                 "path ran from the VMEM read through x·r and ×γ to the write port)"),
         "argmax": DF.fig_flow(out, "argmax", [
             ("VMEM logits", "int16, 64", "mem"), ("LFSR", "16 bit, 8 steps\nper element", "compute"),
             ("Gumbel LUT", "−ln(−ln u)\n256 × int16", "rom"), ("× tq", "T · 16, >> f11", "compute"),
@@ -374,7 +380,8 @@ def build():
         ("Firmware co-simulation", "host ⇄ RP2040 firmware ⇄ chip RTL: byte-identical", True),
         ("Gate-level, routed netlist", "SKY130 cell models + PDK SRAM model: token matches", True),
         ("Static timing, 3 corners", "SS / TT / FF with extracted parasitics", True),
-        ("Foundry sign-off", "Magic DRC, Netgen LVS, ChipFoundry precheck", False),
+        ("Physical checks", "Magic DRC 0, Netgen LVS match, 0 antenna nets (SRAMs as abstracts)", True),
+        ("Foundry sign-off", "Caravel wrapper hardening, ChipFoundry precheck", False),
         ("Silicon", "fabrication, bring-up, measurement", False)])
 
     # ================================================================ cover
@@ -418,7 +425,7 @@ def build():
     B([
         "<b>98k-parameter NemotronH-architecture model</b> in hardware: Mamba-2 state-space layers, mixture-of-experts "
         "(4 experts, top-2, plus a shared expert) and grouped-query attention, 64-character vocabulary.",
-        f"<b>~{TPS:.0f} tokens/s at {MHZ:.0f} MHz</b> (typical silicon); 181 tokens/s at the 12.5 MHz default, which "
+        f"<b>~{TPS:.0f} tokens/s at {MHZ:.0f} MHz</b> (typical silicon); {12.5e6 / CLK_TOK:.0f} tokens/s at the 12.5 MHz default, which "
         "meets timing in every analysed corner.",
         "<b>Unlimited sequence length</b>: recurrent Mamba state plus a 32-slot sliding-window KV cache; a sequence "
         "reset starts a new conversation.",
@@ -426,7 +433,7 @@ def build():
         "given prompt and temperature; temperature 0 is exact greedy decoding.",
         "<b>No external memory</b>: 97,280 INT4 weights in 48 standard-cell ROM banks; 5 KB of working state in "
         "three 2 KB SRAM macros.",
-        f"<b>~{sr['power_w'] * 1e3:.0f} mW</b> estimated at {MHZ:.0f} MHz (USB bus power is ample).",
+        f"<b>~{P_MW:.0f} mW</b> at {MHZ:.0f} MHz, {P_HOW} (USB bus power is ample).",
         "<b>Three host interfaces</b>: USB-C through the RP2040 bridge; the chip's GPIO interface for any "
         "microcontroller; Wishbone registers for Caravel's built-in RISC-V core (UART firmware provided).",
         "<b>Open source end to end</b>: model training, compiler, RTL, layout scripts, firmware and host tool.",
@@ -451,10 +458,11 @@ def build():
        ["Clock", f"12.5 MHz default (all corners) · {MHZ:.0f} MHz typical (TT) · f_max ≈ "
                  f"{CORNER_STA[0]['fmax']:.1f} / {CORNER_STA[1]['fmax']:.0f} / {CORNER_STA[2]['fmax']:.0f} MHz "
                  "SS / TT / FF", "STA, extracted"],
-       ["Throughput", f"{CLK_TOK:,} clocks per token → 181 tokens/s at 12.5 MHz, {TPS:.0f} at {MHZ:.0f} MHz",
+       ["Throughput", f"{CLK_TOK:,} clocks per token → {12.5e6 / CLK_TOK:.0f} tokens/s at 12.5 MHz, {TPS:.0f} at {MHZ:.0f} MHz",
         "RTL simulation"],
        ["Latency per token", f"{MS_TOK_125:.1f} ms at 12.5 MHz · {MS_TOK:.2f} ms at {MHZ:.0f} MHz", "RTL simulation"],
-       ["Power", f"{sr['power_by_activity_w']['0.1'] * 1e3:.0f} mW at {MHZ:.0f} MHz (10% activity; "
+       ["Power", (f"{P_MW:.1f} mW at {MHZ:.0f} MHz ({P_HOW}); " if PG else "") +
+                 f"{sr['power_by_activity_w']['0.1'] * 1e3:.0f} mW at {MHZ:.0f} MHz (10% activity; "
                  f"{sr['power_by_activity_w']['0.05'] * 1e3:.0f}–{sr['power_by_activity_w']['0.2'] * 1e3:.0f} mW "
                  "for 5–20%)", "estimate"],
        ["Host link", "USB-C, USB 1.1 full speed, CDC serial class (RP2040)", "firmware, co-simulated"],
@@ -467,13 +475,14 @@ def build():
     H2("Decode rate")
     P("A token takes the same number of clocks every time (the program is fixed; only data changes), "
       f"<b>{CLK_TOK:,} clocks</b> on average over 64 tokens, so the rate is set by the clock. The chip is fully "
-      "synchronous: any clock below f_max works. The bridge firmware's default of 12.5 MHz meets timing in the slow "
-      "corner; 25 MHz is the typical-silicon operating point.")
+      "synchronous: any clock below f_max works. The bridge firmware's default of 12.5 MHz and the RP2040's "
+      "125 MHz / 8 = 15.625 MHz both meet timing in the slow corner; 25 MHz is the typical-silicon operating point.")
     FIGURE(f_perf, 168, "Figure 1. Maximum decode rate per process corner (static timing on the routed layout with "
            "extracted wire parasitics; the SRAM macro's timing model exists for the typical corner only and is used "
            "in all three).")
     T([["Clock", "Tokens/s", "ms / token", "Meets timing in"],
-       ["12.5 MHz (bridge default)", "181", f"{MS_TOK_125:.1f}", "SS, TT, FF"],
+       ["12.5 MHz (bridge default)", f"{12.5e6 / CLK_TOK:.0f}", f"{MS_TOK_125:.1f}", "SS, TT, FF"],
+       ["15.625 MHz (125 MHz / 8)", f"{15.625e6 / CLK_TOK:.0f}", f"{CLK_TOK / 15.625e3:.2f}", "SS, TT, FF"],
        [f"{MHZ:.0f} MHz", f"{TPS:.0f}", f"{MS_TOK:.2f}", "TT, FF (not SS)"],
        [f"{CORNER_STA[2]['fmax']:.0f} MHz", f"{CORNER_STA[2]['fmax'] * 1e6 / CLK_TOK:.0f}",
         f"{CLK_TOK / CORNER_STA[2]['fmax'] / 1e3:.2f}", "FF only"]], [0.3, 0.2, 0.2, 0.3])
@@ -481,8 +490,11 @@ def build():
       "streams each one as it is produced, so generation runs at the chip's rate. Prompt characters are fed one "
       "<font name='DVM'>F</font> command each, which adds one USB round trip (about 1 ms) per character.")
     H2("Power")
-    FIGURE(f_pow, 168, "Figure 2. Power estimate with uniform switching activity (OpenROAD, typical corner). An "
-           "activity-based figure from the gate-level simulation is in progress.")
+    FIGURE(f_pow, 168, "Figure 2. Power at the typical corner with extracted parasitics (OpenROAD). Orange: each net's "
+           "own switching activity, counted in a gate-level simulation of one token (rtl/chip/sky130/vcd_activity.py, "
+           "power_vcd.tcl); blue: the same layout with every net toggling at a uniform rate, for comparison. The SRAM "
+           "macros' share comes from their analytical model in every bar." if PG else
+           "Figure 2. Power estimate with uniform switching activity (OpenROAD, typical corner).")
     H2("Model quality")
     T([["Metric (held-out text, 2,048 characters)", "Chip (integer)", "Float weights"],
        ["Loss (nats per character)", "<b>0.790</b>", "0.747"],
@@ -508,7 +520,8 @@ def build():
        ["Junction temperature (analysed)", "−40", "25", "100", "°C · FF at −40, SS at 100"],
        ["Clock frequency", "—", "12.5", f"{CORNER_STA[0]['fmax']:.1f}", "MHz, all corners"],
        ["Clock frequency, typical silicon", "—", f"{MHZ:.0f}", f"{CORNER_STA[1]['fmax']:.0f}", "MHz, TT corner"],
-       ["Core power", "", f"{sr['power_w'] * 1e3:.0f}", f"{sr['power_by_activity_w']['0.2'] * 1e3:.0f}",
+       ["Core power", "", f"{P_MW:.0f}", f"{sr['power_by_activity_w']['0.2'] * 1e3:.0f}",
+        f"mW at {MHZ:.0f} MHz · typ. from gate-level activity, max. at 20% uniform activity" if PG else
         f"mW at {MHZ:.0f} MHz · estimate"],
        ["Token in → next token", "", f"{CLK_TOK:,}", "", "clock cycles (64-token mean)"],
        ["Sequence reset", "", "11,358", "", "clock cycles (clears 3,786 VMEM words, 3 clocks each)"]],
@@ -573,7 +586,7 @@ def build():
        ["ChipFoundry precheck (DRC, LVS, XOR, consistency)", "chip GDS", "not run",
         "re-harden in LibreLane inside caravel_user_project and pass make precheck"],
        ["SKY130 DRC / LVS sign-off (Magic, Netgen, KLayout)", "chip GDS", "Magic + Netgen clean; KLayout not run",
-        "Layouts vm3_40 and ps40: 0 Magic DRC errors and a Netgen LVS match (signoff.sh), with the 3 SRAM macros as "
+        "Layouts ps40_v2 (documented here), ps40 and vm3_40: 0 Magic DRC errors and a Netgen LVS match (signoff.sh), with the 3 SRAM macros as "
         "abstracts, so their insides are not checked"],
        ["ESD (HBM / CDM)", "chip", "not characterised",
         "relies on the Caravel padframe's protection; test on packaged parts"],
@@ -601,8 +614,9 @@ def build():
     T([["Availability", "Design only. Fabrication needs a ChipFoundry Caravel shuttle slot (public reporting puts it "
                         "around $15k for ~100 chips) after the sign-off steps in §7."],
        ["Silicon status", "none fabricated; all numbers pre-silicon"],
-       ["Sampling", "on-chip sampling is verified in RTL but not in the current layout (needs re-synthesis)"],
-       ["Antennas", "ps40 (PIPE = 1 + sampler): 0 violations after post-route diode insertion (779 diodes). vm3_40: 665 nets still violate"],
+       ["Sampling", "on-chip sampling is in the layout (ps40_v2) and verified in gate-level simulation at T = 1.5"],
+       ["Physical sign-off", "Magic DRC 0, Netgen LVS match, 0 antenna violations, power pins: done on the core macro; "
+                             "the Caravel wrapper and ChipFoundry's precheck are still to do"],
        ["SRAM timing", "the OpenRAM macro's timing is an analytical model (typical corner only)"],
        ["Model", "a 98k-parameter character model: a demonstrator, not an assistant"]], [0.22, 0.78], head=False,
       bold_first_col=True)
@@ -770,11 +784,14 @@ def build():
     FIGURE(f_paths, 168, "Figure 19. The two worst setup paths in the slow corner, by segment (names recovered "
            "from the flat netlist with rtl/chip/sky130/path_nets.py). Both are long single-step datapaths: the NORM "
            "output with two multipliers in series, and a table read feeding the router's interpolation. Traced on the "
-           "layout before the slew/cap ECO; after it the worst slow-corner path is the same NORM path at 68.0 ns.")
+           "vm3_40 layout (PIPE = 0).")
     P("The RTL option <font name='DVM'>PIPE = 1</font> splits both paths: NORM in three steps, registered table "
       "output in the router and the vec LUT, a registered sampler score, and no interpolation logic when the model "
-      "does not use it. It is bit-exact in every configuration and costs 7.8% more clocks per token; its speed gain "
-      "will be measured by the next layout.")
+      "does not use it. It is bit-exact in every configuration and costs "
+      f"{(CLK_TOK / CLK_TOK_P0 - 1) * 100:.1f}% more clocks per token together with the sampler. Measured on the "
+      "layouts: slow-corner f_max 14.7 MHz (vm3_40) → "
+      f"{CORNER_STA[0]['fmax']:.1f} MHz (ps40_v2), typical {CORNER_STA[1]['fmax']:.1f} MHz. ps40_v2's worst slow-corner "
+      "path is now the SSM state update (SRAM read data → new state → accumulator).")
 
     H1("18  Verification")
     FIGURE(f_ver, 168, "Figure 20. Verification ladder: each level was checked against the bit-exact golden model.")
@@ -847,21 +864,19 @@ ISSUES = [
     ("High", "ChipFoundry precheck not run. Magic DRC and LVS are clean only with the SRAM macros as abstracts (an "
              "OpenRAM macro alone gives 5.6 M errors in the full Magic deck, whose bit-cell exceptions it does not know)",
      "Run make precheck on the LibreLane-hardened wrapper; KLayout deck and density checks"),
-    ("Medium", "Hold has almost no margin in the fast corner on vm3_40 (0.00 ns here)",
-     "Fixed on ps40: 9 delay cells swapped in place for slower ones of the same footprint, FF hold +0.17 ns; same fix for vm3_40"),
-    ("Medium", "Top-level power pins exist on ps40 only (VDD / VSS on the met4/met5 straps); vm3_40 has none",
+    ("Low", "Fast-corner hold margin is +0.17 ns (after 9 in-place delay-cell swaps)",
+     "Enough for STA; re-check with the wrapper's clock latency after hardening"),
+    ("Medium", "The macro's power pins are VDD / VSS (met4/met5 straps), not Caravel's names",
      "The wrapper must connect VDD/VSS to vccd1/vssd1 (PDN_MACRO_CONNECTIONS)"),
     ("High", "No silicon evidence for the OpenRAM macro across process, voltage and temperature",
      "Check ChipFoundry's recommendation; VMEM is behind one module (mos_vmem_sram), so the macro can be swapped"),
-    ("High", "vm3_40: 665 antenna-violating nets (757 gate pins) on the routed wires. ps40: repaired (0), see the next column",
-     "ps40: 779 diode_2 cells put into filler places after detailed routing, each joined by a short spacing-checked met1/met2 stub "
-     "(ant_stub.py), nothing re-routed: check_antennas 0, DRC 0, LVS match. vm3_40 needs the same"),
+    ("Low", "Antennas were repaired after detailed routing with 779 added diodes and short stubs, outside the usual "
+            "flow (ant_stub.py; OpenROAD's own repair re-routes and creates new violations)",
+     "check_antennas 0, DRC 0, LVS match; precheck will re-check them. A LibreLane re-harden may do it in-flow"),
     ("Medium", f"Slow corner (SS 100 °C 1.60 V) fails {MHZ:.0f} MHz (f_max ≈ {CORNER_STA[0]['fmax']:.1f} MHz)",
-     "Bridge default 12.5 MHz. Layout ps40 (PIPE = 1 + sampler): SS f_max 17.8 MHz, so 15.6 MHz (125 MHz / 8) and ~211 tok/s at every corner"),
-    ("Medium", "Power is an estimate with uniform switching activity",
-     "Activity from the gate-level VCD (power_vcd.tcl) in progress"),
-    ("Medium", "The sampler and PIPE = 1 are not in the documented layout (vm3_40)",
-     "Laid out as ps40: 0 DRC, LVS match, 0 antenna violations, FF hold +0.17 ns, VDD/VSS pins; all corners +13-14% tok/s at f_max"),
+     f"Bridge default 12.5 MHz; 15.625 MHz (125 MHz / 8) also meets every corner: {15.625e6 / CLK_TOK:.0f} tok/s"),
+    ("Medium", "Power comes from one token of gate-level simulation; the SRAM macros' share is from their analytical model",
+     "Measure on silicon; longer simulations for other prompts and temperatures"),
     ("Medium", "The Caravel user_project_wrapper has not been hardened; the macro is the core only",
      "LibreLane wrapper hardening with vccd1/vssd1"),
     ("Medium", "Hardwired weights as standard-cell logic: wiring limits the model to ~98k weights in the Caravel area",
@@ -878,7 +893,7 @@ ISSUES = [
 ]
 
 FILES = [
-    ["PLAN.md, ARCH.md, CONTINUE.md", "chip families and stages; microarchitecture; project log and task list"],
+    ["ARCH.md, CONTINUE.md", "chip families, microarchitecture and compaction research; project log and task list"],
     ["host/", "host tool, protocol, simulated device"],
     ["firmware/rp2040/, firmware/caravel/", "USB bridge firmware (+ cosim/); Caravel management firmware"],
     ["mos/chip/isa.py", "the chip specification: bit-exact golden executor (incl. sampler)"],

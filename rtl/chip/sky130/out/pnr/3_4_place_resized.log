@@ -6,32 +6,32 @@ Warning: There are 74 unconstrained endpoints.
 ==========================================================================
 resizer pre report_design_area
 --------------------------------------------------------------------------
-Design area 2202154 u^2 22% utilization.
+Design area 2199167 u^2 22% utilization.
 
 ==========================================================================
 instance_count
 --------------------------------------------------------------------------
-300459
+299096
 
 ==========================================================================
 pin_count
 --------------------------------------------------------------------------
-676117
+672459
 
 Perform port buffering...
-[INFO RSZ-0027] Inserted 33 input buffers.
+[INFO RSZ-0027] Inserted 37 input buffers.
 [INFO RSZ-0028] Inserted 42 output buffers.
 Perform buffer insertion...
 [INFO RSZ-0058] Using max wire length 2141um.
-[INFO RSZ-0034] Found 69229 slew violations.
-[INFO RSZ-0036] Found 980 capacitance violations.
-[INFO RSZ-0037] Found 75 long wires.
-[INFO RSZ-0038] Inserted 4843 buffers in 69298 nets.
-[INFO RSZ-0039] Resized 65649 instances.
+[INFO RSZ-0034] Found 68853 slew violations.
+[INFO RSZ-0036] Found 984 capacitance violations.
+[INFO RSZ-0037] Found 35 long wires.
+[INFO RSZ-0038] Inserted 4839 buffers in 68923 nets.
+[INFO RSZ-0039] Resized 64992 instances.
 Repair tie lo fanout...
-[INFO RSZ-0042] Inserted 3688 tie sky130_fd_sc_hd__conb_1 instances.
+[INFO RSZ-0042] Inserted 3323 tie sky130_fd_sc_hd__conb_1 instances.
 Repair tie hi fanout...
-[INFO RSZ-0042] Inserted 267 tie sky130_fd_sc_hd__conb_1 instances.
+[INFO RSZ-0042] Inserted 191 tie sky130_fd_sc_hd__conb_1 instances.
 
 ==========================================================================
 report_floating_nets
@@ -41,15 +41,15 @@ Warning: There are 74 unconstrained endpoints.
 ==========================================================================
 resizer report_design_area
 --------------------------------------------------------------------------
-Design area 2803398 u^2 28% utilization.
+Design area 2792819 u^2 28% utilization.
 
 ==========================================================================
 instance_count
 --------------------------------------------------------------------------
-309330
+307526
 
 ==========================================================================
 pin_count
 --------------------------------------------------------------------------
-693859
+689319
 

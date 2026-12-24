@@ -10,13 +10,11 @@ working state (activations, recurrent state, KV cache) lives in on-die SRAM. The
 - **Nemotron 3 Nano 30B-A3B** compiled for it and verified bit-exact in RTL simulation with the real weights (the
   hand-off package for an advanced-node partner; it is a multi-die chip, not something this repo can fabricate).
 - **MOS-NanoH on SKY130**: a 98k-weight model with Nemotron's architecture, laid out as a ChipFoundry Caravel user
-  project: 0 DRC after routing, 25 MHz at the typical corner (~362 characters/s; ~14.5 MHz at the slow corner),
-  GDS produced with OpenROAD. This layout (vm3_40) and the variant with the on-chip sampler (ps40) pass
-  Magic DRC (0 errors) and LVS with the SRAM macros as black boxes; both are in `rtl/chip/sky130/layouts/`. A third,
-  ps40_v2 (the tapeout candidate), is ps40 with 0 antenna violations (779 diodes added after routing), +0.17 ns
-  fast-corner hold margin and VDD/VSS pins.
-  **Not manufacturable yet:** the Caravel wrapper hardening and ChipFoundry precheck are still open (and vm3_40 still has
-  its antenna violations and thin hold margin).
+  project with OpenROAD. The tapeout candidate is layout **ps40_v2** (pipelined units + on-chip sampler): Magic DRC 0,
+  LVS match (SRAM macros as black boxes), 0 antenna violations, gate-level simulation matching the RTL, VDD/VSS pins;
+  25 MHz at the typical corner (~338 characters/s; f_max 17.8 MHz slow / 34.4 MHz typical corner). It and two earlier
+  layouts (ps40, vm3_40) are in `rtl/chip/sky130/layouts/`. **Not manufacturable yet:** the Caravel wrapper hardening
+  and ChipFoundry's precheck are still open.
 - **Host side** (`host/`, `firmware/`): a USB-C bridge (RP2040) and Caravel firmware speaking one serial protocol,
   and a host tool; verified in co-simulation against the chip RTL. See `host/README.md`.
 
@@ -33,7 +31,7 @@ ciel, toolchains) is described in `CONTINUE.md` and `docs.pdf` §11.
 ## Layout
 | Path | What |
 |---|---|
-| `PLAN.md`, `ARCH.md` | the chip family (MOS-1M, MOS-C with a Compaction Engine), stages, microarchitecture |
+| `ARCH.md` | the chip family (MOS-1M, MOS-C with a Compaction Engine), microarchitecture, compaction research |
 | `perf_model.py` | area / speed model (stdlib only) |
 | `mos/` | integer numerics, the matvec RTL generator, Nemotron ROM compiler |
 | `mos/chip/` | the chip spec / bit-exact golden executor (`isa.py`), compiler, float reference, model builds |

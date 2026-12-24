@@ -36,7 +36,7 @@ scales from calibration with `mos/chip/fpref.py`, the float reference, which mat
 | VMEM | 3,786 words (5,066 bytes) | 25.26 M words (50.5 MB: SSM states, conv history, 4k-slot KV) |
 | Activations | int8 (A8) | int16 everywhere (A16), per-layer residual scale |
 | MAC lanes | 8 | 64 |
-| Cycles per token (64-token mean) | 23.0k flop VMEM / 69.0k SRAM VMEM, 3-clock step (≈ 362 tokens/s at 25 MHz; the first layout: 46.0k, 2-clock step, ≈ 217 tokens/s at 10 MHz) | ~92 M with one engine (a real chip replicates engines; see §4) |
+| Cycles per token (64-token mean) | 23.0k flop VMEM / 69.0k SRAM VMEM, 3-clock step (≈ 362 tokens/s at 25 MHz); 74.0k with PIPE = 1 and the sampler (the ps40_v2 tapeout candidate, ≈ 338 tokens/s at 25 MHz; the first layout: 46.0k, 2-clock step, ≈ 217 tokens/s at 10 MHz) | ~92 M with one engine (a real chip replicates engines; see §4) |
 | ROM implementation | case statements, weight ROM in 48 banks of 256 words → standard cells | behavioral DPI macro reading the ROM image (`dpi/mos_rom_dpi.cpp`) |
 
 ## 2. Verification
@@ -198,6 +198,24 @@ settings as run G, `constraint.sdc` at 40 ns. ORFS variant `vm3_40`.
 The new mode also exposed a host-interface race (present but latent in the 2-clock mode): `busy` rose only at the
 next gated-clock edge, so a host polling it right after a command could send the next command too early and lose a
 token. `busy` now also covers a held command.
+
+### 5.4 The tapeout candidate (ps40_v2): pipelined update, on-chip sampler, antenna repair
+`mos_chip` with `PIPE = 1` (registered SSM / vector update, which takes the old SRAM-read → write-port path off the
+critical path) and the Gumbel-max sampler. ORFS variant `ps40`, then a post-route ECO that does not re-route anything:
+`ant_stub.py` / `ant_stub.tcl` place 779 antenna diodes in filler sites joined by short met1/met2 stubs,
+`finish_eco.tcl` swaps 9 hold-path delay cells and adds VDD/VSS pins. Files: `rtl/chip/sky130/layouts/ps40_v2/`.
+
+| Stage | Result |
+|---|---|
+| RTL | bit-exact vs golden over 64 tokens at T = 24 and T = 0, 74,000 clk/token mean (78,557 max) |
+| Synthesis | 1.19 mm² cells, 178,363 cells, 2,913 flip-flops, 3 SRAM macros |
+| Detailed route | 0 DRC violations; magic DRC 0 (SRAMs excluded); LVS match; no power-to-ground short |
+| Timing (extracted, 40 ns) | setup slack SS −16.13 / TT +10.97 / FF +18.27 ns → f_max 17.8 / 34.4 / 46 MHz; hold +0.40 / +0.23 / +0.17 ns |
+| Antenna (routed wires) | 0 violating nets (779 diodes) |
+| Gate-level simulation | 3/3 tokens match the golden model |
+| Power (TT, 25 MHz) | **8.3 mW** with the per-net switching activity of a one-token gate-level simulation (mean 2.2% of nets per clock; SRAM macros 4.25 mW from their analytical model); 19 mW at a uniform 10% |
+| Throughput | ~338 tokens/s at 25 MHz (TT); 211 at 15.625 MHz, which meets all three corners |
+| Open | Caravel wrapper hardening (vccd1/vssd1 to VDD/VSS), ChipFoundry precheck |
 
 ## Files
 - `mos/chip/`:

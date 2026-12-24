@@ -15,7 +15,7 @@ Policies
   merge    : like evict, but each dropped token is folded into its nearest kept neighbour
              (score-weighted average of K and V) instead of being discarded
 
-Position modes (a hardware design decision — see PLAN.md "RoPE-on-read")
+Position modes (a hardware design decision — see ARCH.md "RoPE-on-read")
   keep     : kept keys keep their original RoPE positions; new tokens continue at position L
   reindex  : keys are re-rotated to compact positions 0..BUDGET-1; new tokens continue at BUDGET
              (what the chip does by storing un-rotated K and applying RoPE at read time)

@@ -135,8 +135,29 @@ The full-context baseline got 12/12.
 - The CE redesign above is confirmed: summarize plus pinning carries long-term memory, and eviction only manages the
   recent window.
 
-Next experiments: implement the **summarize** and **hybrid** policies, run them across repeated compactions, move to
-a 1.5–3B model, and add an INT4 KV cache.
+**Summarize and hybrid, across repeated compactions** (`experiments/compaction_summarize.py`): the model rewrites
+its own notes into a summary each time the budget fills; *hybrid* also keeps the top-64 attention-scored old tokens
+verbatim after the summary. Needle found (trials):
+
+| Model, policy | 2k ctx, budget 512 | 2k, 1024 | 4k, 512 | 4k, 1024 | Where found |
+|---|---:|---:|---:|---:|---|
+| Qwen2.5-0.5B, summarize | 1/3 | 1/3 | 0/3 | 1/3 | 90% depth only |
+| Qwen2.5-0.5B, hybrid | 2/6 | 1/6 | 0/6 | 0/6 | 90% depth only |
+| Qwen2.5-1.5B, summarize | 3/6 | – | – | – | 10%: 1/2, 50%: 0/2, 90%: 2/2 |
+| Qwen2.5-1.5B, hybrid | 3/6 | – | – | – | same trials as summarize |
+
+- A larger model is the first thing to carry an early fact through 6–8 compactions (1.5B, depth 10%); the 0.5B model
+  never does, under either policy. Model capacity matters more than the policy.
+- Hybrid's attention-scored excerpts added nothing: same hits as summarize at 1.5B, and at 0.5B no early or middle
+  hits. This repeats the eviction result: query-agnostic scores don't find the fact.
+- Middle-depth facts are lost by every policy and model tested (0 of 20 trials): they get summarized away before the
+  question.
+
+**Stage 3 (Compaction Engine RTL) deferred.** The tests do not yet support a policy worth fixing in hardware: the
+working ingredient is the model writing summaries (already just inference, no new unit), and attention-score
+selection, the part a CE would accelerate, does not help. The slot table and pin bits (§5) stay in the design; the
+policy stays in microcode. Next, on a GPU machine: 3–7B models, model-flagged pins ("remember" tokens) and an INT4
+KV cache, before any CE RTL.
 
 ## 7. Verification flow ✅ (for matvec)
 `.venv/bin/python rtl/test_matvec.py` does three things:

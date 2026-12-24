@@ -7,198 +7,52 @@ Components of this program may be licensed under more restrictive licenses which
 [INFO RCX-0008] extracting parasitics of mos_caravel_core ...
 [INFO RCX-0435] Reading extraction model file /home/rehan/eda/orfs-2024/flow/platforms/sky130hd/rcx_patterns.rules ...
 [INFO RCX-0436] RC segment generation mos_caravel_core (max_merge_res 50.0) ...
-[INFO RCX-0040] Final 1000809 rc segments
+[INFO RCX-0040] Final 1005679 rc segments
 [INFO RCX-0439] Coupling Cap extraction mos_caravel_core ...
 [INFO RCX-0440] Coupling threshhold is 0.1000 fF, coupling capacitance less than 0.1000 fF will be grounded.
-[INFO RCX-0043] 2250459 wires to be extracted
-[INFO RCX-0442] 9% completion -- 222968 wires have been extracted
-[INFO RCX-0442] 17% completion -- 390980 wires have been extracted
-[INFO RCX-0442] 26% completion -- 585729 wires have been extracted
-[INFO RCX-0442] 33% completion -- 763650 wires have been extracted
-[INFO RCX-0442] 41% completion -- 940088 wires have been extracted
-[INFO RCX-0442] 53% completion -- 1199252 wires have been extracted
-[INFO RCX-0442] 61% completion -- 1383019 wires have been extracted
-[INFO RCX-0442] 68% completion -- 1543443 wires have been extracted
-[INFO RCX-0442] 76% completion -- 1731987 wires have been extracted
-[INFO RCX-0442] 88% completion -- 1982842 wires have been extracted
-[INFO RCX-0442] 100% completion -- 2250459 wires have been extracted
-[INFO RCX-0045] Extract 190016 nets, 1190682 rsegs, 1190682 caps, 2348618 ccs
+[INFO RCX-0043] 2263947 wires to be extracted
+[INFO RCX-0442] 9% completion -- 205805 wires have been extracted
+[INFO RCX-0442] 15% completion -- 354030 wires have been extracted
+[INFO RCX-0442] 23% completion -- 538470 wires have been extracted
+[INFO RCX-0442] 33% completion -- 762884 wires have been extracted
+[INFO RCX-0442] 41% completion -- 945811 wires have been extracted
+[INFO RCX-0442] 53% completion -- 1208495 wires have been extracted
+[INFO RCX-0442] 61% completion -- 1394468 wires have been extracted
+[INFO RCX-0442] 69% completion -- 1571007 wires have been extracted
+[INFO RCX-0442] 78% completion -- 1787465 wires have been extracted
+[INFO RCX-0442] 88% completion -- 2001407 wires have been extracted
+[INFO RCX-0442] 100% completion -- 2263947 wires have been extracted
+[INFO RCX-0045] Extract 188317 nets, 1193856 rsegs, 1193857 caps, 2369684 ccs
 [INFO RCX-0015] Finished extracting mos_caravel_core.
 [INFO RCX-0016] Writing SPEF ...
 [INFO RCX-0042] 100000 nets finished
-[INFO RCX-0443] 190016 nets finished
+[INFO RCX-0443] 188317 nets finished
 [INFO RCX-0017] Finished writing SPEF ...
 [INFO PSM-0022] Using 1.800V for VDD
-[WARNING PSM-0016] Voltage pad location (VSRC) file not specified, defaulting pad location to checkerboard pattern on core area.
-[WARNING PSM-0017] X direction bump pitch is not specified, defaulting to 140um.
-[WARNING PSM-0018] Y direction bump pitch is not specified, defaulting to 140um.
-[WARNING PSM-0065] VSRC location not specified, using default checkerboard pattern with one VDD every size bumps in x-direction and one in two bumps in the y-direction
 [INFO PSM-0076] Setting metal node density to be standard cell height times 5.
-[WARNING PSM-0030] VSRC location at (119.920um, 140.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (45.650um, 130.560um).
-[WARNING PSM-0030] VSRC location at (959.920um, 140.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (970.140um, 130.560um).
-[WARNING PSM-0030] VSRC location at (1799.920um, 140.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1811.480um, 130.560um).
-[WARNING PSM-0030] VSRC location at (2639.920um, 140.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2652.820um, 130.560um).
-[WARNING PSM-0030] VSRC location at (399.920um, 280.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (400.200um, 484.160um).
-[WARNING PSM-0030] VSRC location at (1239.920um, 280.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1241.540um, 293.760um).
-[WARNING PSM-0030] VSRC location at (2079.920um, 280.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2082.880um, 293.760um).
-[WARNING PSM-0030] VSRC location at (679.920um, 420.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (717.490um, 429.760um).
-[WARNING PSM-0030] VSRC location at (1519.920um, 420.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1512.940um, 429.760um).
-[WARNING PSM-0030] VSRC location at (2359.920um, 420.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2354.280um, 429.760um).
-[WARNING PSM-0030] VSRC location at (119.920um, 560.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (128.800um, 565.760um).
-[WARNING PSM-0030] VSRC location at (959.920um, 560.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (970.140um, 565.760um).
-[WARNING PSM-0030] VSRC location at (1799.920um, 560.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1811.480um, 565.760um).
-[WARNING PSM-0030] VSRC location at (2639.920um, 560.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2652.820um, 565.760um).
-[WARNING PSM-0030] VSRC location at (399.920um, 700.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (400.200um, 565.760um).
-[WARNING PSM-0030] VSRC location at (679.920um, 840.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (717.490um, 837.760um).
-[WARNING PSM-0030] VSRC location at (1519.920um, 840.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1512.940um, 837.760um).
-[WARNING PSM-0030] VSRC location at (2359.920um, 840.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2354.280um, 837.760um).
-[WARNING PSM-0030] VSRC location at (119.920um, 980.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (128.800um, 1000.960um).
-[WARNING PSM-0030] VSRC location at (959.920um, 980.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (970.140um, 973.760um).
-[WARNING PSM-0030] VSRC location at (1799.920um, 980.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1811.480um, 973.760um).
-[WARNING PSM-0030] VSRC location at (2639.920um, 980.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2652.820um, 973.760um).
-[WARNING PSM-0030] VSRC location at (399.920um, 1120.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (400.200um, 1082.560um).
-[WARNING PSM-0030] VSRC location at (1239.920um, 1120.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1241.540um, 1109.760um).
-[WARNING PSM-0030] VSRC location at (2079.920um, 1120.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2082.880um, 1109.760um).
-[WARNING PSM-0030] VSRC location at (679.920um, 1260.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (717.490um, 1272.960um).
-[WARNING PSM-0030] VSRC location at (1519.920um, 1260.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1512.940um, 1272.960um).
-[WARNING PSM-0030] VSRC location at (2359.920um, 1260.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2354.280um, 1272.960um).
-[WARNING PSM-0030] VSRC location at (119.920um, 1400.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (45.650um, 1408.960um).
-[WARNING PSM-0030] VSRC location at (959.920um, 1400.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (970.140um, 1408.960um).
-[WARNING PSM-0030] VSRC location at (1799.920um, 1400.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1811.480um, 1408.960um).
-[WARNING PSM-0030] VSRC location at (2639.920um, 1400.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2652.820um, 1408.960um).
-[WARNING PSM-0030] VSRC location at (679.920um, 1680.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (671.600um, 1680.960um).
-[WARNING PSM-0030] VSRC location at (1519.920um, 1680.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1512.940um, 1680.960um).
-[WARNING PSM-0030] VSRC location at (2359.920um, 1680.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2354.280um, 1680.960um).
-[WARNING PSM-0030] VSRC location at (119.920um, 1820.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (128.800um, 1816.960um).
-[WARNING PSM-0030] VSRC location at (959.920um, 1820.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (970.140um, 1816.960um).
-[WARNING PSM-0030] VSRC location at (1799.920um, 1820.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1811.480um, 1816.960um).
-[WARNING PSM-0030] VSRC location at (2639.920um, 1820.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2652.820um, 1816.960um).
-[WARNING PSM-0030] VSRC location at (399.920um, 1960.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (400.200um, 1952.960um).
-[WARNING PSM-0030] VSRC location at (1239.920um, 1960.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1241.540um, 1952.960um).
-[WARNING PSM-0030] VSRC location at (2079.920um, 1960.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2082.880um, 1952.960um).
-[WARNING PSM-0030] VSRC location at (679.920um, 2100.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (671.600um, 2088.960um).
-[WARNING PSM-0030] VSRC location at (1519.920um, 2100.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1512.940um, 2088.960um).
-[WARNING PSM-0030] VSRC location at (2359.920um, 2100.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2354.280um, 2088.960um).
-[WARNING PSM-0030] VSRC location at (119.920um, 2240.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (128.800um, 2252.160um).
-[WARNING PSM-0030] VSRC location at (959.920um, 2240.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (970.140um, 2252.160um).
-[WARNING PSM-0030] VSRC location at (1799.920um, 2240.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1811.480um, 2252.160um).
-[WARNING PSM-0030] VSRC location at (2639.920um, 2240.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2652.820um, 2252.160um).
-[WARNING PSM-0030] VSRC location at (399.920um, 2380.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (400.200um, 2388.160um).
-[WARNING PSM-0030] VSRC location at (1239.920um, 2380.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1241.540um, 2388.160um).
-[WARNING PSM-0030] VSRC location at (2079.920um, 2380.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2082.880um, 2388.160um).
-[WARNING PSM-0030] VSRC location at (679.920um, 2520.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (671.600um, 2524.160um).
-[WARNING PSM-0030] VSRC location at (1519.920um, 2520.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1512.940um, 2524.160um).
-[WARNING PSM-0030] VSRC location at (2359.920um, 2520.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2354.280um, 2524.160um).
-[WARNING PSM-0030] VSRC location at (119.920um, 2660.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (128.800um, 2660.160um).
-[WARNING PSM-0030] VSRC location at (959.920um, 2660.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (970.140um, 2660.160um).
-[WARNING PSM-0030] VSRC location at (1799.920um, 2660.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1811.480um, 2660.160um).
-[WARNING PSM-0030] VSRC location at (2639.920um, 2660.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2652.820um, 2660.160um).
-[WARNING PSM-0030] VSRC location at (679.920um, 2940.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (671.600um, 2932.160um).
-[WARNING PSM-0030] VSRC location at (1519.920um, 2940.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1512.940um, 2932.160um).
-[WARNING PSM-0030] VSRC location at (2359.920um, 2940.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2354.280um, 2932.160um).
-[WARNING PSM-0030] VSRC location at (119.920um, 3080.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (128.800um, 3068.160um).
-[WARNING PSM-0030] VSRC location at (959.920um, 3080.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (970.140um, 3068.160um).
-[WARNING PSM-0030] VSRC location at (1799.920um, 3080.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1811.480um, 3068.160um).
-[WARNING PSM-0030] VSRC location at (2639.920um, 3080.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2652.820um, 3068.160um).
-[WARNING PSM-0030] VSRC location at (399.920um, 3220.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (400.200um, 3231.360um).
-[WARNING PSM-0030] VSRC location at (1239.920um, 3220.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1241.540um, 3231.360um).
-[WARNING PSM-0030] VSRC location at (2079.920um, 3220.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2082.880um, 3231.360um).
-[WARNING PSM-0030] VSRC location at (679.920um, 3360.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (671.600um, 3367.360um).
-[WARNING PSM-0030] VSRC location at (1519.920um, 3360.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1512.940um, 3367.360um).
-[WARNING PSM-0030] VSRC location at (2359.920um, 3360.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2354.280um, 3367.360um).
 [INFO PSM-0031] Number of PDN nodes on net VDD = 577649.
-[INFO PSM-0064] Number of voltage sources = 80.
+[INFO PSM-0064] Number of voltage sources = 32362.
 [INFO PSM-0040] All PDN stripes on net VDD are connected.
 ########## IR report #################
 Corner: default
-Worstcase voltage: 1.77e+00 V
-Average IR drop  : 1.97e-03 V
-Worstcase IR drop: 2.84e-02 V
+Worstcase voltage: 1.80e+00 V
+Average IR drop  : 8.22e-09 V
+Worstcase IR drop: 1.86e-04 V
 ######################################
 [INFO PSM-0022] Using 0.000V for VSS
-[WARNING PSM-0016] Voltage pad location (VSRC) file not specified, defaulting pad location to checkerboard pattern on core area.
-[WARNING PSM-0017] X direction bump pitch is not specified, defaulting to 140um.
-[WARNING PSM-0018] Y direction bump pitch is not specified, defaulting to 140um.
-[WARNING PSM-0065] VSRC location not specified, using default checkerboard pattern with one VDD every size bumps in x-direction and one in two bumps in the y-direction
 [INFO PSM-0076] Setting metal node density to be standard cell height times 5.
-[WARNING PSM-0030] VSRC location at (119.920um, 140.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (42.250um, 144.160um).
-[WARNING PSM-0030] VSRC location at (399.920um, 280.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (386.630um, 470.560um).
-[WARNING PSM-0030] VSRC location at (1239.920um, 280.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1227.970um, 280.160um).
-[WARNING PSM-0030] VSRC location at (2079.920um, 280.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2069.310um, 280.160um).
-[WARNING PSM-0030] VSRC location at (679.920um, 420.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (720.890um, 416.160um).
-[WARNING PSM-0030] VSRC location at (1519.920um, 420.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1526.510um, 416.160um).
-[WARNING PSM-0030] VSRC location at (2359.920um, 420.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2367.850um, 416.160um).
-[WARNING PSM-0030] VSRC location at (119.920um, 560.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (115.230um, 552.160um).
-[WARNING PSM-0030] VSRC location at (959.920um, 560.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (956.570um, 552.160um).
-[WARNING PSM-0030] VSRC location at (1799.920um, 560.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1797.910um, 552.160um).
-[WARNING PSM-0030] VSRC location at (2639.920um, 560.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2639.250um, 552.160um).
-[WARNING PSM-0030] VSRC location at (399.920um, 700.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (386.630um, 552.160um).
-[WARNING PSM-0030] VSRC location at (1239.920um, 700.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1227.970um, 688.160um).
-[WARNING PSM-0030] VSRC location at (2079.920um, 700.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2069.310um, 688.160um).
-[WARNING PSM-0030] VSRC location at (679.920um, 840.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (720.890um, 851.360um).
-[WARNING PSM-0030] VSRC location at (1519.920um, 840.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1526.510um, 851.360um).
-[WARNING PSM-0030] VSRC location at (2359.920um, 840.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2367.850um, 851.360um).
-[WARNING PSM-0030] VSRC location at (119.920um, 980.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (115.230um, 987.360um).
-[WARNING PSM-0030] VSRC location at (959.920um, 980.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (956.570um, 987.360um).
-[WARNING PSM-0030] VSRC location at (1799.920um, 980.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1797.910um, 987.360um).
-[WARNING PSM-0030] VSRC location at (2639.920um, 980.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2639.250um, 987.360um).
-[WARNING PSM-0030] VSRC location at (399.920um, 1120.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (386.630um, 1068.960um).
-[WARNING PSM-0030] VSRC location at (1239.920um, 1120.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1227.970um, 1123.360um).
-[WARNING PSM-0030] VSRC location at (2079.920um, 1120.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2069.310um, 1123.360um).
-[WARNING PSM-0030] VSRC location at (679.920um, 1260.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (720.890um, 1259.360um).
-[WARNING PSM-0030] VSRC location at (1519.920um, 1260.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1526.510um, 1259.360um).
-[WARNING PSM-0030] VSRC location at (2359.920um, 1260.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2367.850um, 1259.360um).
-[WARNING PSM-0030] VSRC location at (119.920um, 1400.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (42.250um, 1395.360um).
-[WARNING PSM-0030] VSRC location at (399.920um, 1540.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (386.630um, 1531.360um).
-[WARNING PSM-0030] VSRC location at (1239.920um, 1540.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1227.970um, 1531.360um).
-[WARNING PSM-0030] VSRC location at (2079.920um, 1540.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2069.310um, 1531.360um).
-[WARNING PSM-0030] VSRC location at (679.920um, 1680.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (685.170um, 1667.360um).
-[WARNING PSM-0030] VSRC location at (1519.920um, 1680.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1526.510um, 1667.360um).
-[WARNING PSM-0030] VSRC location at (2359.920um, 1680.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2367.850um, 1667.360um).
-[WARNING PSM-0030] VSRC location at (119.920um, 1820.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (115.230um, 1830.560um).
-[WARNING PSM-0030] VSRC location at (959.920um, 1820.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (956.570um, 1830.560um).
-[WARNING PSM-0030] VSRC location at (1799.920um, 1820.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1797.910um, 1830.560um).
-[WARNING PSM-0030] VSRC location at (2639.920um, 1820.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2639.250um, 1830.560um).
-[WARNING PSM-0030] VSRC location at (399.920um, 1960.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (386.630um, 1966.560um).
-[WARNING PSM-0030] VSRC location at (1239.920um, 1960.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1227.970um, 1966.560um).
-[WARNING PSM-0030] VSRC location at (2079.920um, 1960.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2069.310um, 1966.560um).
-[WARNING PSM-0030] VSRC location at (679.920um, 2100.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (685.170um, 2102.560um).
-[WARNING PSM-0030] VSRC location at (1519.920um, 2100.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1526.510um, 2102.560um).
-[WARNING PSM-0030] VSRC location at (2359.920um, 2100.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2367.850um, 2102.560um).
-[WARNING PSM-0030] VSRC location at (399.920um, 2380.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (386.630um, 2374.560um).
-[WARNING PSM-0030] VSRC location at (1239.920um, 2380.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1227.970um, 2374.560um).
-[WARNING PSM-0030] VSRC location at (2079.920um, 2380.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2069.310um, 2374.560um).
-[WARNING PSM-0030] VSRC location at (679.920um, 2520.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (685.170um, 2510.560um).
-[WARNING PSM-0030] VSRC location at (1519.920um, 2520.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1526.510um, 2510.560um).
-[WARNING PSM-0030] VSRC location at (2359.920um, 2520.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2367.850um, 2510.560um).
-[WARNING PSM-0030] VSRC location at (119.920um, 2660.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (115.230um, 2673.760um).
-[WARNING PSM-0030] VSRC location at (959.920um, 2660.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (956.570um, 2673.760um).
-[WARNING PSM-0030] VSRC location at (1799.920um, 2660.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1797.910um, 2673.760um).
-[WARNING PSM-0030] VSRC location at (2639.920um, 2660.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2639.250um, 2673.760um).
-[WARNING PSM-0030] VSRC location at (399.920um, 2800.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (386.630um, 2809.760um).
-[WARNING PSM-0030] VSRC location at (1239.920um, 2800.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1227.970um, 2809.760um).
-[WARNING PSM-0030] VSRC location at (2079.920um, 2800.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2069.310um, 2809.760um).
-[WARNING PSM-0030] VSRC location at (679.920um, 2940.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (685.170um, 2945.760um).
-[WARNING PSM-0030] VSRC location at (1519.920um, 2940.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1526.510um, 2945.760um).
-[WARNING PSM-0030] VSRC location at (2359.920um, 2940.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2367.850um, 2945.760um).
-[WARNING PSM-0030] VSRC location at (399.920um, 3220.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (386.630um, 3217.760um).
-[WARNING PSM-0030] VSRC location at (1239.920um, 3220.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1227.970um, 3217.760um).
-[WARNING PSM-0030] VSRC location at (2079.920um, 3220.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2069.310um, 3217.760um).
-[WARNING PSM-0030] VSRC location at (679.920um, 3360.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (685.170um, 3353.760um).
-[WARNING PSM-0030] VSRC location at (1519.920um, 3360.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (1526.510um, 3353.760um).
-[WARNING PSM-0030] VSRC location at (2359.920um, 3360.320um) and size 10.000um, is not located on an existing power stripe node. Moving to closest node at (2367.850um, 3353.760um).
 [INFO PSM-0031] Number of PDN nodes on net VSS = 575943.
-[INFO PSM-0064] Number of voltage sources = 80.
+[INFO PSM-0064] Number of voltage sources = 32239.
 [INFO PSM-0040] All PDN stripes on net VSS are connected.
 ########## IR report #################
 Corner: default
-Worstcase voltage: 2.86e-02 V
-Average IR drop  : 2.01e-03 V
-Worstcase IR drop: 2.86e-02 V
+Worstcase voltage: 9.67e-05 V
+Average IR drop  : 7.72e-09 V
+Worstcase IR drop: 9.67e-05 V
 ######################################
 Warning: There are 74 unconstrained endpoints.
 
 ==========================================================================
 finish report_design_area
 --------------------------------------------------------------------------
-Design area 2976826 u^2 30% utilization.
+Design area 2978337 u^2 30% utilization.
